@@ -479,6 +479,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuickRestart
   enableQuickRestart: 1
+  enableBackToMainMenu: 1
+  enableNextlevel: 1
+  nextLevelName: Level 2
 --- !u!4 &1127295828
 Transform:
   m_ObjectHideFlags: 0
