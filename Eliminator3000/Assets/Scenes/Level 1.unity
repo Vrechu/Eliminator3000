@@ -254516,17 +254516,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8709003143907446262, guid: 8fcb51de545b5574cb7faccf2a839e82, type: 3}
   m_PrefabInstance: {fileID: 453485901}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &453489066 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 665985602192241792, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-  m_PrefabInstance: {fileID: 2063235230}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30b5bc34e03734ee49f044caba90a384, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rive.Runtime.Components::Rive.Components.RiveWidget
 --- !u!4 &453566161 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3921032432807526067, guid: 2aac8faa745a4bb42a491482d3ea6d54, type: 3}
@@ -317529,6 +317518,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuickRestart
   enableQuickRestart: 1
+  enableBackToMainMenu: 1
+  enableNextlevel: 1
+  nextLevelName: Level 2
 --- !u!4 &566844745
 Transform:
   m_ObjectHideFlags: 0
@@ -400754,25 +400746,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6783a7047bf7c489e36dde17d022c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFeel
-  baseFov: 70.5
-  boostFovAdd: 12
-  fovSmooth: 4
-  boostSpeedMultiplier: 1.6
-  speedSmooth: 3
-  maxShakeAngle: 2.5
-  maxShakeOffset: 0.25
-  shakeFrequency: 25
-  traumaDecay: 1.2
-  boostRumble: 0.25
-  allowTestKeys: 1
-  cam: {fileID: 0}
-  basePos: {x: 0, y: 0, z: 0}
-  baseRot: {x: 0, y: 0, z: 0, w: 0}
-  trauma: 0
-  boost: 0
-  boosting: 0
-  mover: {fileID: 0}
-  baseSpeed: 0
 --- !u!114 &730550626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703054,17 +703027,17 @@ MonoBehaviour:
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_PointAction: {fileID: -6500827556495933985, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_MoveAction: {fileID: 133240172501795596, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_SubmitAction: {fileID: -1859099534497194403, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_CancelAction: {fileID: -5763686675759531860, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_LeftClickAction: {fileID: 6270884533045547875, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_MiddleClickAction: {fileID: 46568253935455178, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_RightClickAction: {fileID: -6585361284050718289, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_ScrollWheelAction: {fileID: 3285649517361140330, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 5046793260050523633, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: -8409067135722368275, guid: 633c5b20bd428aa4bbcb0f2952440a2a, type: 3}
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
@@ -1140037,47 +1140010,11 @@ PrefabInstance:
       propertyPath: m_Material
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 2846610253554017119, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_matchCanvasResolution
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4341805166661130589, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_Name
-      value: P1HealthPanelOO
-      objectReference: {fileID: 0}
     - target: {fileID: 6932207862764635773, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
       propertyPath: m_Name
       value: IngameCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 6932207862764635773, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7320461008346346352, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7403678266864112833, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: p1HealthWidget
-      value: 
-      objectReference: {fileID: 453489066}
-    - target: {fileID: 7714149248864374505, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7714149248864374505, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 2063235231}
-    - target: {fileID: 7714149248864374505, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnSceneLoadButtonPressed
-      objectReference: {fileID: 0}
-    - target: {fileID: 7714149248864374505, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: Level 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8316486111028544994, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
       propertyPath: m_Material
       value: 
       objectReference: {fileID: 0}
@@ -1140086,17 +1140023,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
---- !u!114 &2063235231 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4818636713872870564, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
-  m_PrefabInstance: {fileID: 2063235230}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48d560e452141774eba7c6504177dc8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InGameMenuFunctions
 --- !u!1001 &2063279059
 PrefabInstance:
   m_ObjectHideFlags: 0
