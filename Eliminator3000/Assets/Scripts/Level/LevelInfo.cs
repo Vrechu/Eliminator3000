@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 
 public class LevelInfo : MonoBehaviour
 {
@@ -7,7 +9,7 @@ public class LevelInfo : MonoBehaviour
     private string Info;
     [SerializeField] private int levelIndex;
     [Header("Next level variables"), SerializeField] private float timeTillNextLevel = 10;
-    [SerializeField] private string nextLevelSceneName;
+    [SerializeField] private string nextLevelSceneName = "MenuScene";
     Timer nextLevelTimer;
     private bool levelFinished = false;
 
@@ -20,7 +22,8 @@ public class LevelInfo : MonoBehaviour
 
     private void Update()
     {
-        if (levelFinished && nextLevelTimer.IsFinished())
+        if ((levelFinished && nextLevelTimer.IsFinished())
+            || (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.wasPressedThisFrame))
         {
             EventBus<LoadSceneEvent>.Publish(new LoadSceneEvent(nextLevelSceneName));
         }
