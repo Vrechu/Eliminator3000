@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Pickup_Hologram_02
+  m_Name: M_Pickup_Hologram_Dummy
   m_Shader: {fileID: -6465566751694194690, guid: 9db568d09f2a5334c9b68b1960b6103d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _Alpha_Icon:
-        m_Texture: {fileID: 2800000, guid: 0ce3e313de8af6d4fa0904e51ee8f68b, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2843c8b34ed07a24a82acb77a1e16df1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Hologram_Scanlines:
@@ -48,12 +48,13 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _Rotate: -0.77
     - _ScrollSpeed: 0.4
     m_Colors:
     - _Fresnel_Color: {r: 5.3403134, g: 5.3403134, b: 5.3403134, a: 1}
     - _Hologram_Tiling: {r: 1, g: 0.46, b: 0, a: 0}
-    - _Icon_offset: {r: 0, g: -0.07, b: 0, a: 0}
-    - _Main_Color: {r: 7.600353, g: 0.23503251, b: 9.96538, a: 1}
+    - _Icon_offset: {r: 0, g: -0.04, b: 0, a: 0}
+    - _Main_Color: {r: 0, g: 1.0980393, b: 5.9921565, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1578026199299531742
