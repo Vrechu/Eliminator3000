@@ -116,12 +116,12 @@ public class UpdateGUI : MonoBehaviour
 
     private void SetLivesGUI(PlayerLivesChangedEvent _playerLivesChangedEvent)
     {
-        if (_playerLivesChangedEvent.Player == 0)
+        if (_playerLivesChangedEvent.PlayerIndex == 0)
         {
             
             p1LivesGUI.text = _playerLivesChangedEvent.NewLives.ToString();
         }
-        else if (_playerLivesChangedEvent.Player == 1)
+        else if (_playerLivesChangedEvent.PlayerIndex == 1)
         {
             p2LivesGUI.text = _playerLivesChangedEvent.NewLives.ToString();
         }
@@ -129,11 +129,11 @@ public class UpdateGUI : MonoBehaviour
 
     private void SetHealthGUI(PlayerHealthChangedEvent _playerHealthChangedEvent)
     {
-        if (_playerHealthChangedEvent.Player == 0)
+        if (_playerHealthChangedEvent.PlayerIndex == 0)
         {
             p1HealthGUI.text = _playerHealthChangedEvent.NewHealth.ToString();
         }
-        else if (_playerHealthChangedEvent.Player == 1)
+        else if (_playerHealthChangedEvent.PlayerIndex == 1)
         {
             p2HealthGUI.text = _playerHealthChangedEvent.NewHealth.ToString();
         }

@@ -230,11 +230,11 @@ public class UpdateRiveGUI : MonoBehaviour
     private void SetLivesGUI(PlayerLivesChangedEvent _playerLivesChangedEvent)
     {
         if (!showHealthAndLives) return;
-        if (p0LivesAmountProperty != null &&_playerLivesChangedEvent.Player == 0)
+        if (p0LivesAmountProperty != null &&_playerLivesChangedEvent.PlayerIndex == 0)
         {
             p0LivesAmountProperty.Value = _playerLivesChangedEvent.NewLives;
         }
-        else if (p1LivesAmountProperty != null && _playerLivesChangedEvent.Player == 1)
+        else if (p1LivesAmountProperty != null && _playerLivesChangedEvent.PlayerIndex == 1)
         {
             p1LivesAmountProperty.Value = _playerLivesChangedEvent.NewLives;
         }
@@ -243,11 +243,11 @@ public class UpdateRiveGUI : MonoBehaviour
     private void SetHealthGUI(PlayerHealthChangedEvent _playerHealthChangedEvent)
     {
         if (!showHealthAndLives) return;
-        if (p0HealthAmountProperty != null && _playerHealthChangedEvent.Player == 0)
+        if (p0HealthAmountProperty != null && _playerHealthChangedEvent.PlayerIndex == 0)
         {
             p0HealthAmountProperty.Value = _playerHealthChangedEvent.NewHealth;
         }
-        else if (p1HealthAmountProperty != null &&_playerHealthChangedEvent.Player == 1)
+        else if (p1HealthAmountProperty != null &&_playerHealthChangedEvent.PlayerIndex == 1)
         {
             p1HealthAmountProperty.Value = _playerHealthChangedEvent.NewHealth;
         }

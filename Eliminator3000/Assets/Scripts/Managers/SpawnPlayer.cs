@@ -75,7 +75,7 @@ public class SpawnPlayer : MonoBehaviour
 
     private void OnPlayerLivesAtZero(PlayerLivesAtZeroEvent _playerLivesAtZeroEvent)
     {
-        DestroyAvatar(_playerLivesAtZeroEvent.Player);
+        DestroyAvatar(_playerLivesAtZeroEvent.PlayerIndex);
     }
 
     private void DestroyAvatar(int _playerIndex)

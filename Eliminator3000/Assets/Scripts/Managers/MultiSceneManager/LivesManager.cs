@@ -41,8 +41,8 @@ public class LivesManager : MonoBehaviour
 
     private void OnPlayerHit(PlayerHitEvent _context)
     {
-        if (CheckShielded(_context.Player)) return;
-        LoseHealth(_context.Player, _context.Damage);
+        if (CheckShielded(_context.PlayerIndex)) return;
+        LoseHealth(_context.PlayerIndex, _context.Damage);
     }
 
     /// <summary>
@@ -59,7 +59,7 @@ public class LivesManager : MonoBehaviour
 
     private void OnHealthPickup(HealthPickupEvent _healthPickupEvent)
     {
-        GainHealth(_healthPickupEvent.Player, _healthPickupEvent.HealthAmount);
+        GainHealth(_healthPickupEvent.PlayerIndex, _healthPickupEvent.HealthAmount);
     }
 
     private void GainHealth(int _playerIndex, int _amount)

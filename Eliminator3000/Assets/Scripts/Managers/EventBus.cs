@@ -107,23 +107,23 @@ public class GameFinishedEvent : Event { }
 
 public class PlayerHealthChangedEvent : Event
 {
-    public int Player;
+    public int PlayerIndex;
     public int NewHealth;
-    public PlayerHealthChangedEvent(int cPlayer, int cNewHealth)
+    public PlayerHealthChangedEvent(int cPlayerIndex, int cNewHealth)
     {
-        Player = cPlayer;
+        PlayerIndex = cPlayerIndex;
         NewHealth = cNewHealth;
     }
 }
 
 public class PlayerHitEvent : Event
 {
-    public int Player;
+    public int PlayerIndex;
     public int Damage;
     public int ScoreLoss;
-    public PlayerHitEvent(int cPlayer, int cDamage, int cScoreLoss)
+    public PlayerHitEvent(int cPlayerIndex, int cDamage, int cScoreLoss)
     {
-        Player = cPlayer;
+        PlayerIndex = cPlayerIndex;
         Damage = cDamage;
         ScoreLoss = cScoreLoss;
     }
@@ -131,32 +131,43 @@ public class PlayerHitEvent : Event
 
 public class HealthPickupEvent : Event
 {
-    public int Player;
+    public int PlayerIndex;
     public int HealthAmount;
-    public HealthPickupEvent(int cPlayer, int cHealthAmount)
+    public HealthPickupEvent(int cPlayerIndex, int cHealthAmount)
     {
-        Player = cPlayer;
+        PlayerIndex = cPlayerIndex;
         HealthAmount = cHealthAmount;
     }
 }
 
 public class PlayerLivesChangedEvent : Event
 {
-    public int Player;
+    public int PlayerIndex;
     public int NewLives;
-    public PlayerLivesChangedEvent(int cPlayer, int cNewLives)
+    public PlayerLivesChangedEvent(int cPlayerIndex, int cNewLives)
     {
-        Player = cPlayer;
+        PlayerIndex = cPlayerIndex;
         NewLives = cNewLives;
     }
 }
 
 public class  PlayerLivesAtZeroEvent : Event
 {
-    public int Player;
-    public PlayerLivesAtZeroEvent(int cPlayer)
+    public int PlayerIndex;
+    public PlayerLivesAtZeroEvent(int cPlayerIndex)
     {
-        Player = cPlayer;
+        PlayerIndex = cPlayerIndex;
+    }
+}
+
+public class PlayerDamagedEvent : Event
+{
+    public int PlayerIndex;
+    public int Damage;
+    public PlayerDamagedEvent(int cPlayerIndex, int cDamage)
+    {
+        PlayerIndex = cPlayerIndex;
+        Damage = cDamage;
     }
 }
 
@@ -241,6 +252,26 @@ public class PlayerScoreMultiplierChangedEvent : Event
         Scale = cScale;
     }
 }
+
+public class EnemyDefeatedEvent : Event
+{
+    public int PlayerIndex;
+    public EnemyDefeatedEvent(int cPlayerIndex)
+    {
+        PlayerIndex = cPlayerIndex;
+    }
+}
+
+public class ObstacleDestroyedEvent : Event
+{
+    public int PlayerIndex;
+    public ObstacleDestroyedEvent(int cPlayerIndex)
+    {
+        PlayerIndex = cPlayerIndex;
+    }
+}
+
+
 
 #endregion
 
