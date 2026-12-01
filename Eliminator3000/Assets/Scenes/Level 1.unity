@@ -317525,7 +317525,7 @@ MonoBehaviour:
   enableQuickRestart: 1
   enableBackToMainMenu: 1
   enableNextlevel: 1
-  nextLevelName: Level 2
+  nextLevelName: Level 3 Alex
 --- !u!4 &566844745
 Transform:
   m_ObjectHideFlags: 0
@@ -502194,6 +502194,8 @@ MonoBehaviour:
   levelName: SampleScene
   Info: 
   levelIndex: 1
+  timeTillNextLevel: 2
+  nextLevelSceneName: Level 3 Alex
 --- !u!4 &921488530
 Transform:
   m_ObjectHideFlags: 0
