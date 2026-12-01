@@ -124,6 +124,7 @@ GameObject:
   - component: {fileID: 5832627450606735392}
   - component: {fileID: 471220609010298582}
   - component: {fileID: 5068877269814943956}
+  - component: {fileID: 7487952603297613672}
   - component: {fileID: -1965939530698700420}
   - component: {fileID: 9023769287737402404}
   - component: {fileID: 7460655747993194662}
@@ -234,6 +235,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.548231, y: 3.8478835, z: 3.89799}
   m_Center: {x: -0.046052936, y: 0.21716239, z: 0.47220868}
+--- !u!114 &7487952603297613672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3699308623078601662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 429452a55257a354db29459c6a9435cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  height: 3.2
+  width: 2.4
+  thickness: 0.22
+  towardCamera: 2
+  onlyAfterFirstHit: 0
+  hideNumbers: 1
+  fullColor: {r: 0.1, g: 1, b: 1, a: 1}
+  midColor: {r: 1, g: 0.2, b: 1, a: 1}
+  lowColor: {r: 1, g: 0.15, b: 0.1, a: 1}
+  materialOverride: {fileID: 0}
 --- !u!114 &-1965939530698700420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -812,6 +835,8 @@ MonoBehaviour:
   flashColor: {r: 3, g: 3, b: 3, a: 1}
   emissionBoost: 8
   duration: 0.15
+  flashCount: 2
+  flashGap: 0.06
   fade:
     serializedVersion: 2
     m_Curve:

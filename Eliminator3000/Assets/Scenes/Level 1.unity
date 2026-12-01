@@ -89858,6 +89858,9 @@ MonoBehaviour:
   dropHeight: 60
   dropDuration: 0.6
   randomDelay: 0.25
+  landClip: {fileID: 0}
+  landVolume: 1
+  maxHearDistance: 60
 --- !u!114 &161310942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89874,6 +89877,8 @@ MonoBehaviour:
   endPositionZ: 441.9
   totalWidthX: -15
   heightY: 0
+  useFixedSpacing: 0
+  spacing: 40
 --- !u!4 &161466822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3921032432807526067, guid: 2aac8faa745a4bb42a491482d3ea6d54, type: 3}
@@ -340663,6 +340668,9 @@ MonoBehaviour:
   dropHeight: 500
   dropDuration: 1
   randomDelay: 0
+  landClip: {fileID: 0}
+  landVolume: 1
+  maxHearDistance: 60
 --- !u!114 &611427607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340679,6 +340687,8 @@ MonoBehaviour:
   endPositionZ: 998.5
   totalWidthX: 17
   heightY: 0
+  useFixedSpacing: 0
+  spacing: 40
 --- !u!1001 &611449261
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -412887,6 +412897,9 @@ MonoBehaviour:
   dropHeight: 100
   dropDuration: 0.6
   randomDelay: 0.1
+  landClip: {fileID: 0}
+  landVolume: 1
+  maxHearDistance: 60
 --- !u!4 &749025184 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8709003143907446262, guid: 8fcb51de545b5574cb7faccf2a839e82, type: 3}
@@ -732261,6 +732274,8 @@ MonoBehaviour:
   endPositionZ: 785.9
   totalWidthX: 0
   heightY: 0
+  useFixedSpacing: 0
+  spacing: 40
 --- !u!114 &1325222945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -732278,6 +732293,9 @@ MonoBehaviour:
   dropHeight: 60
   dropDuration: 0.6
   randomDelay: 0.25
+  landClip: {fileID: 0}
+  landVolume: 1
+  maxHearDistance: 60
 --- !u!4 &1325232185 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3921032432807526067, guid: 2aac8faa745a4bb42a491482d3ea6d54, type: 3}
@@ -1053939,6 +1053957,9 @@ MonoBehaviour:
   dropHeight: 60
   dropDuration: 0.6
   randomDelay: 0.25
+  landClip: {fileID: 0}
+  landVolume: 1
+  maxHearDistance: 60
 --- !u!1001 &1908448623
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1095172,6 +1095193,9 @@ MonoBehaviour:
   dropHeight: 60
   dropDuration: 0.6
   randomDelay: 0.25
+  landClip: {fileID: 0}
+  landVolume: 1
+  maxHearDistance: 60
 --- !u!114 &1979854001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1095188,6 +1095212,8 @@ MonoBehaviour:
   endPositionZ: -35.81
   totalWidthX: 15.8
   heightY: 0
+  useFixedSpacing: 0
+  spacing: 40
 --- !u!4 &1980091521 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 846367646544632448, guid: f4aeaf50278c2a24ab97993efa261f09, type: 3}
