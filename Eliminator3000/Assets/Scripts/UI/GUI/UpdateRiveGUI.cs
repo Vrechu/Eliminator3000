@@ -1,13 +1,13 @@
 ﻿using Rive;
 using Rive.Components;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class UpdateRiveGUI : MonoBehaviour
 {
     [Header("PLAYER GUI OBJECTS")]    
     [SerializeField] private GameObject player0GUIObject;
     [SerializeField] private GameObject player1GUIObject;
+
 
     [Header("HEALTH AND LIVES"), SerializeField]
     private bool showHealthAndLives = false;
@@ -19,10 +19,11 @@ public class UpdateRiveGUI : MonoBehaviour
         p0HealthAmountProperty, p0LivesAmountProperty,
         p1HealthAmountProperty, p1LivesAmountProperty;
 
-    [Header("GUNS AND AMMO"),SerializeField] private bool showGunsAndAmmo = false;
+
+    [Header("GUNS AND AMMO"),SerializeField] 
+    private bool showGunsAndAmmo = false;
     [Header("Gun widgets: "), SerializeField] private RiveWidget p0GunWidget;
-    [SerializeField] private RiveWidget p1GunWidget;
-    
+    [SerializeField] private RiveWidget p1GunWidget;    
 
     [Header("Gun Property names: "), SerializeField] private string gunInstancePropertyName;
     [SerializeField] private string gunStatePropertyName;
@@ -47,14 +48,35 @@ public class UpdateRiveGUI : MonoBehaviour
         p0BaseGunAmmoProperty, p0RapidGunAmmoProperty, p0ClusterGunAmmoProperty, p0BoomerangGunAmmoProperty, p0HomingGunAmmoProperty,
         p1BaseGunAmmoProperty, p1RapidGunAmmoProperty, p1ClusterGunAmmoProperty, p1BoomerangGunAmmoProperty, p1HomingGunAmmoProperty;
     private ViewModelInstanceNumberProperty[] p0GunAmmoProperties, p1GunAmmoProperties;
+
     [Header("SCORE AND MULTIPLIER"), SerializeField]
     private bool showScoreAndMultiplier = false;
     [SerializeField] private RiveWidget p0ScoreWidget;
     [SerializeField] private RiveWidget p1ScoreWidget;
+
     [SerializeField] private string levelScoreAmountPropertyName, totalScoreAmountPropertyName, multiplierAmountPropertyname;
     private ViewModelInstanceNumberProperty
         p0LevelScoreAmountProperty, p0TotalScoreAmountProperty, p0MultiplierAmountProperty,
         p1LevelScoreAmountProperty, p1TotalScoreAmountProperty, p1MultiplierAmountProperty;
+
+
+    [Header("LEVEL END STATS"), SerializeField]
+    private bool showLevelEndStats = false;
+    [SerializeField] private RiveWidget levelEndStatsWidget;
+
+
+    [SerializeField]
+    private string
+        levelEndTwoPlayerBoolPropertyName,
+        p0ProgrssionPropertyName, p0EnemiesDefeatedProprtyName, p0ObstaclesDestroyedPropertyName, p0DamageTakenPropertyName, p0LevelScorePropertyName,
+        p1ProgrssionPropertyName, p1EnemiesDefeatedProprtyName, p1ObstaclesDestroyedPropertyName, p1DamageTakenPropertyName, p1LevelScorePropertyName,
+        combinedLevelScorePropertyname;
+
+    private ViewModelInstanceBooleanProperty levelEndTwoPlayerBoolProperty;
+    private ViewModelInstanceNumberProperty
+        p0LevelProgressionProperty, p0LevelEnemiesDefeatedStatProperty, p0LevelObstaclesDestroyedStatProperty, p0LevelDamageTakenStatProperty, p0LevelScoreStatProperty,
+        p1LevelProgressionProperty, p1LevelEnemiesDefeatedStatProperty, p1LevelObstaclesDestroyedStatProperty, p1LevelDamageTakenStatProperty, p1LevelScoreStatProperty,
+        combinedlevelScoreProperty;
 
     private void OnEnable()
     {
@@ -85,30 +107,45 @@ public class UpdateRiveGUI : MonoBehaviour
             EventBus<PlayerScoreMultiplierChangedEvent>.Subscribe(SetMultiplierGUI);
         }
 
-        //EventBus<GameWinEvent>.Subscribe(EnableWinGUI);
-        //EventBus<GameLoseEvent>.Subscribe(EnableLoseGUIgame);
-        //EventBus<LevelScoreCalculatedEvent>.Subscribe(OnLevelScoreCalculated);
+        if (showLevelEndStats)
+        {
+            if (levelEndStatsWidget != null) levelEndStatsWidget.OnWidgetStatusChanged += HandleScoreWidgetStatusChanges;
+            EventBus<LevelFinishedEvent>.Subscribe(OnLevelFinished);
+        }
     }
 
     private void OnDestroy()
     {
         EventBus<PlayerAvatarInstantiatedEvent>.UnSubscribe(OnPlayerAvatarInitiated);
+        if (showHealthAndLives)
+        {
+            if (p0HealthWidget != null) p0HealthWidget.OnWidgetStatusChanged -= HandleHealthWidgetStatusChanges;
+            if (p1HealthWidget != null) p1HealthWidget.OnWidgetStatusChanged -= HandleHealthWidgetStatusChanges;
+            EventBus<PlayerLivesChangedEvent>.UnSubscribe(SetLivesGUI);
+            EventBus<PlayerHealthChangedEvent>.UnSubscribe(SetHealthGUI);
+        }
 
-        if (p0HealthWidget != null) p0HealthWidget.OnWidgetStatusChanged -= HandleHealthWidgetStatusChanges;
-        if (p1HealthWidget != null) p1HealthWidget.OnWidgetStatusChanged -= HandleHealthWidgetStatusChanges;
-        EventBus<PlayerLivesChangedEvent>.UnSubscribe(SetLivesGUI);
-        EventBus<PlayerHealthChangedEvent>.UnSubscribe(SetHealthGUI);
+        if (showGunsAndAmmo)
+        {
+            if (p0GunWidget != null) p0GunWidget.OnWidgetStatusChanged -= HandleGunWidgetStatusChanges;
+            if (p1GunWidget != null) p1GunWidget.OnWidgetStatusChanged -= HandleGunWidgetStatusChanges;
+            EventBus<PlayerGunSwapEvent>.UnSubscribe(OnGunSwap);
+            EventBus<PlayerGunAmmoChangedEvent>.UnSubscribe(OnAmmoChanged);
+        }
 
-        if (p0GunWidget != null) p0GunWidget.OnWidgetStatusChanged -= HandleGunWidgetStatusChanges;
-        if (p1GunWidget != null) p1GunWidget.OnWidgetStatusChanged -= HandleGunWidgetStatusChanges;
-        EventBus<PlayerGunSwapEvent>.UnSubscribe(OnGunSwap);
-        EventBus<PlayerGunAmmoChangedEvent>.UnSubscribe(OnAmmoChanged);
+        if (showScoreAndMultiplier)
+        {
+            if (p0ScoreWidget != null) p0ScoreWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
+            if (p1ScoreWidget != null) p1ScoreWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
+            EventBus<PlayerScoreChangedEvent>.UnSubscribe(SetLevelScoreGUI);
+            EventBus<PlayerScoreMultiplierChangedEvent>.UnSubscribe(SetMultiplierGUI);
+        }
 
-        if (p0ScoreWidget != null) p0ScoreWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
-        if (p1ScoreWidget != null) p1ScoreWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
-        EventBus<PlayerScoreChangedEvent>.UnSubscribe(SetLevelScoreGUI);
-        EventBus<PlayerScoreMultiplierChangedEvent>.UnSubscribe(SetMultiplierGUI);
-
+        if (showLevelEndStats)
+        {
+            if (levelEndStatsWidget != null) levelEndStatsWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
+            EventBus<LevelFinishedEvent>.UnSubscribe(OnLevelFinished);
+        }
 
         //EventBus<GameWinEvent>.UnSubscribe(EnableWinGUI);
         //EventBus<GameLoseEvent>.UnSubscribe(EnableLoseGUIgame);
@@ -127,9 +164,29 @@ public class UpdateRiveGUI : MonoBehaviour
         //if (loseGUI.enabled) loseGUI.enabled = false;
         //if (finalScoreGUI.enabled) finalScoreGUI.enabled = false;
 
-        if (player0GUIObject.activeSelf) player0GUIObject.SetActive(false);
-        if (player1GUIObject.activeSelf) player1GUIObject.SetActive(false);
+        if (player0GUIObject != null && player0GUIObject.activeSelf) player0GUIObject.SetActive(false);
+        if (player1GUIObject != null && player1GUIObject.activeSelf) player1GUIObject.SetActive(false);
+        if (levelEndStatsWidget != null && levelEndStatsWidget.gameObject.activeSelf) levelEndStatsWidget.gameObject.SetActive(false);
     }
+
+    private void OnPlayerAvatarInitiated(PlayerAvatarInstantiatedEvent _playerAvatarInstantiatedEvent)
+    {
+        EnablePlayerGUI(_playerAvatarInstantiatedEvent.PlayerIndex, true);
+    }
+
+    private void EnablePlayerGUI(int _playerIndex, bool _enable)
+    {
+        if (_playerIndex == 0)
+        {
+            player0GUIObject.SetActive(_enable);
+        }
+        else if (_playerIndex == 1)
+        {
+            player1GUIObject.SetActive(_enable);
+        }
+    }
+
+    #region health and lives
 
     private void HandleHealthWidgetStatusChanges()
     {
@@ -146,6 +203,61 @@ public class UpdateRiveGUI : MonoBehaviour
         }
     }
 
+    private void SetLivesGUI(PlayerLivesChangedEvent _playerLivesChangedEvent)
+    {
+        if (!showHealthAndLives) return;
+        if (p0LivesAmountProperty != null && _playerLivesChangedEvent.PlayerIndex == 0)
+        {
+            p0LivesAmountProperty.Value = _playerLivesChangedEvent.NewLives;
+        }
+        else if (p1LivesAmountProperty != null && _playerLivesChangedEvent.PlayerIndex == 1)
+        {
+            p1LivesAmountProperty.Value = _playerLivesChangedEvent.NewLives;
+        }
+    }
+
+    private void SetHealthGUI(PlayerHealthChangedEvent _playerHealthChangedEvent)
+    {
+        if (!showHealthAndLives) return;
+        if (p0HealthAmountProperty != null && _playerHealthChangedEvent.PlayerIndex == 0)
+        {
+            p0HealthAmountProperty.Value = _playerHealthChangedEvent.NewHealth;
+        }
+        else if (p1HealthAmountProperty != null && _playerHealthChangedEvent.PlayerIndex == 1)
+        {
+            p1HealthAmountProperty.Value = _playerHealthChangedEvent.NewHealth;
+        }
+    }
+
+    private void SetLevelScoreGUI(PlayerScoreChangedEvent _scoreChangedEvent)
+    {
+        if (!showScoreAndMultiplier) return;
+        if (p0LevelScoreAmountProperty != null && _scoreChangedEvent.PlayerIndex == 0)
+        {
+            p0LevelScoreAmountProperty.Value = _scoreChangedEvent.NewScore;
+        }
+        else if (p1LevelScoreAmountProperty != null && _scoreChangedEvent.PlayerIndex == 1)
+        {
+            p1LevelScoreAmountProperty.Value = _scoreChangedEvent.NewScore;
+        }
+    }
+
+    private void SetMultiplierGUI(PlayerScoreMultiplierChangedEvent _playerScoreMultiplierChangedEvent)
+    {
+        if (!showScoreAndMultiplier) return;
+        if (p0MultiplierAmountProperty != null && _playerScoreMultiplierChangedEvent.Player == 0)
+        {
+            p0MultiplierAmountProperty.Value = _playerScoreMultiplierChangedEvent.NewMultiplier;
+        }
+        else if (p1MultiplierAmountProperty != null && _playerScoreMultiplierChangedEvent.Player == 1)
+        {
+            p1MultiplierAmountProperty.Value = _playerScoreMultiplierChangedEvent.NewMultiplier;
+        }
+    }
+
+    #endregion
+
+    #region guns and ammo
     private void HandleGunWidgetStatusChanges()
     {
         if (!showGunsAndAmmo) return;
@@ -193,91 +305,6 @@ public class UpdateRiveGUI : MonoBehaviour
         else { p1GunStateProperties = states; p1GunIconProperties = icons; p1GunAmmoProperties = ammos; }
     }
 
-    private void HandleScoreWidgetStatusChanges()
-    {
-        if (!showScoreAndMultiplier) return;
-        if (p0ScoreWidget.Status == WidgetStatus.Loaded)
-        {
-            p0LevelScoreAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(levelScoreAmountPropertyName);
-            p0TotalScoreAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(totalScoreAmountPropertyName);
-            p0MultiplierAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(multiplierAmountPropertyname);
-        }
-        if (p1ScoreWidget.Status == WidgetStatus.Loaded)
-        {
-            p1LevelScoreAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(levelScoreAmountPropertyName);
-            p1TotalScoreAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(totalScoreAmountPropertyName);
-            p1MultiplierAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(multiplierAmountPropertyname);
-        }
-    }
-
-    private void OnPlayerAvatarInitiated(PlayerAvatarInstantiatedEvent _playerAvatarInstantiatedEvent)
-    {
-        EnablePlayerGUI(_playerAvatarInstantiatedEvent.PlayerIndex, true);
-    }
-
-    private void EnablePlayerGUI(int _playerIndex, bool _enable)
-    {
-        if (_playerIndex == 0)
-        {
-            player0GUIObject.SetActive(_enable);
-        }
-        else if (_playerIndex == 1)
-        {
-            player1GUIObject.SetActive(_enable);
-        }
-    }
-
-    private void SetLivesGUI(PlayerLivesChangedEvent _playerLivesChangedEvent)
-    {
-        if (!showHealthAndLives) return;
-        if (p0LivesAmountProperty != null &&_playerLivesChangedEvent.Player == 0)
-        {
-            p0LivesAmountProperty.Value = _playerLivesChangedEvent.NewLives;
-        }
-        else if (p1LivesAmountProperty != null && _playerLivesChangedEvent.Player == 1)
-        {
-            p1LivesAmountProperty.Value = _playerLivesChangedEvent.NewLives;
-        }
-    }
-
-    private void SetHealthGUI(PlayerHealthChangedEvent _playerHealthChangedEvent)
-    {
-        if (!showHealthAndLives) return;
-        if (p0HealthAmountProperty != null && _playerHealthChangedEvent.Player == 0)
-        {
-            p0HealthAmountProperty.Value = _playerHealthChangedEvent.NewHealth;
-        }
-        else if (p1HealthAmountProperty != null &&_playerHealthChangedEvent.Player == 1)
-        {
-            p1HealthAmountProperty.Value = _playerHealthChangedEvent.NewHealth;
-        }
-    }
-
-    private void SetLevelScoreGUI(PlayerScoreChangedEvent _scoreChangedEvent)
-    {
-        if (!showScoreAndMultiplier) return;
-        if (p0LevelScoreAmountProperty != null && _scoreChangedEvent.PlayerIndex == 0)
-        {
-            p0LevelScoreAmountProperty.Value = _scoreChangedEvent.NewScore;
-        }
-        else if (p1LevelScoreAmountProperty != null && _scoreChangedEvent.PlayerIndex == 1)
-        {
-            p1LevelScoreAmountProperty.Value = _scoreChangedEvent.NewScore;
-        }
-    }
-
-    private void SetMultiplierGUI(PlayerScoreMultiplierChangedEvent _playerScoreMultiplierChangedEvent)
-    {
-        if (!showScoreAndMultiplier) return;
-        if (p0MultiplierAmountProperty != null && _playerScoreMultiplierChangedEvent.Player == 0)
-        {
-            p0MultiplierAmountProperty.Value = _playerScoreMultiplierChangedEvent.NewMultiplier;
-        }
-        else if (p1MultiplierAmountProperty != null && _playerScoreMultiplierChangedEvent.Player == 1)
-        {
-            p1MultiplierAmountProperty.Value = _playerScoreMultiplierChangedEvent.NewMultiplier;
-        }
-    }
 
     private void OnGunSwap(PlayerGunSwapEvent _playerGunSwapEvent)
     {
@@ -365,12 +392,12 @@ public class UpdateRiveGUI : MonoBehaviour
                 Debug.LogError("GunIndex Out of bounds!");
                 return;
             }
-            if (_playerGunAmmoChangedEvent.MaxAmmo == 0) 
+            if (_playerGunAmmoChangedEvent.MaxAmmo == 0)
             {
                 p0GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 0;
                 return;
             }
-            p0GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 
+            p0GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value =
                 100f / _playerGunAmmoChangedEvent.MaxAmmo * _playerGunAmmoChangedEvent.NewAmmo;
         }
         if (_playerGunAmmoChangedEvent.PlayerIndex == 1)
@@ -381,52 +408,65 @@ public class UpdateRiveGUI : MonoBehaviour
                 Debug.LogError("GunIndex Out of bounds!");
                 return;
             }
-            if (_playerGunAmmoChangedEvent.MaxAmmo == 0) 
+            if (_playerGunAmmoChangedEvent.MaxAmmo == 0)
             {
                 p1GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 0;
                 return;
             }
-            p1GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 
+            p1GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value =
                 100f / _playerGunAmmoChangedEvent.MaxAmmo * _playerGunAmmoChangedEvent.NewAmmo;
         }
     }
 
+    #endregion
 
-    /*private void EnableWinGUI(GameWinEvent _winEvent)
+    #region score and multiplier
+    private void HandleScoreWidgetStatusChanges()
     {
-        winGUI.enabled = true;
-        finalScoreGUI.enabled = true;
+        if (!showScoreAndMultiplier) return;
+        if (p0ScoreWidget.Status == WidgetStatus.Loaded)
+        {
+            p0LevelScoreAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(levelScoreAmountPropertyName);
+            p0TotalScoreAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(totalScoreAmountPropertyName);
+            p0MultiplierAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(multiplierAmountPropertyname);
+        }
+        if (p1ScoreWidget.Status == WidgetStatus.Loaded)
+        {
+            p1LevelScoreAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(levelScoreAmountPropertyName);
+            p1TotalScoreAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(totalScoreAmountPropertyName);
+            p1MultiplierAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(multiplierAmountPropertyname);
+        }
+    }
+    #endregion
+
+    #region End stats
+    private void HandleLevelEndStatsStatusChanged()
+    {
+        if (!showLevelEndStats) return;
+        if (levelEndStatsWidget.Status == WidgetStatus.Loaded)
+        {
+            levelEndTwoPlayerBoolProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetBooleanProperty(levelEndTwoPlayerBoolPropertyName);
+
+            p0LevelProgressionProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p0ProgrssionPropertyName);
+            p0LevelEnemiesDefeatedStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p0EnemiesDefeatedProprtyName);
+            p0LevelObstaclesDestroyedStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p0ObstaclesDestroyedPropertyName);
+            p0LevelDamageTakenStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p0DamageTakenPropertyName);
+            p0LevelScoreStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p0LevelScorePropertyName);
+
+            p1LevelProgressionProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p1ProgrssionPropertyName);
+            p1LevelEnemiesDefeatedStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p1EnemiesDefeatedProprtyName);
+            p1LevelObstaclesDestroyedStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p1ObstaclesDestroyedPropertyName);
+            p1LevelDamageTakenStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p1DamageTakenPropertyName);
+            p1LevelScoreStatProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(p1LevelScorePropertyName);
+
+            combinedlevelScoreProperty = levelEndStatsWidget.StateMachine.ViewModelInstance.GetNumberProperty(combinedLevelScorePropertyname);
+        }
     }
 
-    private void EnableLoseGUIgame(GameLoseEvent _loseEvent)
+    private void OnLevelFinished(LevelFinishedEvent _levelFinishedEvent)
     {
-        loseGUI.enabled = true;
-        finalScoreGUI.enabled = true;
-    }*/
-
-
-    /*private void OnLevelScoreCalculated(LevelScoreCalculatedEvent _levelScoreCalculatedEvent)
-    {
-        if (levelScoreCalculated) return;
-        levelScoreCalculated = true;
-        List<KeyValuePair<int, int>> playerLevelScores = new List<KeyValuePair<int, int>> { new KeyValuePair<int, int>(0, 0), new KeyValuePair<int, int>(1, 0) };
-
-        for (int i = 0; i < PlayerProfileManager.Instance.PlayerProfiles.Length; i++)
-        {
-            if (PlayerProfileManager.Instance.PlayersJoined[i])
-            {
-                playerLevelScores[i] = new KeyValuePair<int, int>(i, PlayerProfileManager.Instance.PlayerProfiles[i].LevelScores[_levelScoreCalculatedEvent.LevelIndex]);
-            }
-        }
-
-        playerLevelScores.Sort((pair1, pair2) => pair2.Value.CompareTo(pair1.Value));
-        finalScoreGUI.text = "Final Scores:\n";
-        for (int i = 0; i < 2; i++)
-        {
-            if (!PlayerProfileManager.Instance.PlayersJoined[playerLevelScores[i].Key]) continue;
-            finalScoreGUI.text += $"Player {playerLevelScores[i].Key + 1} Score: {playerLevelScores[i].Value} \n";
-        }
-    }*/
-
-
+        if (!showLevelEndStats) return;
+        levelEndTwoPlayerBoolProperty.Value = PlayerProfileManager.Instance.PlayersJoined[1];
+    }
+    #endregion
 }
