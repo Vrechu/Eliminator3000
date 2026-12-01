@@ -1,6 +1,7 @@
 ﻿using Rive;
 using Rive.Components;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class UpdateRiveGUI : MonoBehaviour
 {
@@ -35,6 +36,12 @@ public class UpdateRiveGUI : MonoBehaviour
         p1BaseGunIconProperty, p1RapidGunIconProperty, p1ClusterGunIconProperty, p1BoomerangGunIconProperty, p1HomingGunIconProperty;
 
     private ViewModelInstanceEnumProperty[] p0GunStateProperties, p1GunStateProperties, p0GunIconProperties, p1GunIconProperties;
+
+    [Header("Gun availability"), SerializeField]
+    private bool[] gunImplemented = { true, true, true, false, false };
+
+    private bool IsGunImplemented(int index) =>
+        index >= 0 && index < gunImplemented.Length && gunImplemented[index];
 
     private ViewModelInstanceNumberProperty 
         p0BaseGunAmmoProperty, p0RapidGunAmmoProperty, p0ClusterGunAmmoProperty, p0BoomerangGunAmmoProperty, p0HomingGunAmmoProperty,
@@ -169,7 +176,17 @@ public class UpdateRiveGUI : MonoBehaviour
             states[i] = gun.GetEnumProperty(gunStatePropertyName);
             icons[i] = gun.GetEnumProperty(gunIconPropertyName);
             ammos[i] = gun.GetNumberProperty(gunAmmoPropertyName);
-            icons[i].Value = iconNames[i];   // replaces SetGunIcons()
+
+            if (IsGunImplemented(i))
+            {
+                icons[i].Value = iconNames[i];
+            }
+            else
+            {
+                // Gun not in the build yet: show it as locked with no ammo
+                states[i].Value = "Unequipped";
+                ammos[i].Value = 0;
+            }
         }
 
         if (player == 0) { p0GunStateProperties = states; p0GunIconProperties = icons; p0GunAmmoProperties = ammos; }
@@ -281,6 +298,11 @@ public class UpdateRiveGUI : MonoBehaviour
 
             for (int i = 0; p0GunStateProperties.Length > i; i++)
             {
+                if (!IsGunImplemented(i))
+                {
+                    p0GunStateProperties[i].Value = "Unequipped";
+                    continue;
+                }
                 if (i >= _ammos.Length) break;
                 if (i == _gunIndex)
                 {
@@ -343,7 +365,13 @@ public class UpdateRiveGUI : MonoBehaviour
                 Debug.LogError("GunIndex Out of bounds!");
                 return;
             }
-            p0GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = _playerGunAmmoChangedEvent.NewAmmo;
+            if (_playerGunAmmoChangedEvent.MaxAmmo == 0) 
+            {
+                p0GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 0;
+                return;
+            }
+            p0GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 
+                100f / _playerGunAmmoChangedEvent.MaxAmmo * _playerGunAmmoChangedEvent.NewAmmo;
         }
         if (_playerGunAmmoChangedEvent.PlayerIndex == 1)
         {
@@ -353,7 +381,13 @@ public class UpdateRiveGUI : MonoBehaviour
                 Debug.LogError("GunIndex Out of bounds!");
                 return;
             }
-            p1GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = _playerGunAmmoChangedEvent.NewAmmo;
+            if (_playerGunAmmoChangedEvent.MaxAmmo == 0) 
+            {
+                p1GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 0;
+                return;
+            }
+            p1GunAmmoProperties[_playerGunAmmoChangedEvent.GunIndex].Value = 
+                100f / _playerGunAmmoChangedEvent.MaxAmmo * _playerGunAmmoChangedEvent.NewAmmo;
         }
     }
 
