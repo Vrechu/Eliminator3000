@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1986516880988417489}
   - component: {fileID: 8424526041907571862}
   - component: {fileID: 7036849482840387080}
+  - component: {fileID: 5932524934307771799}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -118,6 +119,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ef365dd63fc18d4bb2f1d4591c018be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LivesManager
+  maxLives: 3
+  maxHealth: 100
 --- !u!114 &8424526041907571862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +133,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 532d6a4d32c2f244191eb3bb02b7a72c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  scoreFileName: Scores
+  minMultiplier: 1
+  maxMultiplier: 99
+  startMultiplierDecreaseTime: 10
+  decreaseIntervalTime: 0.5
+  multiplierDecreaseAmount: 1
 --- !u!114 &7036849482840387080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,3 +155,19 @@ MonoBehaviour:
   - {fileID: 5648227213499969200, guid: fa1ca7d95c2ae384791df14654003c81, type: 3}
   - {fileID: 646614995034292941, guid: 2daf2ce73200d254d8f82e846880ec90, type: 3}
   PlayersJoined: 0000
+--- !u!114 &5932524934307771799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2854620704518527146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffc52977df17e5141ba92637824e5c5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  audioSourcePrefab: {fileID: 3403218459009530562, guid: 5c78a96386ac2d34db7be759195aa989, type: 3}
+  numberOfAudioSources: 20
+  audioClipProfiles:
+  - {fileID: 11400000, guid: 06e66fc6166674a4d887f597a6e89352, type: 2}

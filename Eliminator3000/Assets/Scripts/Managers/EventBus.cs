@@ -457,11 +457,11 @@ public class BlackHoleDespawnEvent : Event
 
 public class  PlaySoundAtObjectEvent : Event
 {
-    public GameObject TargetObject;
     public string AudioClipName;
-    public PlaySoundAtObjectEvent(GameObject cTargetObject, string cAudioClipName)
+    public GameObject TargetObject;
+    public PlaySoundAtObjectEvent( string cAudioClipName, GameObject cTargetObject)
     {
-        TargetObject = cTargetObject;
         AudioClipName = cAudioClipName;
+        TargetObject = cTargetObject;
     }
 }
