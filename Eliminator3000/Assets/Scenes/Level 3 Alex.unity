@@ -351128,7 +351128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelInfo
   levelName: SampleScene
   Info: 
-  levelIndex: 1
+  levelIndex: 2
   timeTillNextLevel: 2
   nextLevelSceneName: MenuScene
 --- !u!4 &921488530
