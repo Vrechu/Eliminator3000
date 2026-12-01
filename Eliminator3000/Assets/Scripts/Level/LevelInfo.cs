@@ -13,6 +13,16 @@ public class LevelInfo : MonoBehaviour
     Timer nextLevelTimer;
     private bool levelFinished = false;
 
+    private void OnEnable()
+    {
+        EventBus<LevelFinishedEvent>.Subscribe(OnLevelFinished);
+    }
+
+    private void OnDestroy()
+    {
+        EventBus<LevelFinishedEvent>.UnSubscribe(OnLevelFinished);
+    }
+
     private void Start()
     {
         if (levelIndex < 1) EventBus<MainMenuEnterEvent>.Publish(new MainMenuEnterEvent()); 
@@ -27,5 +37,10 @@ public class LevelInfo : MonoBehaviour
         {
             EventBus<LoadSceneEvent>.Publish(new LoadSceneEvent(nextLevelSceneName));
         }
+    }
+
+    private void OnLevelFinished(LevelFinishedEvent _levelFinishedEvent)
+    {
+        levelFinished = true;
     }
 }
