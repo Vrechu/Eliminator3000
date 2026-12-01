@@ -63,6 +63,9 @@ public class BuildingSideSpawner : MonoBehaviour
     [Tooltip("Base distance between building spawn points along the track.")]
     public float spacing = 35f;
 
+    [Tooltip("Random variation in spacing between building rows (percentage). 0 = uniform spacing.")]
+    [Range(0f, 100f)] public float spacingRandomnessPercent = 0f;
+
     [Header("Road Offsets & Height")]
     public float leftOffset = -25f;
     public float rightOffset = 25f;
@@ -131,9 +134,12 @@ public class BuildingSideSpawner : MonoBehaviour
         var sideRng = new System.Random(randomSeed + 12345);
         var zoneRng = new System.Random(randomSeed + 999);
         var colorRng = new System.Random(randomSeed + 777);
+        var spacingRng = new System.Random(randomSeed + 2222);
         windowRng = new System.Random(randomSeed + 555);
 
-        for (float z = startZ; z <= endZ; z += spacing)
+        float z = startZ;
+
+        while (z <= endZ)
         {
             OpenZone zone = null;
             foreach (var oz in openZones)
@@ -153,6 +159,11 @@ public class BuildingSideSpawner : MonoBehaviour
 
             SpawnBuildingSide(z, leftOffset, sideRng, colorRng, leftOn, offL);
             SpawnBuildingSide(z, rightOffset, sideRng, colorRng, rightOn, offR);
+
+            // Randomise the distance to the next spawn row.
+            float randomFactor = (float)(spacingRng.NextDouble() * 2.0 - 1.0);
+            float spacingVariation = spacing * (spacingRandomnessPercent / 100f);
+            z += spacing + (randomFactor * spacingVariation);
         }
 
         Debug.Log("Buildings generated cleanly without overlap!");
