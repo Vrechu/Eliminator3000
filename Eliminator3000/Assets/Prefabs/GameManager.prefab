@@ -167,6 +167,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffc52977df17e5141ba92637824e5c5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  soundTracks:
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
   audioSourcePrefab: {fileID: 3403218459009530562, guid: 5c78a96386ac2d34db7be759195aa989, type: 3}
   numberOfAudioSources: 20
   audioClipProfiles:
