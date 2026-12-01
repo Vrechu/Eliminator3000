@@ -465,3 +465,8 @@ public class  PlaySoundAtObjectEvent : Event
         TargetObject = cTargetObject;
     }
 }
+
+public class MusicReadyEvent : Event
+{
+    public MusicReadyEvent() { }
+}

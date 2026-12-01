@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
+    [SerializeField] private AudioClipProfile[] soundTracks;
     [SerializeField] private GameObject audioSourcePrefab;
     [SerializeField] private int numberOfAudioSources = 10;
     private List<AudioSourceObject> audioSourceObjects = new List<AudioSourceObject>();
@@ -12,11 +13,13 @@ public class SoundManager : MonoBehaviour
     private void OnEnable()
     {
         EventBus<PlaySoundAtObjectEvent>.Subscribe(OnPlaySoundAtObjectEvent);
+        EventBus<LevelEnteredEvent>.Subscribe(OnLevelEntered);
     }
 
     private void OnDestroy()
     {
         EventBus<PlaySoundAtObjectEvent>.UnSubscribe(OnPlaySoundAtObjectEvent);
+        EventBus<LevelEnteredEvent>.UnSubscribe(OnLevelEntered);
     }
 
     private void Start()
@@ -70,7 +73,6 @@ public class SoundManager : MonoBehaviour
             if (audioClipProfile.OverwriteOnAllSourcesTaken && !activeAndOverridableAudioSources.Contains(availableSourceObject))
             {
                 activeAndOverridableAudioSources.Add(availableSourceObject);
-                Debug.Log("Added AudioSourceObject to activeAndOverridableAudioSources: " +activeAndOverridableAudioSources.Count);
             }
         }
         else
@@ -107,5 +109,25 @@ public class SoundManager : MonoBehaviour
             activeAndOverridableAudioSources.Remove(audioSourceObject);
         }
         return activeAndOverridableAudioSources;
+    }
+
+    private void OnLevelEntered(LevelEnteredEvent _levelEnteredEvent)
+    {
+        if (_levelEnteredEvent.LevelIndex < 0 || _levelEnteredEvent.LevelIndex > soundTracks.Length)
+        {
+            Debug.LogWarning($"Level index {_levelEnteredEvent.LevelIndex} is out of bounds for soundTracks array.");
+            return;
+        }
+        if (PlayMusic.Instance == null)
+        {
+            Debug.LogWarning("PlayMusic instance is null. Cannot play music.");
+            return;
+        }
+        if (soundTracks[_levelEnteredEvent.LevelIndex] == null)
+        {
+            Debug.LogWarning($"Sound track for level index {_levelEnteredEvent.LevelIndex} is null.");
+            return;
+        }
+        PlayMusic.Instance.Play(soundTracks[_levelEnteredEvent.LevelIndex]);
     }
 }
