@@ -6,6 +6,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private GameObject audioSourcePrefab;
     [SerializeField] private int numberOfAudioSources = 10;
     private List<AudioSourceObject> audioSourceObjects = new List<AudioSourceObject>();
+    private List<AudioSourceObject> activeAndOverridableAudioSources = new List<AudioSourceObject>();
     [SerializeField] private AudioClipProfile[] audioClipProfiles;
 
     private void OnEnable()
@@ -32,16 +33,26 @@ public class SoundManager : MonoBehaviour
         }
     }
 
-
     private AudioSourceObject NextAvailableSourceObject()
     {
-        foreach (var audioSourceObject in audioSourceObjects)
+        foreach (AudioSourceObject audioSourceObject in audioSourceObjects)
         {
             if (audioSourceObject.Available)
             {
                 return audioSourceObject;
             }
         }
+
+        List<AudioSourceObject> overwritableList = CheckOverwritableList();
+
+        AudioSourceObject tempObject;
+        foreach (AudioSourceObject audioSourceObject in overwritableList)
+        {
+            tempObject = audioSourceObject;
+            activeAndOverridableAudioSources.Remove(tempObject);
+            return audioSourceObject;            
+        }
+
         return null;
     }
 
@@ -56,6 +67,11 @@ public class SoundManager : MonoBehaviour
         if (availableSourceObject != null)
         {
             availableSourceObject.PlayAndFollow(audioClipProfile, targetObject);
+            if (audioClipProfile.OverwriteOnAllSourcesTaken && !activeAndOverridableAudioSources.Contains(availableSourceObject))
+            {
+                activeAndOverridableAudioSources.Add(availableSourceObject);
+                Debug.Log("Added AudioSourceObject to activeAndOverridableAudioSources: " +activeAndOverridableAudioSources.Count);
+            }
         }
         else
         {
@@ -67,12 +83,29 @@ public class SoundManager : MonoBehaviour
     {
         foreach (var audioClipProfile in audioClipProfiles)
         {
-            if (audioClipProfile.CLipName == clipName)
+            if (audioClipProfile.ClipName == clipName)
             {
                 return audioClipProfile;
             }
         }
         Debug.LogWarning($"AudioClipProfile with name '{clipName}' not found.");
         return null;
+    }
+
+    private List<AudioSourceObject> CheckOverwritableList()
+    {
+        List<AudioSourceObject> tempList = new List<AudioSourceObject>();
+        foreach (AudioSourceObject audioSourceObject in activeAndOverridableAudioSources)
+        {
+            if (audioSourceObject.Available)
+            {
+                tempList.Add(audioSourceObject);
+            }
+        }
+        foreach (AudioSourceObject audioSourceObject in tempList)
+        {
+            activeAndOverridableAudioSources.Remove(audioSourceObject);
+        }
+        return activeAndOverridableAudioSources;
     }
 }
