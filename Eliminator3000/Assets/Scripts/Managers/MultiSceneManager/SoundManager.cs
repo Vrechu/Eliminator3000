@@ -14,12 +14,14 @@ public class SoundManager : MonoBehaviour
     {
         EventBus<PlaySoundAtObjectEvent>.Subscribe(OnPlaySoundAtObjectEvent);
         EventBus<LevelEnteredEvent>.Subscribe(OnLevelEntered);
+        EventBus<MainMenuEnterEvent>.Subscribe(MainMenuEntered);
     }
 
     private void OnDestroy()
     {
         EventBus<PlaySoundAtObjectEvent>.UnSubscribe(OnPlaySoundAtObjectEvent);
         EventBus<LevelEnteredEvent>.UnSubscribe(OnLevelEntered);
+        EventBus<MainMenuEnterEvent>.UnSubscribe(MainMenuEntered);
     }
 
     private void Start()
@@ -113,7 +115,7 @@ public class SoundManager : MonoBehaviour
 
     private void OnLevelEntered(LevelEnteredEvent _levelEnteredEvent)
     {
-        if (_levelEnteredEvent.LevelIndex < 0 || _levelEnteredEvent.LevelIndex > soundTracks.Length)
+        if (_levelEnteredEvent.LevelIndex < 1 || _levelEnteredEvent.LevelIndex > soundTracks.Length)
         {
             Debug.LogWarning($"Level index {_levelEnteredEvent.LevelIndex} is out of bounds for soundTracks array.");
             return;
@@ -129,5 +131,20 @@ public class SoundManager : MonoBehaviour
             return;
         }
         PlayMusic.Instance.Play(soundTracks[_levelEnteredEvent.LevelIndex]);
+    }
+
+    private void MainMenuEntered(MainMenuEnterEvent _mainMenuEnterEvent)
+    {
+        if (PlayMusic.Instance == null)
+        {
+            Debug.LogWarning("PlayMusic instance is null. Cannot play music.");
+            return;
+        }
+        if (soundTracks[0] == null)
+        {
+            Debug.LogWarning($"Sound track for level index {0} is null.");
+            return;
+        }
+        PlayMusic.Instance.Play(soundTracks[0]);
     }
 }
