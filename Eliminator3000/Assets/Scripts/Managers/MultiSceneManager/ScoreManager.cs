@@ -12,19 +12,22 @@ public class ScoreManager : MonoBehaviour
     private int currentLevelIndex = 0;
 
     public List<KeyValuePair<string, int>> ScoreList = new List<KeyValuePair<string, int>>();
-
+    [Header("Score File Settings")] private int levelAmount = 0;
     [SerializeField] private string scoreFileName = "Scores";
     private string scoreFilePath;
 
-    [Header("Multiplier Settings"),SerializeField] private int minMultiplier = 1;
+    [Header("Multiplier Settings"), SerializeField] private int minMultiplier = 1;
     [SerializeField] private int maxMultiplier = 99;
     private int[] scoreMultipliers = new int[2] { 1, 1 };
 
     private Timer[] startDecreaseTimers = new Timer[2], decreaseIntervalTimers = new Timer[2], multiplierPickupTimers = new Timer[2];
     [SerializeField] private float startMultiplierDecreaseTime = 10f, decreaseIntervalTime = 0.5f;
-    [SerializeField]private int multiplierDecreaseAmount = 1;
+    [SerializeField] private int multiplierDecreaseAmount = 1;
 
     private float[] multiplierScaleFactors = new float[2] { 1, 1 };
+
+    private int[] levelProgressStats = {0, 0}, levelEnemiesDefeatedStats = {0, 0}, levelObstaclesDestroyedStats = {0, 0}, damageTakenStats = {0, 0};
+
 
     private void Awake()
     {
@@ -41,28 +44,40 @@ public class ScoreManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventBus<PlayerScoredEvent>.Subscribe(OnPlayerScored);
-        EventBus<PlayerHitEvent>.Subscribe(OnPlayerHit);
+        EventBus<LevelEnteredEvent>.Subscribe(OnLevelEntered);
         EventBus<PlayerAvatarInstantiatedEvent>.Subscribe(OnPlayerSpawned);
         EventBus<LevelFinishedEvent>.Subscribe(OnLevelFinished);
-        EventBus<GameFinishedEvent>.Subscribe(OnGameFinished);
         EventBus<GameLoseEvent>.Subscribe(OnGameLost);
-        EventBus<PlayerScoreMultiplierGainedEvent>.Subscribe(OnEnemyKilled);
+        EventBus<GameFinishedEvent>.Subscribe(OnGameFinished);
+
+        EventBus<PlayerScoredEvent>.Subscribe(OnPlayerScored);
+        EventBus<PlayerHitEvent>.Subscribe(OnPlayerHit);
+        EventBus<PlayerScoreMultiplierGainedEvent>.Subscribe(OnMultiplierGained);
         EventBus<PlayerprojectileMissedEvent>.Subscribe(OnPlayerMissed);
         EventBus<PlayerScoreMultiplierPickupEvent>.Subscribe(OnScoreMultiplierPickup);
+
+        EventBus<EnemyDefeatedEvent>.Subscribe(OnEnemyDefeated);
+        EventBus<ObstacleDestroyedEvent>.Subscribe(OnObstacleDestroyed);
+        EventBus<PlayerDamagedEvent>.Subscribe(OnPlayerDamageTaken);
     }
 
     private void OnDestroy()
     {
-        EventBus<PlayerScoredEvent>.UnSubscribe(OnPlayerScored);
-        EventBus<PlayerHitEvent>.UnSubscribe(OnPlayerHit);
+        EventBus<LevelEnteredEvent>.UnSubscribe(OnLevelEntered);
         EventBus<PlayerAvatarInstantiatedEvent>.UnSubscribe(OnPlayerSpawned);
         EventBus<LevelFinishedEvent>.UnSubscribe(OnLevelFinished);
-        EventBus<GameFinishedEvent>.UnSubscribe(OnGameFinished);
         EventBus<GameLoseEvent>.UnSubscribe(OnGameLost);
-        EventBus<PlayerScoreMultiplierGainedEvent>.UnSubscribe(OnEnemyKilled);
+        EventBus<GameFinishedEvent>.UnSubscribe(OnGameFinished);
+
+        EventBus<PlayerScoredEvent>.UnSubscribe(OnPlayerScored);
+        EventBus<PlayerHitEvent>.UnSubscribe(OnPlayerHit);
+        EventBus<PlayerScoreMultiplierGainedEvent>.UnSubscribe(OnMultiplierGained);
         EventBus<PlayerprojectileMissedEvent>.UnSubscribe(OnPlayerMissed);
         EventBus<PlayerScoreMultiplierPickupEvent>.UnSubscribe(OnScoreMultiplierPickup);
+
+        EventBus<EnemyDefeatedEvent>.UnSubscribe(OnEnemyDefeated);
+        EventBus<ObstacleDestroyedEvent>.UnSubscribe(OnObstacleDestroyed);
+        EventBus<PlayerDamagedEvent>.UnSubscribe(OnPlayerDamageTaken);
     }
 
     private void Start()
@@ -84,6 +99,11 @@ public class ScoreManager : MonoBehaviour
         CountDownMultiplierTimers();
     }
 
+    private void OnLevelEntered(LevelEnteredEvent _levelEnteredEvent)
+    {
+        ResetLevelStats();
+    }
+
     private void OnPlayerSpawned(PlayerAvatarInstantiatedEvent _playerAvatarInstantiatedEvent)
     {
         playerProfileManager.PlayerProfiles[_playerAvatarInstantiatedEvent.PlayerIndex].LevelScores.Add(0);
@@ -103,8 +123,8 @@ public class ScoreManager : MonoBehaviour
 
     private void OnPlayerHit(PlayerHitEvent _playerHitEvent)
     {
-        DecreasePlayerScore(_playerHitEvent.Player, _playerHitEvent.ScoreLoss);
-        ResetMultiplier(_playerHitEvent.Player);
+        DecreasePlayerScore(_playerHitEvent.PlayerIndex, _playerHitEvent.ScoreLoss);
+        ResetMultiplier(_playerHitEvent.PlayerIndex);
     }
 
     private void DecreasePlayerScore(int _playerIndex, int _scoreDecrease)
@@ -221,7 +241,7 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    private void OnEnemyKilled(PlayerScoreMultiplierGainedEvent _playerScoreMultiplierGainedEvent)
+    private void OnMultiplierGained(PlayerScoreMultiplierGainedEvent _playerScoreMultiplierGainedEvent)
     {
         IncreaseMultiplier(_playerScoreMultiplierGainedEvent.PlayerIndex, _playerScoreMultiplierGainedEvent.MultiplierGained);
     }
@@ -262,4 +282,32 @@ public class ScoreManager : MonoBehaviour
         multiplierScaleFactors[_playerIndex] = _scaleFactor;
         EventBus<PlayerScoreMultiplierChangedEvent>.Publish(new PlayerScoreMultiplierChangedEvent(_playerIndex, scoreMultipliers[_playerIndex] * (int)multiplierScaleFactors[_playerIndex], (int)multiplierScaleFactors[_playerIndex]));
     }    
+
+    private void ResetLevelStats()
+    {
+        for (int i = 0; i < playerProfileManager.PlayerProfiles.Length; i++)
+        {
+            if (!playerProfileManager.PlayersJoined[i]) continue;
+            levelProgressStats[i] = 0;
+            levelEnemiesDefeatedStats[i] = 0;
+            levelObstaclesDestroyedStats[i] = 0;
+            damageTakenStats[i] = 0;
+        }
+    }
+
+    private void OnEnemyDefeated(EnemyDefeatedEvent _enemyDefeatedEvent)
+    {
+        levelEnemiesDefeatedStats[_enemyDefeatedEvent.PlayerIndex]++;
+    }
+
+    private void OnObstacleDestroyed(ObstacleDestroyedEvent _obstacleDestroyedEvent)
+    {
+        levelObstaclesDestroyedStats[_obstacleDestroyedEvent.PlayerIndex]++;
+    }
+    
+    private void OnPlayerDamageTaken(PlayerDamagedEvent _playerDamagedEvent)
+    {
+        damageTakenStats[_playerDamagedEvent.PlayerIndex]+= _playerDamagedEvent.Damage;
+    }
+
 }

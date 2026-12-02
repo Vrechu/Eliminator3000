@@ -41,25 +41,40 @@ public class LivesManager : MonoBehaviour
 
     private void OnPlayerHit(PlayerHitEvent _context)
     {
-        if (CheckShielded(_context.Player)) return;
-        LoseHealth(_context.Player, _context.Damage);
-    }
+        if (CheckShielded(_context.PlayerIndex)) return;
+        LoseHealth(_context.PlayerIndex, _context.Damage);
+        
+    }       
 
     /// <summary>
     /// Reduces the life of the specified player by the given amount and publishes an event to notify other systems of the change. 
     /// If the player's lives reach zero, it also publishes a separate event to indicate that the player has no remaining lives.
     /// </summary>
     /// <param name="_playerIndex">Player to lose a life</param>
-    /// <param name="_amount">Amount of lives to lose</param>
-    public void LoseHealth(int _playerIndex, int _amount)
+    /// <param name="_damageAmount">Amount of lives to lose</param>
+    public void LoseHealth(int _playerIndex, int _damageAmount)
     {
-        PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Health -= _amount;
+        EventBus<PlayerDamagedEvent>.Publish(new PlayerDamagedEvent(_playerIndex, StatDamage(_playerIndex, _damageAmount)));
+
+        PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Health -= _damageAmount;
         CheckHealth(_playerIndex);        
+    }
+
+    private int StatDamage(int _playerIndex, int _damageAmount)
+    {
+        if (PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Health - _damageAmount < 0)
+        {
+            return PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Health;
+        }
+        else
+        {
+            return _damageAmount;
+        }
     }
 
     private void OnHealthPickup(HealthPickupEvent _healthPickupEvent)
     {
-        GainHealth(_healthPickupEvent.Player, _healthPickupEvent.HealthAmount);
+        GainHealth(_healthPickupEvent.PlayerIndex, _healthPickupEvent.HealthAmount);
     }
 
     private void GainHealth(int _playerIndex, int _amount)
