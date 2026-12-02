@@ -32,8 +32,8 @@ public class LevelInfo : MonoBehaviour
 
     private void Update()
     {
-        if ((levelFinished && nextLevelTimer.IsFinished())
-            || (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.wasPressedThisFrame))
+        if (levelFinished && (nextLevelTimer.IsFinished()
+            || (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.wasPressedThisFrame)))
         {
             EventBus<LoadSceneEvent>.Publish(new LoadSceneEvent(nextLevelSceneName));
         }

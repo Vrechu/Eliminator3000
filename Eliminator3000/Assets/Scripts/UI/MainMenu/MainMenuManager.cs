@@ -146,7 +146,7 @@ public class MainMenuManager : MonoBehaviour
 
     private void ControlsPageInputListener()
     {
-        if (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.isPressed)
+        if (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.wasPressedThisFrame)
         {
             OpenPage((int)MainMenuPage.PlayerSelectPage);
         }
@@ -243,7 +243,6 @@ public class MainMenuManager : MonoBehaviour
             }
         }
     }
-
 
     private void OnPlayerJoined(PlayerJoinedEvent _playerJoinedEvent)
     {
