@@ -38,15 +38,15 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _Nebula_Accent_Texture:
-        m_Texture: {fileID: 2800000, guid: dae30ae801e27e24dab66428edcb071c, type: 3}
+        m_Texture: {fileID: 2800000, guid: f9b306d4df7717548a5159b83f254f36, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Nebula_Blue_Texture:
-        m_Texture: {fileID: 2800000, guid: 18043f0d3681cf44caa9757bd1645da3, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4495dc0babe86c74ea21018f28d7eb4f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Nebula_Purple_Texture:
-        m_Texture: {fileID: 2800000, guid: 09e78a4653a149b46a7029c0ab323b00, type: 3}
+        m_Texture: {fileID: 2800000, guid: 8e22db666625c124f96658cadd3a5901, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Noise_Texture:
@@ -54,7 +54,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Star_Texture:
-        m_Texture: {fileID: 2800000, guid: a7a9da1c2a6f4384ba5337d343d4441f, type: 3}
+        m_Texture: {fileID: 2800000, guid: c4ea9370db3086e419b0b70cc34499d8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -71,26 +71,30 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Accent_Intensity: 0.33
-    - _Accent_Speed_X: 0.002
-    - _Accent_Speed_Y: 0.002
-    - _Blue_Intensity: 0.58
-    - _Blue_Speed_X: 0.002
-    - _Blue_Speed_Y: 0.002
+    - _Accent_Intensity: 0.5
+    - _Accent_Speed_X: 0.01
+    - _Accent_Speed_Y: 0.01
+    - _Blue_Intensity: 0.5
+    - _Blue_Speed_X: -0.025
+    - _Blue_Speed_Y: -0.02
     - _Noise_Speed_X: 0
     - _Noise_Speed_Y: 0
-    - _Noise_Strenght: 0.002
-    - _Purple_Intensity: 0.73
-    - _Purple_Speed_X: 0.002
-    - _Purple_Speed_Y: 0.002
+    - _Noise_Strenght: 0.05
+    - _Purple_Intensity: 1
+    - _Purple_Speed_X: -0.02
+    - _Purple_Speed_Y: 0.02
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Star_Intensity: 0.55
+    - _Star_Intensity: 0.26
     - _Twinkle_Amount: 0.15
-    - _Twinkle_Speed: 0.5
+    - _Twinkle_Speed: 5
     m_Colors:
     - _Accent_Tint: {r: 1, g: 1, b: 1, a: 1}
     - _Blue_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Nebula_Accent_Tiling: {r: 1.5, g: 1.5, b: 0, a: 0}
+    - _Nebula_Blue_Tiling: {r: 1.5, g: 1.5, b: 0, a: 0}
+    - _Nebula_Purple_Tiling: {r: 1.5, g: 1.5, b: 0, a: 0}
     - _Purple_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Star_Tiling: {r: 4, g: 4, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
