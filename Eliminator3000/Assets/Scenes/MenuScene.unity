@@ -304,7 +304,7 @@ MonoBehaviour:
   Info: 
   levelIndex: 0
   timeTillNextLevel: 10
-  nextLevelSceneName: MenuScene
+  nextLevelSceneName: Level 1
 --- !u!1 &609376680
 GameObject:
   m_ObjectHideFlags: 0
@@ -392,9 +392,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1986516880988417489, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2854620704518527146, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
       propertyPath: m_Name
       value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 2854620704518527146, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834699067627782072, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7036849482840387080, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7752015121874787379, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -434,6 +450,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7752015121874787379, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298352334588265496, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8424526041907571862, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -480,9 +504,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd7b6abd2d02d9d479e5ac817cf6d454, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuickRestart
-  enableQuickRestart: 1
-  enableBackToMainMenu: 1
-  enableNextlevel: 1
+  enableQuickRestart: 0
+  enableBackToMainMenu: 0
+  enableNextlevel: 0
   nextLevelName: Level 1
 --- !u!4 &1127295828
 Transform:
@@ -819,6 +843,10 @@ PrefabInstance:
     - target: {fileID: 3758860418344439176, guid: 20a9d5c84a9998843882a87a5a5b965f, type: 3}
       propertyPath: m_Name
       value: MainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3758860418344439176, guid: 20a9d5c84a9998843882a87a5a5b965f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
