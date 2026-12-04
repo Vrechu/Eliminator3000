@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7997904762219213327}
   - component: {fileID: 2894736524463291835}
   - component: {fileID: 3366768005955493179}
+  - component: {fileID: 3720855463869495795}
   - component: {fileID: 1556448168896425009}
   - component: {fileID: 7649430092913139473}
   - component: {fileID: 6747074732344875239}
@@ -106,6 +107,41 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3720855463869495795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977800845787270904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88316d498baab9649b333f12233fe015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AimMarker
+  style: 0
+  pattern: 1
+  shape: 1
+  onlyForProjectiles: []
+  clusterCenterLineOnly: 0
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  bulletRadius: 1
+  idleColor: {r: 1, g: 1, b: 1, a: 0.09411765}
+  hitColor: {r: 1, g: 0.1, b: 0.1, a: 0.5}
+  laserWidth: 0.2
+  dotSize: 100
+  dashLength: 4.03
+  gapLength: 6.43
+  dotSpacing: 2.51
+  animate: 1
+  slideSpeed: 3.37
+  previewPosition: {x: 0, y: 5, z: 0}
+  previewProjectile: {fileID: 2946831950281905418, guid: d05272a0ed26efd4784b8878e6b1e2c8, type: 3}
+  previewRows: 1
+  previewColumns: 1
+  previewAngle: 10
 --- !u!65 &1556448168896425009
 BoxCollider:
   m_ObjectHideFlags: 0
