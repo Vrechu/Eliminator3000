@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5970493591685287629}
   - component: {fileID: 6826200374914394844}
   - component: {fileID: 1832058872937928393}
+  - component: {fileID: -1859860768769194221}
   m_Layer: 10
   m_Name: PR_Bomb_Ind
   m_TagString: Enemy
@@ -196,6 +197,21 @@ MonoBehaviour:
   health: 2
   scoreMultiplierGain: 1
   healthText: {fileID: 0}
+--- !u!114 &-1859860768769194221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5519828220680120833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be0368088529e7f449079492e6cdc26a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeNearCamera
+  fadeStart: 40
+  fadeEnd: 10
+  minAlpha: 0.1
 --- !u!1001 &2701520262434646091
 PrefabInstance:
   m_ObjectHideFlags: 0
