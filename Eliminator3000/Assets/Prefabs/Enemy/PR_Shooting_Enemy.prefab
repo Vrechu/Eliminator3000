@@ -333,7 +333,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
   projectilePrefab: {fileID: 4603973788345293308, guid: 0b47b98ede419214dbe5631d4d588960, type: 3}
+  vfxMuzzlePrefab: {fileID: 5402387443282917564, guid: a3af873b94f30fe489c5ec93b8a7f6f5, type: 3}
   aimAtPlayer: 1
+  allowSpaceBarShooting: 0
+  targetOverride: {fileID: 0}
   shootInterval: 1.6
   stopShootingDistance: 2
   multiShot: 0
