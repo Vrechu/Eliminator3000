@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.InputSystem.iOS;
 
 public class HealthPickupTrigger : MonoBehaviour
 {
     [SerializeField] int healthAmount = 50;
     [SerializeField] LayerMask targetLayers;
     private bool isPickedUp = false;
+    [SerializeField] private string pickupSoundName = "Test";
+
     private void OnTriggerEnter(Collider _other)
     {
         if (isPickedUp) return;
@@ -19,8 +22,10 @@ public class HealthPickupTrigger : MonoBehaviour
             {
                 EventBus<HealthPickupEvent>.Publish(new HealthPickupEvent(1, healthAmount));
             }
+
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(pickupSoundName, _other.gameObject));
+
             Destroy(gameObject);
         }
     }
-
 }

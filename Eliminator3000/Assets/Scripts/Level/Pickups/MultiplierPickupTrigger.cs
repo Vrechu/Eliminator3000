@@ -7,16 +7,20 @@ public class MultiplierPickupTrigger : MonoBehaviour
     [SerializeField] private float duration = 10f;
     private bool isPickedUp = false;
 
-    private void OnTriggerEnter(Collider other)
+    [SerializeField] private string soundEffectName = "Test";
+
+    private void OnTriggerEnter(Collider _other)
     {
         if (isPickedUp) return;
-        if (((1 << other.gameObject.layer) & targetLayers) != 0)
+        if (((1 << _other.gameObject.layer) & targetLayers) != 0)
         {
             isPickedUp = true;
-            if (other.CompareTag("Player1"))
+            if (_other.CompareTag("Player1"))
                 EventBus<PlayerScoreMultiplierPickupEvent>.Publish(new PlayerScoreMultiplierPickupEvent(0, multiplierValue, duration));
-            if (other.CompareTag("Player2"))
+            if (_other.CompareTag("Player2"))
                 EventBus<PlayerScoreMultiplierPickupEvent>.Publish(new PlayerScoreMultiplierPickupEvent(1, multiplierValue, duration));
+
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(soundEffectName, _other.gameObject));
 
             Destroy(gameObject);
         }
