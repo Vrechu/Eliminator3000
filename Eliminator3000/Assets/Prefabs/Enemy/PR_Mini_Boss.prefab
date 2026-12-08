@@ -275,6 +275,8 @@ MonoBehaviour:
   health: 4
   scoreMultiplierGain: 1
   healthText: {fileID: 388257941410945096}
+  hitSound: Big_enemy_hit
+  deathSound: Big_enemy_death
 --- !u!114 &9023769287737402404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,6 +316,7 @@ MonoBehaviour:
   aimAtPlayer: 1
   shootInterval: 1
   stopShootingDistance: 2
+  enemyShootSoundName: Big_enemy_shooting
   multiShot: 1
   shotOrigins:
   - {fileID: 9151973694371936873}
@@ -336,6 +339,7 @@ MonoBehaviour:
     m_Bits: 16448
   damage: 40
   scoreLoss: 30
+  hitSound: Test
 --- !u!54 &5466366148492343946
 Rigidbody:
   m_ObjectHideFlags: 0

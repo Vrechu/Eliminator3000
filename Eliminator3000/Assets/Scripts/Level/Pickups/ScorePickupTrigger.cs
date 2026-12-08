@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 
 public class ScorePickupTrigger : MonoBehaviour
@@ -6,6 +7,7 @@ public class ScorePickupTrigger : MonoBehaviour
     private int scoreValue = 10;
     [SerializeField] private LayerMask targetLayers;
     private bool isPickedUp = false;
+    [SerializeField] private string soundEffectName = "Test";
 
     private void OnTriggerEnter(Collider _other)
     {
@@ -21,6 +23,9 @@ public class ScorePickupTrigger : MonoBehaviour
             {
                 EventBus<PlayerScoredEvent>.Publish(new PlayerScoredEvent(1, scoreValue));
             }
+
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(soundEffectName, gameObject));
+
             Destroy(gameObject);
         }
     }

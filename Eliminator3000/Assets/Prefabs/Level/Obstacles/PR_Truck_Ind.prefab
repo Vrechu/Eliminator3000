@@ -135,6 +135,7 @@ MonoBehaviour:
     m_Bits: 16448
   damage: 33
   scoreLoss: 30
+  hitSound: TruckObstacle_breaking
 --- !u!114 &6876310929938764342
 MonoBehaviour:
   m_ObjectHideFlags: 0

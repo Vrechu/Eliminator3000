@@ -49,6 +49,7 @@ public class Shoot : MonoBehaviour
         if (!setGunType.GetCurrentGunProfile().Cluster) ShootSingle();
         else ShootCluster();
         setGunType.ResetShootTimer();
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(setGunType.GetCurrentGunProfile().ShootingSoundName, gameObject));
     }
 
     private void ShootSingle()

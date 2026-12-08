@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class GameSceneManager : MonoBehaviour
 {
     public static GameSceneManager Instance { get; private set; }
-    private bool spawnerReady = false, GUIReady = false;
+    private bool spawnerReady = false, GUIReady = false, musicReady = false;
 
     /// <summary>
     /// Creates a singleton instance of the GameSceneManager. 
@@ -30,6 +30,7 @@ public class GameSceneManager : MonoBehaviour
         EventBus<LoadSceneEvent>.Subscribe(LoadScene);
         EventBus<SpawnerReadyEvent>.Subscribe(OnSpawnerReady);
         EventBus<GUIReadyEvent>.Subscribe(OnGUIReady);
+        EventBus<MusicReadyEvent>.Subscribe(OnMusicReady);
     }
 
     private void OnDestroy()
@@ -37,6 +38,7 @@ public class GameSceneManager : MonoBehaviour
         EventBus<LoadSceneEvent>.UnSubscribe(LoadScene);
         EventBus<SpawnerReadyEvent>.UnSubscribe(OnSpawnerReady);
         EventBus<GUIReadyEvent>.UnSubscribe(OnGUIReady);
+        EventBus<MusicReadyEvent>.UnSubscribe(OnMusicReady);
     }
 
 
@@ -64,9 +66,15 @@ public class GameSceneManager : MonoBehaviour
         CheckLevelReady();
     }
 
+    private void OnMusicReady(MusicReadyEvent _musicReadyEvent)
+    {
+        musicReady = true;
+        CheckLevelReady();
+    }
+
     private void CheckLevelReady()
     {
-        if (spawnerReady && GUIReady)
+        if (spawnerReady && GUIReady && musicReady)
         {
             EventBus<LevelReadyEvent>.Publish(new LevelReadyEvent());
         }

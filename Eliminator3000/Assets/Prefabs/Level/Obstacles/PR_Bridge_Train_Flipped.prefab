@@ -208,6 +208,7 @@ MonoBehaviour:
     m_Bits: 16448
   damage: 33
   scoreLoss: 30
+  hitSound: TrainObstacle_breaking
 --- !u!54 &3035863154724065037
 Rigidbody:
   m_ObjectHideFlags: 0

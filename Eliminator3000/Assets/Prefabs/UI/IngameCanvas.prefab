@@ -768,7 +768,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1837941658555771603, guid: efd3b87f043e6a14b968b3a510c84a17, type: 3}
       propertyPath: p2JoinResetime
-      value: 10
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 1837941658555771603, guid: efd3b87f043e6a14b968b3a510c84a17, type: 3}
       propertyPath: p2JoinConsentPopup
@@ -1135,11 +1135,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6392158678280367419, guid: a275c911db8e6d54580a4309b24f26dd, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 208
+      value: 190
       objectReference: {fileID: 0}
     - target: {fileID: 6392158678280367419, guid: a275c911db8e6d54580a4309b24f26dd, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 181
+      value: 172
       objectReference: {fileID: 0}
     - target: {fileID: 6392158678280367419, guid: a275c911db8e6d54580a4309b24f26dd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
