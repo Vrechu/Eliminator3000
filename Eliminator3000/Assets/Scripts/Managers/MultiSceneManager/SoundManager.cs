@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
-    [SerializeField] private AudioClipProfile[] soundTracks;
+    [SerializeField, Range(0,1)]private float globalVolume = 1f;
+    private float previousGlobalVolume = 1f;
+    [Header("Music"),SerializeField] private AudioClipProfile[] soundTracks;
     [SerializeField] private GameObject audioSourcePrefab;
     [SerializeField] private int numberOfAudioSources = 10;
     private List<AudioSourceObject> audioSourceObjects = new List<AudioSourceObject>();
     private List<AudioSourceObject> activeAndOverridableAudioSources = new List<AudioSourceObject>();
     [SerializeField] private AudioClipProfile[] audioClipProfiles;
+
 
     private void OnEnable()
     {
@@ -27,6 +30,11 @@ public class SoundManager : MonoBehaviour
     private void Start()
     {
         InstantiateAudioObjects();
+    }
+
+    private void Update()
+    {
+        SetGlobalVolume();
     }
 
     private void InstantiateAudioObjects()
@@ -146,5 +154,14 @@ public class SoundManager : MonoBehaviour
             return;
         }
         PlayMusic.Instance.Play(soundTracks[0]);
+    }
+
+    private void SetGlobalVolume()
+    {
+        if (globalVolume != previousGlobalVolume)
+        {
+            AudioListener.volume = globalVolume;
+            previousGlobalVolume = globalVolume;
+        }
     }
 }

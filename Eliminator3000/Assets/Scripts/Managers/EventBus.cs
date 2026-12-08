@@ -455,6 +455,7 @@ public class BlackHoleDespawnEvent : Event
 
 #endregion
 
+#region Audio events
 public class  PlaySoundAtObjectEvent : Event
 {
     public string AudioClipName;
@@ -470,3 +471,4 @@ public class MusicReadyEvent : Event
 {
     public MusicReadyEvent() { }
 }
+#endregion
