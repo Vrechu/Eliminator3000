@@ -17,7 +17,7 @@ MonoBehaviour:
   EnemyPrefabs:
   - {fileID: 3699308623078601662, guid: 808c374093f9b964982724dcbac8b515, type: 3}
   TimesBetweenSpawns:
-  - 1.2
+  - 2
   EnemySpeed: 30
   WaypointOrder: 420000004300000047000000
   WaypointSpeeds:

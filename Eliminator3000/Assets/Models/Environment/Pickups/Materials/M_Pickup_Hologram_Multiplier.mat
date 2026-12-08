@@ -54,7 +54,7 @@ Material:
     - _Fresnel_Color: {r: 5.3403134, g: 5.3403134, b: 5.3403134, a: 1}
     - _Hologram_Tiling: {r: 1, g: 0.46, b: 0, a: 0}
     - _Icon_offset: {r: 0, g: -0.04, b: 0, a: 0}
-    - _Main_Color: {r: 5.9921565, g: 5.9921565, b: 0, a: 1}
+    - _Main_Color: {r: 5.3704853, g: 0, b: 7.5471697, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1578026199299531742
