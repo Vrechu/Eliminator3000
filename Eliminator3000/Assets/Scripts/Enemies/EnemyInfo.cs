@@ -17,7 +17,8 @@ public class EnemyInfo : MonoBehaviour
 
 
     [SerializeField] TextMeshProUGUI healthText;
-    [Header("Sounds"), SerializeField] private string hitSound = "Test", deathSound = "Test";
+    [Header("Sounds"), SerializeField] private string hitSound = "Test";
+    [SerializeField] private string deathSound = "Test";
 
     private void Start()
     {

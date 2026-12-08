@@ -156,6 +156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DummyBehaviour
   PlayerID: -1
   dummyLifeTime: 8
+  dummyDespawnSoundName: Dummy_despawn
 --- !u!114 &6728750079087799088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,4 +169,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 212b233edfcfaff45a3f64e5a076ac81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaySoundOnInstantiate
-  audioClipName: Test
+  audioClipName: Dummy_spawn

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunProfile
   Info: 
   UnlockedFromStart: 0
+  ShootingSoundName: Rapid_gun
   ProjectilePrefab: {fileID: 2946831950281905418, guid: 89da7ebe5aa07a643ac185f5a8e5bfe5, type: 3}
   InfiniteAmmo: 0
   MaxAmmo: 100

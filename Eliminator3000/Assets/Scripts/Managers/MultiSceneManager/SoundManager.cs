@@ -71,11 +71,14 @@ public class SoundManager : MonoBehaviour
 
     private void OnPlaySoundAtObjectEvent(PlaySoundAtObjectEvent _playsoundAtObjectEvent)
     {
-        PlaySoundAtObject(GetAudioClipProfileByName(_playsoundAtObjectEvent.AudioClipName), _playsoundAtObjectEvent.TargetObject);
+        AudioClipProfile audioclip = GetAudioClipProfileByName(_playsoundAtObjectEvent.AudioClipName);
+        if (audioclip == null) {Debug.LogError($"AudioClipProfile with name '{_playsoundAtObjectEvent.AudioClipName}' not found."); return; }
+
+        PlaySoundAtObject(audioclip, _playsoundAtObjectEvent.TargetObject);
     }
 
     private void PlaySoundAtObject(AudioClipProfile audioClipProfile, GameObject targetObject)
-    {
+    {       
         AudioSourceObject availableSourceObject = NextAvailableSourceObject();
         if (availableSourceObject != null)
         {

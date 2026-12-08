@@ -129,6 +129,7 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 16448
+  soundEffectName: Dummy_pickup
 --- !u!1001 &4956045004244036935
 PrefabInstance:
   m_ObjectHideFlags: 0

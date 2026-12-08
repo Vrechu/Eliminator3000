@@ -130,6 +130,7 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 16448
+  soundEffectName: Shield_pickup
 --- !u!1001 &6391652569896916894
 PrefabInstance:
   m_ObjectHideFlags: 0

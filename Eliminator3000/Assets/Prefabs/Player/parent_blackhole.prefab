@@ -131,6 +131,7 @@ MonoBehaviour:
   PlayerID: -1
   blackHoleLifeTime: 3
   suckSpeed: 20
+  blackHoleDespawnSoundName: Blackhole_despawn
 --- !u!114 &-8532054208848230538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,4 +144,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 212b233edfcfaff45a3f64e5a076ac81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaySoundOnInstantiate
-  audioClipName: Test
+  audioClipName: Blackhole_spawn

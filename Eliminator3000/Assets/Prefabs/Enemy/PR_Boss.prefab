@@ -274,6 +274,8 @@ MonoBehaviour:
   health: 115
   scoreMultiplierGain: 1
   healthText: {fileID: 388257941410945096}
+  hitSound: Boss_enemy_hit
+  deathSound: Boss_enemy_death
 --- !u!114 &9023769287737402404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,6 +315,7 @@ MonoBehaviour:
   aimAtPlayer: 1
   shootInterval: 1
   stopShootingDistance: 2
+  enemyShootSoundName: Test
   multiShot: 1
   shotOrigins:
   - {fileID: 9151973694371936873}

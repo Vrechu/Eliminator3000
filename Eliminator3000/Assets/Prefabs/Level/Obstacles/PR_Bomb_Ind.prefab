@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 3035863154724065037}
   - component: {fileID: 5970493591685287629}
   - component: {fileID: 6826200374914394844}
-  - component: {fileID: 1832058872937928393}
   m_Layer: 10
   m_Name: PR_Bomb_Ind
   m_TagString: Enemy
@@ -179,23 +178,7 @@ MonoBehaviour:
     m_Bits: 16448
   damage: 33
   scoreLoss: 30
---- !u!114 &1832058872937928393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5519828220680120833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4185c77c7defd2c45afc53b362b7c62c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyInfo
-  Info: 
-  ScoreValue: 300
-  health: 2
-  scoreMultiplierGain: 1
-  healthText: {fileID: 0}
+  hitSound: BombObstacle_breaking
 --- !u!1001 &2701520262434646091
 PrefabInstance:
   m_ObjectHideFlags: 0

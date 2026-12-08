@@ -130,6 +130,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 16448
   gunIndex: 1
+  soundEffectName: RapidGun_pickup
 --- !u!1001 &3797152832203908315
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -18,7 +18,6 @@ GameObject:
   - component: {fileID: 1509904648753069082}
   - component: {fileID: -1965939530698700420}
   - component: {fileID: 9023769287737402404}
-  - component: {fileID: 7460655747993194662}
   - component: {fileID: 285611534498342072}
   - component: {fileID: 5466366148492343946}
   m_Layer: 8
@@ -312,6 +311,8 @@ MonoBehaviour:
   health: 2
   scoreMultiplierGain: 1
   healthText: {fileID: 494508592492899379}
+  hitSound: Kami_enemy_hit
+  deathSound: Kami_enemy_death
 --- !u!114 &9023769287737402404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,24 +336,6 @@ MonoBehaviour:
   EndPoint: {fileID: 0}
   kamikaze: 1
   kamikazeOvershootDistance: 10
---- !u!114 &7460655747993194662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3699308623078601662}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 614d143dd2954f24880bb90b50351d60, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
-  projectilePrefab: {fileID: 4603973788345293308, guid: 0b47b98ede419214dbe5631d4d588960, type: 3}
-  aimAtPlayer: 1
-  shootInterval: 1
-  stopShootingDistance: 2
-  multiShot: 0
-  shotOrigins: []
 --- !u!114 &285611534498342072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -370,6 +353,7 @@ MonoBehaviour:
     m_Bits: 16448
   damage: 20
   scoreLoss: 30
+  hitSound: Test
 --- !u!54 &5466366148492343946
 Rigidbody:
   m_ObjectHideFlags: 0
