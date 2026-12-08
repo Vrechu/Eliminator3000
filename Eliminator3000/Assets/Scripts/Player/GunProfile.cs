@@ -10,6 +10,7 @@ public class GunProfile : ScriptableObject
     private string Info;
 
     public bool UnlockedFromStart;
+    public string ShootingSoundName = "Test";
     [Header("Ammo:")]
     public GameObject ProjectilePrefab;
     public bool InfiniteAmmo;
