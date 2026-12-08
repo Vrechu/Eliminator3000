@@ -1453,6 +1453,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PR_Weapon_Stand
       objectReference: {fileID: 0}
+    - target: {fileID: 2306951892771958, guid: 7500d404c75b2324c9ca67c73c471afa, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4109602471527817514, guid: 7500d404c75b2324c9ca67c73c471afa, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068
@@ -1682,6 +1686,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3085067846130461952, guid: 3ca54a6f05a4ba24caaf174966014dcb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7029725679648669617, guid: 3ca54a6f05a4ba24caaf174966014dcb, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068
@@ -1707,6 +1715,10 @@ PrefabInstance:
       value: PR_Player_Ship
       objectReference: {fileID: 0}
     - target: {fileID: 7630586418762151893, guid: 3ca54a6f05a4ba24caaf174966014dcb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7693637925188543755, guid: 3ca54a6f05a4ba24caaf174966014dcb, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
