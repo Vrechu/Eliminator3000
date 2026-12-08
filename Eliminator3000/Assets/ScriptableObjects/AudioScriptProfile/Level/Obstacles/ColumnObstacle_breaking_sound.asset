@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d72bc3b87544aa4b993c158a2ca011b, type: 3}
   m_Name: ColumnObstacle_breaking_sound
   m_EditorClassIdentifier: Assembly-CSharp::AudioClipProfile
-  AudioClip: {fileID: 8300000, guid: f1881a6a004a1db47b917da1d8561698, type: 3}
+  AudioClip: {fileID: 8300000, guid: f3c541c5027722145bbe7cd448c3c752, type: 3}
   ClipName: ColumnObstacle_breaking
   Volume: 1
   Mute: 0

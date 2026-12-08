@@ -15,7 +15,7 @@ MonoBehaviour:
   AudioClip: {fileID: 8300000, guid: f1881a6a004a1db47b917da1d8561698, type: 3}
   ClipName: Player2_join
   Volume: 1
-  Mute: 0
+  Mute: 1
   Loop: 0
   ClipStartTime: 0
   ClipEndTime: 0

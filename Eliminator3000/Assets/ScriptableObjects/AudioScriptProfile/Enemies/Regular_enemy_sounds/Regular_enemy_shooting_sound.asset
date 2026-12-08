@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d72bc3b87544aa4b993c158a2ca011b, type: 3}
   m_Name: Regular_enemy_shooting_sound
   m_EditorClassIdentifier: Assembly-CSharp::AudioClipProfile
-  AudioClip: {fileID: 8300000, guid: f1881a6a004a1db47b917da1d8561698, type: 3}
+  AudioClip: {fileID: 8300000, guid: a562be5ee4cdec74baaf3a8749411bde, type: 3}
   ClipName: Regular_enemy_shooting
   Volume: 1
   Mute: 0
