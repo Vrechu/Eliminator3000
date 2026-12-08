@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1986516880988417489}
   - component: {fileID: 8424526041907571862}
   - component: {fileID: 7036849482840387080}
+  - component: {fileID: 5932524934307771799}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -118,6 +119,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ef365dd63fc18d4bb2f1d4591c018be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LivesManager
+  maxLives: 3
+  maxHealth: 100
+  playerLoseLifeSoundEffectName: Player_loseLife
+  playerLoseShieldSoundEffectName: Player_loseShield
 --- !u!114 &8424526041907571862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +135,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 532d6a4d32c2f244191eb3bb02b7a72c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  scoreFileName: Scores
+  minMultiplier: 1
+  maxMultiplier: 99
+  startMultiplierDecreaseTime: 10
+  decreaseIntervalTime: 0.5
+  multiplierDecreaseAmount: 1
 --- !u!114 &7036849482840387080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,3 +157,75 @@ MonoBehaviour:
   - {fileID: 5648227213499969200, guid: fa1ca7d95c2ae384791df14654003c81, type: 3}
   - {fileID: 646614995034292941, guid: 2daf2ce73200d254d8f82e846880ec90, type: 3}
   PlayersJoined: 0000
+--- !u!114 &5932524934307771799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2854620704518527146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffc52977df17e5141ba92637824e5c5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  globalVolume: 1
+  soundTracks:
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
+  - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
+  audioSourcePrefab: {fileID: 3403218459009530562, guid: 5c78a96386ac2d34db7be759195aa989, type: 3}
+  numberOfAudioSources: 20
+  audioClipProfiles:
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 06e66fc6166674a4d887f597a6e89352, type: 2}
+  - {fileID: 11400000, guid: ba81be8b4d3b2b14c914cd7e5af77fed, type: 2}
+  - {fileID: 11400000, guid: 2b30f6753a5a05049aae6821a78e71a5, type: 2}
+  - {fileID: 11400000, guid: 30b09dbc69e2e30479cb75f2ee8bd497, type: 2}
+  - {fileID: 11400000, guid: af6ec293c04b37540bcc6f99a5a76a26, type: 2}
+  - {fileID: 11400000, guid: aacafd6eb9a2bdb4b82726c0046c91b4, type: 2}
+  - {fileID: 11400000, guid: f74912f0adc350a459d3e0c54b322259, type: 2}
+  - {fileID: 11400000, guid: 5bdace1372089d3449ee02fef6f52815, type: 2}
+  - {fileID: 11400000, guid: c9a2c6ea0f489df4da374685cb6e9ca3, type: 2}
+  - {fileID: 11400000, guid: c7986a1496b7a43468402f85d575a110, type: 2}
+  - {fileID: 11400000, guid: 8bea47da3f62b6543a2bbbc60e50cc7d, type: 2}
+  - {fileID: 11400000, guid: 06e66fc6166674a4d887f597a6e89352, type: 2}
+  - {fileID: 11400000, guid: accc2a9de99e33e429a8545b8c64ba8d, type: 2}
+  - {fileID: 11400000, guid: af99e6ced8b3e7244b61f74557f2506c, type: 2}
+  - {fileID: 11400000, guid: f91c5cb3291e8b64b8fa0e3eca0bf469, type: 2}
+  - {fileID: 11400000, guid: 795c5ed843581fb4abc051f38d0bf2d4, type: 2}
+  - {fileID: 11400000, guid: f5c98f1e5d0163549b0ffa5b7d6c74f6, type: 2}
+  - {fileID: 11400000, guid: a0870df7a5ab502468c6f9301278e012, type: 2}
+  - {fileID: 11400000, guid: e60378ff8e24d7f429a93b4f1306a2eb, type: 2}
+  - {fileID: 11400000, guid: d7178044ec841b04b9cb704ebf8e3186, type: 2}
+  - {fileID: 11400000, guid: b247992ae0340844dbea7945dc48cd07, type: 2}
+  - {fileID: 11400000, guid: c5165668fe366ee4da529c77ea0dddbd, type: 2}
+  - {fileID: 11400000, guid: f1ea09f5b75d20d4abd742341dfb0e9b, type: 2}
+  - {fileID: 11400000, guid: 8ea799f06d1622c459dd91abb980b49d, type: 2}
+  - {fileID: 11400000, guid: 740209e1d2e102c449bf720f9aa156a8, type: 2}
+  - {fileID: 11400000, guid: 86d5fed29a313494a96cd9b48fbac322, type: 2}
+  - {fileID: 11400000, guid: 7fa79489d2691994db86ed9f19d1480d, type: 2}
+  - {fileID: 11400000, guid: 124f411c661e6b44dad077d03b274342, type: 2}
+  - {fileID: 11400000, guid: 22d0ba28e9bf04e4ebf892add90b721b, type: 2}
+  - {fileID: 11400000, guid: bd237e701887aaa4cb64a9b11da1ea0e, type: 2}
+  - {fileID: 11400000, guid: 44be083404b71df4ab00422578201ed2, type: 2}
+  - {fileID: 11400000, guid: 373c768a5cf549140ae2022771f1a79d, type: 2}
+  - {fileID: 11400000, guid: 004934cc3ab89ce4eb075d1849ce6ecd, type: 2}
+  - {fileID: 11400000, guid: f41c98ef4f846c44ab700228ffc2130a, type: 2}
+  - {fileID: 11400000, guid: f1ea09f5b75d20d4abd742341dfb0e9b, type: 2}
+  - {fileID: 11400000, guid: c5165668fe366ee4da529c77ea0dddbd, type: 2}
+  - {fileID: 11400000, guid: 6401de3090cf00c4f96e5d6910bdf82f, type: 2}
+  - {fileID: 11400000, guid: 888ba72ab5f46bb4fac0de545bddb08f, type: 2}
+  - {fileID: 11400000, guid: c0e2132519b429d4fab8f74517c65d03, type: 2}
+  - {fileID: 11400000, guid: 792ad639901a29f4987222a365f28795, type: 2}
+  - {fileID: 11400000, guid: 46610cd66e565214c87ed2e8b6a6ff0a, type: 2}
+  - {fileID: 11400000, guid: 3fb36f510c281294f9a6ed0c64aad46c, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}

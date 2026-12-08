@@ -7,6 +7,7 @@ public class EnemyShoot : MonoBehaviour
     [SerializeField] private float shootInterval = 6f;
     [SerializeField] private float stopShootingDistance = 2f;
     private Timer timer;
+    [SerializeField] private string enemyShootSoundName = "Test";
 
     [SerializeField] private bool multiShot = false;
     [SerializeField] private GameObject[] shotOrigins;
@@ -49,6 +50,7 @@ public class EnemyShoot : MonoBehaviour
             {
                 ShootProjectile();
             }
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(enemyShootSoundName, gameObject));
         }
     }
 

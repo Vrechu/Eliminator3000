@@ -130,6 +130,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 16448
   gunIndex: 2
+  soundEffectName: ClusterGun_pickup
 --- !u!1001 &6932028565261190086
 PrefabInstance:
   m_ObjectHideFlags: 0

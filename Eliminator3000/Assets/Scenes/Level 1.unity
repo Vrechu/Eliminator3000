@@ -144965,6 +144965,8 @@ GameObject:
   - component: {fileID: 730550625}
   - component: {fileID: 730550626}
   - component: {fileID: 730550627}
+  - component: {fileID: 730550629}
+  - component: {fileID: 730550628}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -407034,9 +407036,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2064751030251427347, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
+      propertyPath: p2JoinResetime
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 2064751030251427347, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
+      propertyPath: p2JoinConsentTimerVisual
+      value: 
+      objectReference: {fileID: 1951286792}
     - target: {fileID: 2189338263733595140, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
       propertyPath: m_Material
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2205410667693917484, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2205410667693917484, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 190
+      objectReference: {fileID: 0}
+    - target: {fileID: 2205410667693917484, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 172
       objectReference: {fileID: 0}
     - target: {fileID: 6932207862764635773, guid: 89b8ec0f2854ea640ae5387ff08fdcfb, type: 3}
       propertyPath: m_Name

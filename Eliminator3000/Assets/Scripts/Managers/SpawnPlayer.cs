@@ -6,7 +6,8 @@ public class SpawnPlayer : MonoBehaviour
     [SerializeField]private Transform[] spawnPoints;
     private bool[] avatarsIngame = new bool[2] {false, false};
     private GameObject[] playerAvatars = new GameObject[2];
-
+    [SerializeField] private string playerDeathSoundEffectName = "Test";
+    [SerializeField] private string player2JoinSoundEffectName = "Test";
 
     private void OnEnable()
     {
@@ -75,6 +76,7 @@ public class SpawnPlayer : MonoBehaviour
 
     private void OnPlayerLivesAtZero(PlayerLivesAtZeroEvent _playerLivesAtZeroEvent)
     {
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(playerDeathSoundEffectName, playerAvatars[_playerLivesAtZeroEvent.PlayerIndex]));
         DestroyAvatar(_playerLivesAtZeroEvent.PlayerIndex);
     }
 
@@ -91,5 +93,6 @@ public class SpawnPlayer : MonoBehaviour
     private void OnInGameJoin(PlayerJoinedEvent _playerJoinedEvent)
     {
         InstantiatePlayerAvatar(_playerJoinedEvent.PlayerIndex);
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(player2JoinSoundEffectName, playerAvatars[_playerJoinedEvent.PlayerIndex]));
     }
 }

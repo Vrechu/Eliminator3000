@@ -131,6 +131,7 @@ MonoBehaviour:
     m_Bits: 16448
   multiplierValue: 2
   duration: 10
+  soundEffectName: Multiplier_pickup
 --- !u!1001 &2810490724345855691
 PrefabInstance:
   m_ObjectHideFlags: 0

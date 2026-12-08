@@ -150,6 +150,7 @@ public class MainMenuManager : MonoBehaviour
         {
             OpenPage((int)MainMenuPage.PlayerSelectPage);
         }
+        
 
         if ((controlsContinueTimer.IsFinished()))
         {

@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 7460655747993194662}
   - component: {fileID: 285611534498342072}
   - component: {fileID: 5466366148492343946}
+  - component: {fileID: 3544907532568275884}
   m_Layer: 8
   m_Name: PR_Mini_Boss
   m_TagString: Enemy
@@ -274,6 +275,8 @@ MonoBehaviour:
   health: 4
   scoreMultiplierGain: 1
   healthText: {fileID: 388257941410945096}
+  hitSound: Big_enemy_hit
+  deathSound: Big_enemy_death
 --- !u!114 &9023769287737402404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,6 +316,7 @@ MonoBehaviour:
   aimAtPlayer: 1
   shootInterval: 1
   stopShootingDistance: 2
+  enemyShootSoundName: Big_enemy_shooting
   multiShot: 1
   shotOrigins:
   - {fileID: 9151973694371936873}
@@ -335,6 +339,7 @@ MonoBehaviour:
     m_Bits: 16448
   damage: 40
   scoreLoss: 30
+  hitSound: Test
 --- !u!54 &5466366148492343946
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -362,6 +367,53 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &3544907532568275884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3699308623078601662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0035c468a2a391e44b37389ee58e22e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  mode: 0
+  flashColor: {r: 1.7922739, g: 2.7391365, b: 3.1929586, a: 1}
+  emissionBoost: 20
+  duration: 0.15
+  flashCount: 2
+  flashGap: 0.06
+  fade:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  vibrate: 1
+  vibrateStrength: 0.2
+  vibrateSpeed: 60
+  vibrateTarget: {fileID: 0}
+  punchScale: 0.02
 --- !u!1 &6784523768946973851
 GameObject:
   m_ObjectHideFlags: 0

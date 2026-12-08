@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7098028917782673141}
   - component: {fileID: 4833016704875907123}
   - component: {fileID: 7285577884124277290}
+  - component: {fileID: -8532054208848230538}
   m_Layer: 0
   m_Name: parent_blackhole
   m_TagString: Untagged
@@ -130,3 +131,17 @@ MonoBehaviour:
   PlayerID: -1
   blackHoleLifeTime: 3
   suckSpeed: 20
+  blackHoleDespawnSoundName: Blackhole_despawn
+--- !u!114 &-8532054208848230538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2875913054551717012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212b233edfcfaff45a3f64e5a076ac81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySoundOnInstantiate
+  audioClipName: Blackhole_spawn

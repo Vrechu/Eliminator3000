@@ -6,6 +6,7 @@ public class BlackHoleBehaviour : MonoBehaviour
     [SerializeField] private float blackHoleLifeTime = 10;
     [SerializeField] private float suckSpeed = 50;
     private Timer despawnTimer;
+    [SerializeField] private string blackHoleDespawnSoundName = "Test";
 
     private void Start()
     {
@@ -18,6 +19,7 @@ public class BlackHoleBehaviour : MonoBehaviour
         if (despawnTimer.IsFinished())
         {
             EventBus<BlackHoleDespawnEvent>.Publish(new BlackHoleDespawnEvent(PlayerID));
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(blackHoleDespawnSoundName, gameObject));
             Destroy(gameObject);
         }
     }

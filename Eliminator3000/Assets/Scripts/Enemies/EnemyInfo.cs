@@ -15,7 +15,10 @@ public class EnemyInfo : MonoBehaviour
     private bool dead = false;
     private int lastPlayerHitID = -1;
 
+
     [SerializeField] TextMeshProUGUI healthText;
+    [Header("Sounds"), SerializeField] private string hitSound = "Test";
+    [SerializeField] private string deathSound = "Test";
 
     private void Start()
     {
@@ -37,9 +40,12 @@ public class EnemyInfo : MonoBehaviour
         {
             EventBus<PlayerScoredEvent>.Publish(new PlayerScoredEvent(lastPlayerHitID, ScoreValue));
             EventBus<PlayerScoreMultiplierGainedEvent>.Publish(new PlayerScoreMultiplierGainedEvent(lastPlayerHitID, scoreMultiplierGain));
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(deathSound, gameObject));
             dead = true;
             Destroy(gameObject);
+            return;
         }
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(hitSound, gameObject));
     }
 
     private void UpdateText()

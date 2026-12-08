@@ -5,6 +5,9 @@ public class GunPickupTrigger : MonoBehaviour
     [SerializeField] private LayerMask targetLayers;
     [SerializeField] private int gunIndex;
     private bool isPickedUp = false;
+    [SerializeField] private string soundEffectName = "Test";
+
+
     private void OnTriggerEnter(Collider _other)
     {
         if (isPickedUp) return;
@@ -19,6 +22,8 @@ public class GunPickupTrigger : MonoBehaviour
             {
                 EventBus<PlayerGunPickupEvent>.Publish(new PlayerGunPickupEvent(1, gunIndex));
             }
+
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(soundEffectName, _other.gameObject));
             Destroy(gameObject);
         }
     }

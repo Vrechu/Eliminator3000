@@ -9,13 +9,16 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1016135611604295379}
+  - component: {fileID: -1932220205556808911}
   - component: {fileID: 7186699958618388317}
   - component: {fileID: 4812246389829270740}
+  - component: {fileID: 4461828670150546426}
   - component: {fileID: 6673216381554715552}
   - component: {fileID: 3035863154724065037}
   - component: {fileID: 994724830513130545}
   - component: {fileID: 6826200374914394844}
   - component: {fileID: 1832058872937928393}
+  - component: {fileID: 1749802114997372834}
   m_Layer: 11
   m_Name: PR_Column_Des
   m_TagString: Enemy
@@ -39,6 +42,21 @@ Transform:
   - {fileID: 520320700088413154}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-1932220205556808911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5519828220680120833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be0368088529e7f449079492e6cdc26a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeNearCamera
+  fadeStart: 40
+  fadeEnd: 10
+  minAlpha: 0.1
 --- !u!33 &7186699958618388317
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -54,7 +72,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5519828220680120833}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -96,6 +114,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4461828670150546426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5519828220680120833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c564871a5a4559c4cbe79a01035d451a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleHitFlash
 --- !u!65 &6673216381554715552
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -193,9 +223,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInfo
   Info: 
   ScoreValue: 300
-  health: 1
+  health: 2
   scoreMultiplierGain: 1
   healthText: {fileID: 0}
+--- !u!114 &1749802114997372834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5519828220680120833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0035c468a2a391e44b37389ee58e22e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  mode: 0
+  flashColor: {r: 3, g: 3, b: 3, a: 1}
+  emissionBoost: 8
+  duration: 0.15
+  flashCount: 2
+  flashGap: 0.06
+  fade:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  vibrate: 1
+  vibrateStrength: 0.2
+  vibrateSpeed: 60
+  vibrateTarget: {fileID: 0}
+  punchScale: 0.08
 --- !u!1001 &1726307834382640117
 PrefabInstance:
   m_ObjectHideFlags: 0

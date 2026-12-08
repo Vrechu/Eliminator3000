@@ -130,6 +130,7 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 16448
+  pickupSoundName: Health_pickup
 --- !u!1001 &3207985284134167803
 PrefabInstance:
   m_ObjectHideFlags: 0
