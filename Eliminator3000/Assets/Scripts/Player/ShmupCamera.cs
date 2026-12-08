@@ -8,24 +8,20 @@ public class ShmupCamera : MonoBehaviour
 
     [Header("Camera movement at the edges")]
     public Vector2 maxMove = new Vector2(2f, 1.5f);
-    public float maxPitch = 4f;   // degrees, up/down
-    public float maxYaw = 2f;     // degrees, left/right
+    public float maxPitch = 6f;   // degrees, up/down
+    public float maxYaw = 3f;     // degrees, left/right
 
     [Header("Feel")]
     public float smoothTime = 0.25f;
 
     MoveShip[] players = new MoveShip[0];
     float nextSearch;
-    Vector3 startPos;
-    Vector3 startRot;
     Vector2 current;
     Vector2 velocity;
 
-    void Start()
-    {
-        startPos = transform.position;
-        startRot = transform.eulerAngles;
-    }
+    // What this script added last frame, so it can be swapped out without touching shake
+    Vector3 lastPosOffset;
+    Quaternion lastRotOffset = Quaternion.identity;
 
     void LateUpdate()
     {
@@ -54,10 +50,22 @@ public class ShmupCamera : MonoBehaviour
 
         current = Vector2.SmoothDamp(current, target, ref velocity, smoothTime);
 
-        transform.position = startPos + new Vector3(current.x * maxMove.x, current.y * maxMove.y, 0f);
-        transform.rotation = Quaternion.Euler(
-            startRot.x + current.y * maxPitch,
-            startRot.y - current.x * maxYaw,
-            startRot.z);
+        Vector3 posOffset = new Vector3(current.x * maxMove.x, current.y * maxMove.y, 0f);
+        Quaternion rotOffset = Quaternion.Euler(current.y * maxPitch, -current.x * maxYaw, 0f);
+
+        // Swap last frame's offset for the new one, leaving JuiceEffects' shake intact
+        transform.localPosition += posOffset - lastPosOffset;
+        transform.localRotation = rotOffset * Quaternion.Inverse(lastRotOffset) * transform.localRotation;
+
+        lastPosOffset = posOffset;
+        lastRotOffset = rotOffset;
+    }
+
+    void OnDisable()
+    {
+        transform.localPosition -= lastPosOffset;
+        transform.localRotation = Quaternion.Inverse(lastRotOffset) * transform.localRotation;
+        lastPosOffset = Vector3.zero;
+        lastRotOffset = Quaternion.identity;
     }
 }
