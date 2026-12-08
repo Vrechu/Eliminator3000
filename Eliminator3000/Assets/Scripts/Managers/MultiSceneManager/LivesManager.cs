@@ -5,7 +5,7 @@ public class LivesManager : MonoBehaviour
     //private PlayerProfileManager playerProfileManager;
     [SerializeField] private int maxLives = 3;
     [SerializeField] private int maxHealth = 100;
-
+    [SerializeField] private string playerLoseLifeSoundEffectName = "Test";
 
     private void OnEnable()
     {
@@ -118,7 +118,9 @@ public class LivesManager : MonoBehaviour
             PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Health = 0;
 
             CheckPlayersAlive();
+            return;
         }
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(playerLoseLifeSoundEffectName, PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].IngameAvatar));
     }
 
     private void CheckPlayersAlive()
