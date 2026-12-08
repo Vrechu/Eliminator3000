@@ -146,10 +146,11 @@ public class MainMenuManager : MonoBehaviour
 
     private void ControlsPageInputListener()
     {
-        if (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.isPressed)
+        if (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.wasPressedThisFrame)
         {
             OpenPage((int)MainMenuPage.PlayerSelectPage);
         }
+        
 
         if ((controlsContinueTimer.IsFinished()))
         {
