@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 268003700277272587}
   - component: {fileID: 3347679668171354397}
   - component: {fileID: -3431645929677009442}
+  - component: {fileID: 6728750079087799088}
   m_Layer: 6
   m_Name: Ship_parent_dummy
   m_TagString: Untagged
@@ -155,3 +156,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DummyBehaviour
   PlayerID: -1
   dummyLifeTime: 8
+--- !u!114 &6728750079087799088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1570547598467343979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212b233edfcfaff45a3f64e5a076ac81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySoundOnInstantiate
+  audioClipName: Test

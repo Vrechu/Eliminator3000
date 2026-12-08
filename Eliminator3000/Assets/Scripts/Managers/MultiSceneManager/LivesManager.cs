@@ -6,6 +6,7 @@ public class LivesManager : MonoBehaviour
     [SerializeField] private int maxLives = 3;
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private string playerLoseLifeSoundEffectName = "Test";
+    [SerializeField] private string playerLoseShieldSoundEffectName = "Test";
 
     private void OnEnable()
     {
@@ -43,8 +44,8 @@ public class LivesManager : MonoBehaviour
     {
         if (CheckShielded(_context.PlayerIndex)) return;
         LoseHealth(_context.PlayerIndex, _context.Damage);
-        
-    }       
+
+    }
 
     /// <summary>
     /// Reduces the life of the specified player by the given amount and publishes an event to notify other systems of the change. 
@@ -57,7 +58,7 @@ public class LivesManager : MonoBehaviour
         EventBus<PlayerDamagedEvent>.Publish(new PlayerDamagedEvent(_playerIndex, StatDamage(_playerIndex, _damageAmount)));
 
         PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Health -= _damageAmount;
-        CheckHealth(_playerIndex);        
+        CheckHealth(_playerIndex);
     }
 
     private int StatDamage(int _playerIndex, int _damageAmount)
@@ -137,6 +138,8 @@ public class LivesManager : MonoBehaviour
         PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Shield--;
         if (PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].Shield < 1)
             EventBus<PlayerShieldDropEvent>.Publish(new PlayerShieldDropEvent(_playerIndex));
+
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(playerLoseShieldSoundEffectName, PlayerProfileManager.Instance.PlayerProfiles[_playerIndex].IngameAvatar));
         return true;
     }
 }
