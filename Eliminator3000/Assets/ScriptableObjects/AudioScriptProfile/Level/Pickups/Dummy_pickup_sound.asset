@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d72bc3b87544aa4b993c158a2ca011b, type: 3}
   m_Name: Dummy_pickup_sound
   m_EditorClassIdentifier: Assembly-CSharp::AudioClipProfile
-  AudioClip: {fileID: 8300000, guid: f1881a6a004a1db47b917da1d8561698, type: 3}
+  AudioClip: {fileID: 8300000, guid: dd86cdeac4c0393458c01da1d7fa5540, type: 3}
   ClipName: Dummy_pickup
   Volume: 1
   Mute: 0
