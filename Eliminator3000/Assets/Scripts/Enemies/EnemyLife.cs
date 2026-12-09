@@ -27,7 +27,9 @@ public class EnemyLife : MonoBehaviour
     public float bobSpeed = 1.6f;
     public float swayWidth = 0.15f;
 
-    Transform target;
+    Transform target;          // nearest player
+    Vector3 targetPos;         // what the enemy actually looks at (dummy or player)
+    bool hasTarget;
     float nextScan, phase;
     bool frozen;
     Quaternion lastRot, smoothBase;
@@ -69,6 +71,21 @@ public class EnemyLife : MonoBehaviour
         target = best;
     }
 
+    // A dummy always wins, at any distance. Otherwise the nearest player.
+    void UpdateTarget()
+    {
+        DummyManager dm = DummyManager.Instance;
+        if (dm != null && dm.DummiesUp != null && (dm.DummiesUp[0] || dm.DummiesUp[1]))
+        {
+            targetPos = dm.DummyPosition;
+            hasTarget = true;
+            return;
+        }
+
+        hasTarget = target != null;
+        if (hasTarget) targetPos = target.position;
+    }
+
     bool ReachedFirstPoint()
     {
         if (move == null || indexField == null || move.WaypointOrder == null || move.WaypointOrder.Length == 0) return true;
@@ -90,22 +107,23 @@ public class EnemyLife : MonoBehaviour
         float dt = Time.deltaTime;
 
         if (Time.time >= nextScan) { nextScan = Time.time + 0.5f; FindPlayer(); }
+        UpdateTarget();   // every frame, so a new dummy is noticed straight away
 
         if (!frozen && HeadingToEnd()) { frozen = true; lastRot = T.rotation; }
 
         if (frozen) T.rotation = lastRot;
         else
         {
-            if (lookAtPlayer && target != null)
+            if (lookAtPlayer && hasTarget)
             {
-                if (transform.position.z < target.position.z - stopTrackingBehind)
+                if (transform.position.z < targetPos.z - stopTrackingBehind)
                 {
                     frozen = true;
                     lastRot = T.rotation;
                 }
                 else
                 {
-                    Vector3 dir = target.position - transform.position;
+                    Vector3 dir = targetPos - transform.position;
                     if (dir.sqrMagnitude > 0.01f)
                     {
                         Quaternion travel = Quaternion.LookRotation(Vector3.back);

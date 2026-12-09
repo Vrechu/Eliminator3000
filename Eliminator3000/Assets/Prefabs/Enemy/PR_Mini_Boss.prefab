@@ -865,7 +865,7 @@ MonoBehaviour:
   maxAngle: 60
   rotationOffsetEuler: {x: 0, y: 270, z: 0}
   stopTrackingBehind: 0
-  spinOnEntry: 1
+  spinOnEntry: 0
   spinSpeed: 120
   idleSpinSpeed: 0
   settleSpeed: 2
