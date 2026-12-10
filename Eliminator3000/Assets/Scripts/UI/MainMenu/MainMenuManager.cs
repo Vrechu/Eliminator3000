@@ -27,6 +27,10 @@ public class MainMenuManager : MonoBehaviour
     private Timer controlsContinueTimer;
 
 
+    [Header("Sounds"), SerializeField] private string backButtonSoundName = "Test";
+    [SerializeField] private string selectButtonSoundName = "Test";
+
+
     public enum MainMenuPage
     {
         AttractScreen = 0,
@@ -267,6 +271,7 @@ public class MainMenuManager : MonoBehaviour
         if (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.wasPressedThisFrame)
         {
             OpenPage((int)MainMenuPage.LevelSelectPage);
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(selectButtonSoundName, gameObject));
         }
     }
 
@@ -277,6 +282,7 @@ public class MainMenuManager : MonoBehaviour
             || Keyboard.current.bKey.wasPressedThisFrame)
         {
             OpenPage((int)MainMenuPage.MainPage);
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(backButtonSoundName, gameObject));
         }
     }
 }

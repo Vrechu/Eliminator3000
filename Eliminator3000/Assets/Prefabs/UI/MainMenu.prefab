@@ -742,6 +742,18 @@ MonoBehaviour:
           m_StringArgument: Level 3 Alex
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 3522644235878370058}
+        m_TargetAssemblyTypeName: PlaySoundOnButtonPressed, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MenuSelect
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &637474058600618335
 GameObject:
   m_ObjectHideFlags: 0
@@ -912,6 +924,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: Level 1
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3522644235878370058}
+        m_TargetAssemblyTypeName: PlaySoundOnButtonPressed, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MenuSelect
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &953036809848082593
@@ -1323,6 +1347,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: Level 3 Alex
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3522644235878370058}
+        m_TargetAssemblyTypeName: PlaySoundOnButtonPressed, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MenuSelect
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &1634212355140103102
@@ -1940,6 +1976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2561629389253215592}
   - component: {fileID: 7336845284255103702}
+  - component: {fileID: 3522644235878370058}
   m_Layer: 5
   m_Name: MainMenu
   m_TagString: Untagged
@@ -2009,6 +2046,20 @@ MonoBehaviour:
   controlsContinueVisual: {fileID: 8245310210163215510}
   continueTime: 4
   continueTimerVisual: {fileID: 6986525356213129457}
+  backButtonSoundName: Player_hit
+  selectButtonSoundName: MenuSelect
+--- !u!114 &3522644235878370058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3758860418344439176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 675ec5a298ed1524188ad16ff6886241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySoundOnButtonPressed
 --- !u!1 &4185049792374114941
 GameObject:
   m_ObjectHideFlags: 0
@@ -2176,6 +2227,18 @@ MonoBehaviour:
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3522644235878370058}
+        m_TargetAssemblyTypeName: PlaySoundOnButtonPressed, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Player_hit
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &5275806117649295342
@@ -2458,6 +2521,18 @@ MonoBehaviour:
           m_IntArgument: 4
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3522644235878370058}
+        m_TargetAssemblyTypeName: PlaySoundOnButtonPressed, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MenuSelect
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &5927234572795417167
@@ -3002,6 +3077,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: Level 1
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3522644235878370058}
+        m_TargetAssemblyTypeName: PlaySoundOnButtonPressed, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MenuSelect
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &6519380682016058452
@@ -3791,6 +3878,18 @@ MonoBehaviour:
           m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3522644235878370058}
+        m_TargetAssemblyTypeName: PlaySoundOnButtonPressed, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Player_hit
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1001 &8488999374912469481
