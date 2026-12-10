@@ -1999,6 +1999,8 @@ MonoBehaviour:
   defaultButtonLeaderboardPage: {fileID: 9000718002455321901}
   defaultButtonLevelSelectPage: {fileID: 2512251207681921095}
   p2JoinConsentPopup: {fileID: 7054273721859370274}
+  p2JoinPopupSoundName: Player2JoinPopup
+  p2JoinConfirmSoundName: Player2JoinConfirm
   p2JoinConsentTimeOutTime: 10
   p2JoinResetime: 20
   p2JoinConsentTimerVisual: {fileID: 7698137157171261975}

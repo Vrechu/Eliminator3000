@@ -16,7 +16,6 @@ public class PlaySoundOnInstantiate : MonoBehaviour
 
     private void OnDestroy()
     {
-        Debug.Log("AAAA");
         EventBus<StopLoopingSoundAtObjectEvent>.Publish(new StopLoopingSoundAtObjectEvent(gameObject));
     }
 }

@@ -176,7 +176,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
   - {fileID: 11400000, guid: 0596669118fddfd41be4e5147ca31239, type: 2}
   audioSourcePrefab: {fileID: 3403218459009530562, guid: 5c78a96386ac2d34db7be759195aa989, type: 3}
-  numberOfAudioSources: 20
+  numberOfAudioSources: 30
   audioClipProfiles:
   - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
   - {fileID: 11400000, guid: 06e66fc6166674a4d887f597a6e89352, type: 2}
@@ -221,11 +221,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 792ad639901a29f4987222a365f28795, type: 2}
   - {fileID: 11400000, guid: 46610cd66e565214c87ed2e8b6a6ff0a, type: 2}
   - {fileID: 11400000, guid: 3fb36f510c281294f9a6ed0c64aad46c, type: 2}
-  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
-  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
-  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
-  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
-  - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
+  - {fileID: 11400000, guid: 1b083c2c3b4447d488cb24d974adb53d, type: 2}
+  - {fileID: 11400000, guid: 58a78459c84feca47b68df7bf756af2a, type: 2}
+  - {fileID: 11400000, guid: 14959cc4276fdf24581213039cadd0e3, type: 2}
+  - {fileID: 11400000, guid: 63b108cabc5a9f54e8ad7cfc645be318, type: 2}
+  - {fileID: 11400000, guid: 426f61e5e3b168340a721e95ca5ad1e1, type: 2}
   - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
   - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}
   - {fileID: 11400000, guid: 9f381cebb5847a5409d5809c03968faf, type: 2}

@@ -11,6 +11,7 @@ public class MainMenuManager : MonoBehaviour
 
     private bool p2JoinPopupActive = false, p2CanRequestJoin = true;
     [Header("Player joining"), SerializeField] private GameObject p2JoinConsentPopup;
+    [SerializeField] private string p2JoinPopupSoundName = "Test", p2JoinConfirmSoundName = "Test";
     private Timer p2JoinConsentTimeOutTimer;
     private Timer p2JoinResetTimer;
     [SerializeField] private float p2JoinConsentTimeOutTime = 10f, p2JoinResetime = 20f;
@@ -202,6 +203,7 @@ public class MainMenuManager : MonoBehaviour
         p2JoinPopupActive = true;
         p2JoinConsentTimeOutTimer.Reset(p2JoinConsentTimeOutTime);
         p2CanRequestJoin = false;
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(p2JoinPopupSoundName, p2JoinConsentPopup));
     }
 
     private void AwnserP2JoinConsentPopup()
@@ -211,6 +213,7 @@ public class MainMenuManager : MonoBehaviour
         {
             SendJoinSignal(1);
             CloseP2JoinConsentPopup();
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(p2JoinConfirmSoundName, p2JoinConsentPopup));
         }
         else if (Keyboard.current.digit2Key.isPressed)
         {
@@ -221,6 +224,7 @@ public class MainMenuManager : MonoBehaviour
 
     private void CloseP2JoinConsentPopup()
     {
+        EventBus<StopLoopingSoundAtObjectEvent>.Publish(new StopLoopingSoundAtObjectEvent(p2JoinConsentPopup));
         p2JoinConsentPopup.SetActive(false);
         p2JoinPopupActive = false;
     }

@@ -93,7 +93,6 @@ public class SoundManager : MonoBehaviour
             if (audioClipProfile.Loop && !loopingAudioSourceObjects.ContainsKey(targetObject))
             {
                 loopingAudioSourceObjects.Add(targetObject, availableSourceObject);
-                Debug.Log("1");
             }
         }
         else
@@ -141,7 +140,6 @@ public class SoundManager : MonoBehaviour
     {
         if (loopingAudioSourceObjects.ContainsKey(_targetObject))
         {
-            Debug.Log("2");
             loopingAudioSourceObjects[_targetObject].Reset();
             loopingAudioSourceObjects.Remove(_targetObject);
             CheckOverwritableList();
