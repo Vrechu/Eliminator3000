@@ -467,6 +467,15 @@ public class  PlaySoundAtObjectEvent : Event
     }
 }
 
+public class StopLoopingSoundAtObjectEvent : Event
+{
+    public GameObject TargetObject;
+    public StopLoopingSoundAtObjectEvent(GameObject cTargetObject)
+    {
+        TargetObject = cTargetObject;
+    }
+}
+
 public class MusicReadyEvent : Event
 {
     public MusicReadyEvent() { }

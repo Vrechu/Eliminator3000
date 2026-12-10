@@ -38,10 +38,7 @@ public class AudioSourceObject : MonoBehaviour
             FollowTarget();
             if (audioSource.time >= endTime && endTime > 0f)
             {
-                audioSource.Stop();
-                Available = true;
-                targetObject = null;
-                transform.position = Vector3.zero;
+                Reset();
             }
         }
         else 
@@ -58,5 +55,19 @@ public class AudioSourceObject : MonoBehaviour
         {
             transform.position = targetObject.transform.position;
         }
+    }
+
+    public void Reset()
+    {
+        audioSource.Stop();
+        audioSource.time = 0f;
+        audioSource.clip = null;
+        audioSource.volume = 1f;
+        audioSource.loop = false;
+        audioSource.mute = false;
+        endTime = 0f;
+        Available = true;
+        targetObject = null;
+        transform.position = Vector3.zero;
     }
 }

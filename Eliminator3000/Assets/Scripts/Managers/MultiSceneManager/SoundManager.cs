@@ -10,6 +10,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private int numberOfAudioSources = 10;
     private List<AudioSourceObject> audioSourceObjects = new List<AudioSourceObject>();
     private List<AudioSourceObject> activeAndOverridableAudioSources = new List<AudioSourceObject>();
+    private Dictionary<GameObject, AudioSourceObject> loopingAudioSourceObjects = new Dictionary<GameObject, AudioSourceObject>();
     [SerializeField] private AudioClipProfile[] audioClipProfiles;
 
 
@@ -18,6 +19,7 @@ public class SoundManager : MonoBehaviour
         EventBus<PlaySoundAtObjectEvent>.Subscribe(OnPlaySoundAtObjectEvent);
         EventBus<LevelEnteredEvent>.Subscribe(OnLevelEntered);
         EventBus<MainMenuEnterEvent>.Subscribe(MainMenuEntered);
+        EventBus<StopLoopingSoundAtObjectEvent>.Subscribe(OnStopLoopingSoundEffectEvent);
     }
 
     private void OnDestroy()
@@ -25,6 +27,7 @@ public class SoundManager : MonoBehaviour
         EventBus<PlaySoundAtObjectEvent>.UnSubscribe(OnPlaySoundAtObjectEvent);
         EventBus<LevelEnteredEvent>.UnSubscribe(OnLevelEntered);
         EventBus<MainMenuEnterEvent>.UnSubscribe(MainMenuEntered);
+        EventBus<StopLoopingSoundAtObjectEvent>.UnSubscribe(OnStopLoopingSoundEffectEvent);
     }
 
     private void Start()
@@ -87,6 +90,11 @@ public class SoundManager : MonoBehaviour
             {
                 activeAndOverridableAudioSources.Add(availableSourceObject);
             }
+            if (audioClipProfile.Loop && !loopingAudioSourceObjects.ContainsKey(targetObject))
+            {
+                loopingAudioSourceObjects.Add(targetObject, availableSourceObject);
+                Debug.Log("1");
+            }
         }
         else
         {
@@ -123,6 +131,27 @@ public class SoundManager : MonoBehaviour
         }
         return activeAndOverridableAudioSources;
     }
+
+    private void OnStopLoopingSoundEffectEvent(StopLoopingSoundAtObjectEvent _stopLoopingSoundAtObjectEvent)
+    {
+        StopLoopingSoundAtObject(_stopLoopingSoundAtObjectEvent.TargetObject);
+    }
+
+    private void StopLoopingSoundAtObject(GameObject _targetObject)
+    {
+        if (loopingAudioSourceObjects.ContainsKey(_targetObject))
+        {
+            Debug.Log("2");
+            loopingAudioSourceObjects[_targetObject].Reset();
+            loopingAudioSourceObjects.Remove(_targetObject);
+            CheckOverwritableList();
+        }
+        else
+        {
+            //Debug.LogWarning($"No looping sound found for the target object: {targetObject.name}");
+        }
+    }
+
 
     private void OnLevelEntered(LevelEnteredEvent _levelEnteredEvent)
     {

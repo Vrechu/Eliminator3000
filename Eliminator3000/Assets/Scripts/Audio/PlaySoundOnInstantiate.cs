@@ -13,4 +13,10 @@ public class PlaySoundOnInstantiate : MonoBehaviour
         }
         EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(audioClipName, gameObject));
     }
+
+    private void OnDestroy()
+    {
+        Debug.Log("AAAA");
+        EventBus<StopLoopingSoundAtObjectEvent>.Publish(new StopLoopingSoundAtObjectEvent(gameObject));
+    }
 }
