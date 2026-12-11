@@ -2,28 +2,32 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Laser enemy. Waits, charges up (particles gather and the danger area is shown),
-/// then fires one large laser that covers an area for a set time.
-/// Based on EnemyShoot: same dummy / closest player aiming, same stop distance.
+/// Laser enemy. Waits, then holds position while it charges (outline opens and pulses,
+/// particles fly inward) and fires one large beam. Moves on when the beam is finished.
+/// All visuals are drawn by this script with LaserAdditive.shader, so no materials are needed.
+/// The editor preview uses the same drawing code as the game.
 /// </summary>
+[DefaultExecutionOrder(1000)]   // run after the movement scripts, so holding position wins
 public class EnemyLaser : MonoBehaviour
 {
     public enum AreaShape { Rectangle, Circle }
     public enum LengthMode { Fixed, ToPlayerPlane }
+    public enum PulseStyle { Smooth, Blink, SpeedUp }
     private enum State { Idle, Charging, Firing }
 
     [Header("Timing (seconds)")]
-    [Tooltip("Wait before the very first charge")]
     [SerializeField] private float startDelay = 2f;
-    [Tooltip("Pause between the end of one laser and the start of the next charge")]
     [SerializeField] private float timeBetweenLasers = 6f;
     [SerializeField] private float chargeTime = 1.5f;
     [SerializeField] private float fireTime = 2.5f;
-    [Tooltip("The laser grows to full size in this time")]
     [SerializeField] private float growTime = 0.15f;
-    [Tooltip("The laser shrinks away during the last part of the fire time")]
     [SerializeField] private float fadeOutTime = 0.25f;
     [SerializeField] private float stopShootingDistance = 2f;
+
+    [Header("Hold position while charging and firing")]
+    [SerializeField] private bool holdPosition = true;
+    [Tooltip("Also switches MoveEnemy off during the attack")]
+    [SerializeField] private bool pauseMoveScript = true;
 
     [Header("Aim")]
     [Tooltip("Off = straight down the track. On = aims at a dummy, otherwise the closest player. The aim is locked when firing starts.")]
@@ -41,7 +45,7 @@ public class EnemyLaser : MonoBehaviour
     [SerializeField] private float length = 40f;
     [Tooltip("How far the laser reaches past the player plane")]
     [SerializeField] private float extraLength = 2f;
-    [Tooltip("Z of the player plane if no player is found")]
+    [Tooltip("ToPlayerPlane mode measures the length to the players' Z. If no player is found it uses this Z instead. Set it to the Z your ship flies at.")]
     [SerializeField] private float fallbackPlaneZ = 0f;
 
     [Header("Damage")]
@@ -54,45 +58,50 @@ public class EnemyLaser : MonoBehaviour
     [Tooltip("Extra forgiveness or strictness around the ship")]
     [SerializeField] private float playerHitRadius = 0.6f;
 
-    [Header("Laser looks")]
-    [Tooltip("Optional. Empty = simple transparent material. Use a Particles/Unlit material (Additive) for a glow.")]
-    [SerializeField] private Material beamMaterial;
-    [SerializeField] private Color outerColor = new Color(0.2f, 0.9f, 1f, 0.25f);
-    [SerializeField] private Color coreColor = new Color(1f, 1f, 1f, 0.6f);
-    [Range(0.05f, 1f)]
-    [SerializeField] private float coreSize = 0.35f;
-    [Tooltip("A flat face at the end of the laser, so the area looks filled")]
-    [SerializeField] private bool showEndCap = true;
-    [SerializeField] private float pulseSpeed = 12f;
-    [Range(0f, 1f)]
-    [SerializeField] private float pulseAmount = 0.25f;
+    [Header("Beam")]
+    [ColorUsage(true, true)][SerializeField] private Color beamColor = new Color(1f, 0.35f, 0.02f, 0.35f);
+    [ColorUsage(true, true)][SerializeField] private Color beamCoreColor = new Color(1f, 0.85f, 0.6f, 0.8f);
+    [SerializeField] private float beamFlowSpeed = 30f;
+    [SerializeField] private float beamPulseSpeed = 18f;
+    [Range(0f, 1f)][SerializeField] private float beamPulseAmount = 0.15f;
 
-    [Header("Warning while charging")]
-    [SerializeField] private bool showWarningArea = true;
-    [SerializeField] private Color warningColor = new Color(1f, 0.15f, 0.1f, 0.18f);
+    [Header("Warning outline")]
+    [ColorUsage(true, true)][SerializeField] private Color outlineColor = new Color(1f, 0.1f, 0.05f, 1f);
+    [SerializeField] private float outlineWidth = 0.12f;
+    [Tooltip("Time for the line to open into the full shape (part of the charge time)")]
+    [SerializeField] private float outlineOpenTime = 0.35f;
+    [SerializeField] private PulseStyle outlinePulseStyle = PulseStyle.SpeedUp;
+    [Tooltip("Pulses per second")]
+    [SerializeField] private float outlinePulseSpeed = 3f;
+    [Range(0f, 1f)][SerializeField] private float outlinePulseAmount = 0.6f;
+    [Tooltip("Outline where the players are")]
+    [SerializeField] private bool outlineAtPlayer = true;
+    [Tooltip("Outline at the enemy")]
+    [SerializeField] private bool outlineAtEnemy = false;
+    [Tooltip("Lines from the enemy to the player outline")]
+    [SerializeField] private bool outlineEdges = true;
+    [Range(0f, 1f)][SerializeField] private float warningFill = 0.12f;
 
-    [Header("Charge-up particles")]
-    [Tooltip("Optional. Your own particle prefab. Empty = built-in particles configured below.")]
-    [SerializeField] private GameObject chargeParticlesPrefab;
-    [SerializeField] private Material particleMaterial;
+    [Header("Charge particles (fly inward)")]
+    [ColorUsage(true, true)][SerializeField] private Color chargeColor = new Color(1f, 0.55f, 0.1f, 1f);
+    [SerializeField] private int chargeParticleCount = 90;
     [SerializeField] private float chargeRadius = 3f;
-    [Tooltip("Particles per second at the start of the charge")]
-    [SerializeField] private float emissionStart = 5f;
-    [Tooltip("Particles per second at the end of the charge")]
-    [SerializeField] private float emissionEnd = 120f;
+    [Tooltip("Time one particle takes to reach the centre")]
     [SerializeField] private float particleLifetime = 0.6f;
-    [SerializeField] private Vector2 particleSize = new Vector2(0.1f, 0.3f);
-    [SerializeField] private Color particleColor = new Color(0.4f, 1f, 1f, 1f);
+    [SerializeField] private float particleWidth = 0.15f;
+    [SerializeField] private float particleStretch = 5f;
+
+    [Header("Orb and flare at the enemy")]
+    [SerializeField] private float orbSize = 2f;
+    [SerializeField] private float flareSize = 3.5f;
 
     [Header("Sound (names from your sound system, empty = none)")]
     [SerializeField] private string chargeSoundName = "";
     [SerializeField] private string enemyShootSoundName = "Test";
 
-    [Header("Editor preview")]
-    [Tooltip("On = always drawn in the Scene view. Off = only when selected. Gizmos must be on.")]
-    [SerializeField] private bool showAreaAlways = true;
+    [Header("Gizmo")]
+    [SerializeField] private bool showAreaAlways = false;
 
-    // ---- runtime state
     private State state = State.Idle;
     private float idleTimer;
     private float stateTime;
@@ -103,29 +112,16 @@ public class EnemyLaser : MonoBehaviour
     private readonly float[] hitCooldown = new float[8];
 
     private MoveEnemy moveEnemy;
-
-    // ---- visuals
-    private GameObject outerGO, coreGO;
-    private MeshRenderer outerR, coreR;
-    private Material fallbackBeamMat, fallbackParticleMat;
-    private MaterialPropertyBlock mpb;
-    private GameObject particleRoot;
-    private ParticleSystem[] chargeSystems;
-    private bool defaultParticles;
-    private static Texture2D softDot;
-    private static readonly Mesh[] unitMeshes = new Mesh[4];
+    private bool holding, moveWasEnabled;
+    private Vector3 heldPosition;
 
     private void Start()
     {
         idleTimer = startDelay;
-        mpb = new MaterialPropertyBlock();
         if (!TryGetComponent<MoveEnemy>(out moveEnemy))
             Debug.LogWarning("MoveEnemy component not found on " + gameObject.name);
-
         UpdateOrigin();
-        BuildBeamVisuals();
-        BuildParticles();
-        HideAll();
+        BuildVisuals(false);
     }
 
     private void Update()
@@ -133,7 +129,7 @@ public class EnemyLaser : MonoBehaviour
         if (GameStateManager.Instance == null ||
             GameStateManager.Instance.CurrentState != GameStateManager.GameState.Ingame) return;
 
-        // Same rule as EnemyShoot, and it also cancels a laser that is still going
+        // Cancels a laser that is still going once the enemy is too close or behind
         if (moveEnemy != null && moveEnemy.DistanceBehindPlayer() < stopShootingDistance)
         {
             if (state != State.Idle) EndCycle();
@@ -154,20 +150,26 @@ public class EnemyLaser : MonoBehaviour
                 stateTime += dt;
                 if (aimAtPlayer) UpdateAim();
                 UpdateLength();
-                SetParticleRate(Mathf.Clamp01(stateTime / Mathf.Max(0.01f, chargeTime)));
                 if (stateTime >= chargeTime) StartFire();
                 break;
 
             case State.Firing:
                 stateTime += dt;
-                float grow = growTime > 0f ? Mathf.Clamp01(stateTime / growTime) : 1f;
-                float fade = fadeOutTime > 0f ? Mathf.Clamp01((fireTime - stateTime) / fadeOutTime) : 1f;
-                areaScale = Mathf.SmoothStep(0f, 1f, Mathf.Min(grow, fade));
+                areaScale = BeamScale(stateTime);
                 UpdateLength();
                 DamagePlayers(dt);
                 if (stateTime >= fireTime) EndCycle();
                 break;
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (holding) transform.position = heldPosition;
+        if (state == State.Idle) return;
+
+        UpdateOrigin();
+        Render(state == State.Charging, stateTime, beamOrigin, beamRot, beamLength);
     }
 
     // ---------------------------------------------------------------- cycle
@@ -177,10 +179,10 @@ public class EnemyLaser : MonoBehaviour
         state = State.Charging;
         stateTime = 0f;
         areaScale = 1f;
+        Hold();
         if (aimAtPlayer) UpdateAim(); else beamRot = Quaternion.Euler(0f, 180f, 0f);
         UpdateLength();
         PlaySound(chargeSoundName);
-        PlayParticles();
     }
 
     private void StartFire()
@@ -189,7 +191,6 @@ public class EnemyLaser : MonoBehaviour
         stateTime = 0f;
         areaScale = 0f;
         for (int i = 0; i < hitCooldown.Length; i++) hitCooldown[i] = 0f;
-        StopParticles();
         PlaySound(enemyShootSoundName);
     }
 
@@ -197,8 +198,34 @@ public class EnemyLaser : MonoBehaviour
     {
         state = State.Idle;
         idleTimer = timeBetweenLasers;
-        StopParticles();
-        HideAll();
+        Release();
+        if (fx != null) fx.SetActive(false);
+    }
+
+    private void Hold()
+    {
+        if (!holdPosition || holding) return;
+        holding = true;
+        heldPosition = transform.position;
+        if (pauseMoveScript && moveEnemy != null)
+        {
+            moveWasEnabled = moveEnemy.enabled;
+            moveEnemy.enabled = false;
+        }
+    }
+
+    private void Release()
+    {
+        if (!holding) return;
+        holding = false;
+        if (pauseMoveScript && moveEnemy != null) moveEnemy.enabled = moveWasEnabled;
+    }
+
+    private float BeamScale(float t)
+    {
+        float grow = growTime > 0f ? Mathf.Clamp01(t / growTime) : 1f;
+        float fade = fadeOutTime > 0f ? Mathf.Clamp01((fireTime - t) / fadeOutTime) : 1f;
+        return Mathf.SmoothStep(0f, 1f, Mathf.Min(grow, fade));
     }
 
     // ---------------------------------------------------------------- aiming and area
@@ -321,197 +348,279 @@ public class EnemyLaser : MonoBehaviour
         EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(soundName, gameObject));
     }
 
-    // ---------------------------------------------------------------- visuals
+    // ---------------------------------------------------------------- visuals (game and preview)
 
-    private void BuildBeamVisuals()
+    private static readonly float[] LayerSizes = { 1f, 0.78f, 0.52f, 0.28f };
+
+    private GameObject fx;
+    private Material mat;
+    private MaterialPropertyBlock mpb;
+    private MeshRenderer[] layers;
+    private MeshRenderer fill, orb, gather;
+    private LineRenderer nearLine, farLine;
+    private LineRenderer[] edges;
+    private Mesh gatherMesh;
+    private static Mesh orbMesh;
+    private static Texture2D softDot;
+    private static readonly Mesh[] unitMeshes = new Mesh[4];
+    private static readonly List<Vector3> pv = new List<Vector3>();
+    private static readonly List<Vector2> pu = new List<Vector2>();
+    private static readonly List<Color> pc = new List<Color>();
+    private static readonly List<int> pt = new List<int>();
+
+    private void BuildVisuals(bool preview)
     {
-        Material mat = beamMaterial;
-        if (mat == null)
+        Shader shader = Shader.Find("Eliminator/LaserAdditive");
+        if (shader == null)
         {
-            fallbackBeamMat = new Material(Shader.Find("Sprites/Default")) { name = "LaserBeamFallback" };
-            mat = fallbackBeamMat;
+            Debug.LogWarning("EnemyLaser: LaserAdditive.shader not found. Put it in a Resources folder.");
+            shader = Shader.Find("Sprites/Default");
         }
+        mat = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+        mpb = new MaterialPropertyBlock();
+        if (softDot == null) softDot = MakeSoftDot();
 
-        outerGO = MakeBeamObject("LaserOuter", mat, out outerR);
-        coreGO = MakeBeamObject("LaserCore", mat, out coreR);
+        fx = new GameObject("LaserFX (" + name + ")");
+        // Needed so the preview also shows when editing a prefab
+        if (preview && gameObject.scene.IsValid())
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(fx, gameObject.scene);
+
+        layers = new MeshRenderer[LayerSizes.Length];
+        for (int i = 0; i < layers.Length; i++) layers[i] = MakeMesh("Beam" + i);
+        fill = MakeMesh("WarningFill");
+        orb = MakeMesh("Orb");
+        gather = MakeMesh("ChargeParticles");
+
+        if (orbMesh == null) orbMesh = BuildOrbMesh();
+        orb.GetComponent<MeshFilter>().sharedMesh = orbMesh;
+        gatherMesh = new Mesh { name = "LaserGather", hideFlags = HideFlags.HideAndDontSave };
+        gather.GetComponent<MeshFilter>().sharedMesh = gatherMesh;
+
+        nearLine = MakeLine("OutlineNear", true);
+        farLine = MakeLine("OutlineFar", true);
+        edges = new LineRenderer[4];
+        for (int i = 0; i < edges.Length; i++) edges[i] = MakeLine("OutlineEdge" + i, false);
+
+        if (preview)
+            foreach (Transform t in fx.GetComponentsInChildren<Transform>(true))
+                t.gameObject.hideFlags = HideFlags.HideAndDontSave;
+
+        fx.SetActive(false);
     }
 
-    private GameObject MakeBeamObject(string objectName, Material mat, out MeshRenderer r)
+    private GameObject MakeChild(string label)
     {
-        GameObject go = new GameObject(objectName + " (" + name + ")");
-        go.AddComponent<MeshFilter>().sharedMesh = GetUnitMesh(shape, showEndCap);
-        r = go.AddComponent<MeshRenderer>();
-        r.sharedMaterial = mat;
-        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        r.receiveShadows = false;
-        go.SetActive(false);
+        GameObject go = new GameObject(label);
+        go.transform.SetParent(fx.transform, false);
         return go;
     }
 
-    private void LateUpdate()
+    private MeshRenderer MakeMesh(string label)
     {
-        if (outerGO == null) return;
-
-        if (state == State.Idle) return;
-
-        UpdateOrigin();
-        if (particleRoot != null) particleRoot.transform.position = beamOrigin;
-
-        bool charging = state == State.Charging;
-        bool firing = state == State.Firing;
-
-        outerGO.SetActive(firing || (charging && showWarningArea));
-        coreGO.SetActive(firing);
-
-        outerGO.transform.SetPositionAndRotation(beamOrigin, beamRot);
-        coreGO.transform.SetPositionAndRotation(beamOrigin, beamRot);
-
-        if (charging)
-        {
-            float progress = Mathf.Clamp01(stateTime / Mathf.Max(0.01f, chargeTime));
-            Color c = warningColor;
-            c.a *= progress * (0.75f + 0.25f * Mathf.Sin(Time.time * 20f));
-            outerGO.transform.localScale = new Vector3(size.x, size.y, beamLength);
-            Tint(outerR, c);
-        }
-        else
-        {
-            float pulse = 1f - pulseAmount * (0.5f + 0.5f * Mathf.Sin(Time.time * pulseSpeed));
-
-            outerGO.transform.localScale = new Vector3(size.x * areaScale, size.y * areaScale, beamLength);
-            Color oc = outerColor; oc.a *= areaScale * pulse;
-            Tint(outerR, oc);
-
-            coreGO.transform.localScale = new Vector3(size.x * areaScale * coreSize, size.y * areaScale * coreSize, beamLength);
-            Color cc = coreColor; cc.a *= areaScale * pulse;
-            Tint(coreR, cc);
-        }
+        GameObject go = MakeChild(label);
+        go.AddComponent<MeshFilter>();
+        MeshRenderer r = go.AddComponent<MeshRenderer>();
+        Setup(r);
+        return r;
     }
 
-    private void Tint(MeshRenderer r, Color c)
+    private LineRenderer MakeLine(string label, bool loop)
     {
-        r.GetPropertyBlock(mpb);
+        LineRenderer l = MakeChild(label).AddComponent<LineRenderer>();
+        Setup(l);
+        l.useWorldSpace = false;
+        l.loop = loop;
+        l.numCornerVertices = 2;
+        l.startColor = l.endColor = Color.white;
+        return l;
+    }
+
+    private void Setup(Renderer r)
+    {
+        r.sharedMaterial = mat;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+    }
+
+    private void Tint(Renderer r, Color c, Texture tex, float stripes, float time, float len)
+    {
+        mpb.Clear();
         mpb.SetColor("_Color", c);
-        mpb.SetColor("_BaseColor", c);
+        mpb.SetTexture("_MainTex", tex);
+        mpb.SetFloat("_Stripes", stripes);
+        mpb.SetFloat("_LaserTime", time);
+        mpb.SetFloat("_LaserLength", len);
+        mpb.SetFloat("_FlowSpeed", beamFlowSpeed);
         r.SetPropertyBlock(mpb);
     }
 
-    private void HideAll()
+    // Draws one moment of the attack. t = seconds since the charge or the fire started.
+    private void Render(bool charging, float t, Vector3 origin, Quaternion rot, float len)
     {
-        if (outerGO != null) outerGO.SetActive(false);
-        if (coreGO != null) coreGO.SetActive(false);
-    }
+        if (fx == null) return;
+        fx.SetActive(true);
+        fx.transform.SetPositionAndRotation(origin, rot);
 
-    // ---------------------------------------------------------------- particles
+        Texture white = Texture2D.whiteTexture;
+        float targetZ = lengthMode == LengthMode.ToPlayerPlane ? Mathf.Max(0.5f, len - extraLength) : len;
 
-    private void BuildParticles()
-    {
-        if (chargeParticlesPrefab != null)
+        foreach (MeshRenderer r in layers) r.enabled = !charging;
+        gather.enabled = charging;
+        fill.enabled = charging && warningFill > 0f;
+        nearLine.enabled = charging && outlineAtEnemy;
+        farLine.enabled = charging && outlineAtPlayer;
+        foreach (LineRenderer l in edges) l.enabled = charging && outlineEdges;
+
+        if (charging)
         {
-            particleRoot = Instantiate(chargeParticlesPrefab, beamOrigin, Quaternion.identity);
-            chargeSystems = particleRoot.GetComponentsInChildren<ParticleSystem>(true);
-            defaultParticles = false;
-            StopParticles();
-            return;
-        }
+            float p = Mathf.Clamp01(t / Mathf.Max(0.01f, chargeTime));
+            float open = Mathf.Clamp01(t / Mathf.Max(0.01f, outlineOpenTime));
+            float pulse = Pulse(t);                       // 0 = bright, 1 = dim
 
-        defaultParticles = true;
-        particleRoot = new GameObject("LaserCharge (" + name + ")");
-        particleRoot.transform.position = beamOrigin;
+            // First a line grows sideways, then it opens up into the shape
+            float w = size.x * 0.5f * Mathf.SmoothStep(0f, 1f, open / 0.4f);
+            float h = Mathf.Max(0.01f, size.y * 0.5f * Mathf.SmoothStep(0f, 1f, (open - 0.4f) / 0.6f));
 
-        ParticleSystem ps = particleRoot.AddComponent<ParticleSystem>();
-        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);   // must be stopped before it is configured
+            Color lc = outlineColor; lc.a *= 1f - outlinePulseAmount * pulse;
+            float width = outlineWidth * (1f + outlinePulseAmount * (1f - pulse));
 
-        float life = Mathf.Max(0.05f, particleLifetime);
+            DrawLoop(nearLine, w, h, 0f, width, lc);
+            DrawLoop(farLine, w, h, targetZ, width, lc);
 
-        var main = ps.main;
-        main.playOnAwake = false;
-        main.loop = true;
-        main.duration = 1f;
-        main.simulationSpace = ParticleSystemSimulationSpace.Local;   // follows the enemy
-        main.startLifetime = life;
-        main.startSpeed = 0f;
-        main.startSize = new ParticleSystem.MinMaxCurve(particleSize.x, particleSize.y);
-        main.startColor = particleColor;
-        main.maxParticles = 1000;
-        main.gravityModifier = 0f;
-
-        var emission = ps.emission;
-        emission.enabled = true;
-        emission.rateOverTime = emissionStart;
-
-        // Spawn on the surface of a sphere...
-        var sh = ps.shape;
-        sh.enabled = true;
-        sh.shapeType = ParticleSystemShapeType.Sphere;
-        sh.radius = Mathf.Max(0.05f, chargeRadius);
-        sh.radiusThickness = 0f;
-
-        // ...and fly to the centre, arriving exactly when they die
-        var vel = ps.velocityOverLifetime;
-        vel.enabled = true;
-        vel.space = ParticleSystemSimulationSpace.Local;
-        vel.x = new ParticleSystem.MinMaxCurve(0f);
-        vel.y = new ParticleSystem.MinMaxCurve(0f);
-        vel.z = new ParticleSystem.MinMaxCurve(0f);
-        vel.radial = new ParticleSystem.MinMaxCurve(-chargeRadius / life);
-
-        var col = ps.colorOverLifetime;
-        col.enabled = true;
-        Gradient g = new Gradient();
-        g.SetKeys(
-            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-            new[]
+            for (int i = 0; i < edges.Length; i++)
             {
-                new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.25f),
-                new GradientAlphaKey(1f, 0.85f), new GradientAlphaKey(0f, 1f)
-            });
-        col.color = g;
+                Vector2 c = shape == AreaShape.Rectangle
+                    ? new Vector2(i == 0 || i == 3 ? -w : w, i < 2 ? -h : h)
+                    : new Vector2(Mathf.Cos(i * Mathf.PI * 0.5f) * w, Mathf.Sin(i * Mathf.PI * 0.5f) * h);
+                edges[i].positionCount = 2;
+                edges[i].SetPosition(0, Vector3.zero);
+                edges[i].SetPosition(1, new Vector3(c.x, c.y, targetZ));
+                edges[i].widthMultiplier = width * 0.5f;
+                Color ec = lc; ec.a *= 0.4f;
+                Tint(edges[i], ec, white, 0f, t, len);
+            }
 
-        var sizeOverLife = ps.sizeOverLifetime;
-        sizeOverLife.enabled = true;
-        sizeOverLife.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.2f));
+            fill.GetComponent<MeshFilter>().sharedMesh = GetUnitMesh(shape, true);
+            fill.transform.localPosition = Vector3.zero;
+            fill.transform.localScale = new Vector3(w * 2f, h * 2f, targetZ);
+            Color fc = outlineColor; fc.a = warningFill * p * (1f - 0.5f * pulse);
+            Tint(fill, fc, white, 0f, t, len);
 
-        ParticleSystemRenderer pr = particleRoot.GetComponent<ParticleSystemRenderer>();
-        pr.renderMode = ParticleSystemRenderMode.Billboard;
-        pr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        Material mat = particleMaterial;
-        if (mat == null)
-        {
-            if (softDot == null) softDot = MakeSoftDot();
-            fallbackParticleMat = new Material(Shader.Find("Sprites/Default")) { name = "LaserParticleFallback", mainTexture = softDot };
-            mat = fallbackParticleMat;
+            BuildGather(t, p);
+            Tint(gather, chargeColor, softDot, 0f, t, len);
+
+            orb.enabled = orbSize > 0f;
+            orb.transform.localScale = Vector3.one * (orbSize * Mathf.Lerp(0.15f, 1f, p));
+            Color oc = chargeColor; oc.a *= p;
+            Tint(orb, oc, softDot, 0f, t, len);
         }
-        pr.sharedMaterial = mat;
-
-        chargeSystems = new[] { ps };
-    }
-
-    private void PlayParticles()
-    {
-        if (chargeSystems == null) return;
-        if (particleRoot != null) particleRoot.transform.position = beamOrigin;
-        foreach (ParticleSystem ps in chargeSystems)
+        else
         {
-            if (ps == null) continue;
-            ps.Clear(true);
-            ps.Play(true);
+            float s = BeamScale(t);
+            float reach = growTime > 0f ? Mathf.Clamp01(t / growTime) : 1f;
+            float pulse = 1f + beamPulseAmount * Mathf.Sin(t * beamPulseSpeed);
+
+            for (int i = 0; i < layers.Length; i++)
+            {
+                float k = LayerSizes[i] * s * pulse;
+                layers[i].GetComponent<MeshFilter>().sharedMesh = GetUnitMesh(shape, false);
+                layers[i].transform.localScale = new Vector3(
+                    Mathf.Max(0.001f, size.x * k), Mathf.Max(0.001f, size.y * k), Mathf.Max(0.01f, len * reach));
+                Color c = Color.Lerp(beamColor, beamCoreColor, i / (layers.Length - 1f));
+                c.a *= s;
+                Tint(layers[i], c, white, 1f, t, len);
+            }
+
+            orb.enabled = flareSize > 0f;
+            orb.transform.localScale = Vector3.one * Mathf.Max(0.001f, flareSize * s * pulse);
+            Color oc = beamCoreColor; oc.a = s;
+            Tint(orb, oc, softDot, 0f, t, len);
         }
-        SetParticleRate(0f);
     }
 
-    private void StopParticles()
+    private float Pulse(float t)
     {
-        if (chargeSystems == null) return;
-        foreach (ParticleSystem ps in chargeSystems)
-            if (ps != null) ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        float cycles = t * outlinePulseSpeed;
+        if (outlinePulseStyle == PulseStyle.SpeedUp)      // 1x speed at the start, 3x just before firing
+            cycles = outlinePulseSpeed * (t + t * t / Mathf.Max(0.01f, chargeTime));
+        float wave = 0.5f - 0.5f * Mathf.Cos(cycles * Mathf.PI * 2f);
+        return outlinePulseStyle == PulseStyle.Blink ? (wave > 0.5f ? 1f : 0f) : wave;
     }
 
-    private void SetParticleRate(float progress)
+    private void DrawLoop(LineRenderer l, float w, float h, float z, float width, Color c)
     {
-        if (!defaultParticles || chargeSystems == null || chargeSystems.Length == 0 || chargeSystems[0] == null) return;
-        var emission = chargeSystems[0].emission;
-        emission.rateOverTime = Mathf.Lerp(emissionStart, emissionEnd, progress);
+        int n = shape == AreaShape.Rectangle ? 4 : 48;
+        l.positionCount = n;
+        for (int i = 0; i < n; i++)
+        {
+            Vector3 p;
+            if (shape == AreaShape.Rectangle)
+                p = new Vector3(i == 0 || i == 3 ? -w : w, i < 2 ? -h : h, z);
+            else
+            {
+                float a = Mathf.PI * 2f * i / n;
+                p = new Vector3(Mathf.Cos(a) * w, Mathf.Sin(a) * h, z);
+            }
+            l.SetPosition(i, p);
+        }
+        l.widthMultiplier = width;
+        Tint(l, c, Texture2D.whiteTexture, 0f, 0f, 1f);
+    }
+
+    // Streaks that start on a sphere and end in the centre
+    private void BuildGather(float t, float progress)
+    {
+        pv.Clear(); pu.Clear(); pc.Clear(); pt.Clear();
+        float life = Mathf.Max(0.05f, particleLifetime);
+        int count = Mathf.Clamp(chargeParticleCount, 0, 1000);
+
+        for (int i = 0; i < count; i++)
+        {
+            float f = Mathf.Repeat(t / life + i * 0.618034f, 1f);     // 0 = just born, 1 = at centre
+            if (f * life > t) continue;                               // not born yet
+            if (Mathf.Repeat(i * 0.754877f, 1f) > Mathf.Lerp(0.25f, 1f, progress)) continue;
+
+            float y = 1f - 2f * (i + 0.5f) / count;
+            float r = Mathf.Sqrt(Mathf.Max(0f, 1f - y * y));
+            float th = i * 2.399963f;
+            Vector3 dir = new Vector3(Mathf.Cos(th) * r, y, Mathf.Sin(th) * r);
+
+            Vector3 head = dir * (chargeRadius * (1f - f));
+            Vector3 tail = head + dir * (particleWidth * particleStretch * (0.4f + f));
+            Vector3 side = Vector3.Cross(dir, Mathf.Abs(dir.y) < 0.9f ? Vector3.up : Vector3.right).normalized;
+            Color c = new Color(1f, 1f, 1f, Mathf.Clamp01(f * 4f));
+
+            AddQuad(head, tail, side * particleWidth * 0.5f, c);
+            AddQuad(head, tail, Vector3.Cross(dir, side) * particleWidth * 0.5f, c);
+        }
+
+        gatherMesh.Clear();
+        gatherMesh.SetVertices(pv);
+        gatherMesh.SetUVs(0, pu);
+        gatherMesh.SetColors(pc);
+        gatherMesh.SetTriangles(pt, 0);
+        gatherMesh.RecalculateBounds();
+    }
+
+    private static void AddQuad(Vector3 a, Vector3 b, Vector3 half, Color c)
+    {
+        int n = pv.Count;
+        pv.Add(a - half); pv.Add(a + half); pv.Add(b + half); pv.Add(b - half);
+        pu.Add(new Vector2(0f, 0f)); pu.Add(new Vector2(0f, 1f)); pu.Add(new Vector2(1f, 1f)); pu.Add(new Vector2(1f, 0f));
+        for (int i = 0; i < 4; i++) pc.Add(c);
+        Quad(pt, n, n + 1, n + 2, n + 3);
+    }
+
+    private void DestroyVisuals()
+    {
+        Kill(fx); Kill(mat); Kill(gatherMesh);
+        fx = null; mat = null; gatherMesh = null;
+    }
+
+    private static void Kill(Object o)
+    {
+        if (o == null) return;
+        if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
     }
 
     private static Texture2D MakeSoftDot()
@@ -536,70 +645,66 @@ public class EnemyLaser : MonoBehaviour
 
     // ---------------------------------------------------------------- meshes
 
-    // A tube (and optional end cap) 1 unit wide, 1 unit tall and 1 unit long along +Z.
-    // Scale it to (width, height, length).
-    private static Mesh GetUnitMesh(AreaShape s, bool cap)
+    // Three crossed 1 x 1 squares, so the glow is visible from any side
+    private static Mesh BuildOrbMesh()
     {
-        int i = (int)s * 2 + (cap ? 1 : 0);
-        if (unitMeshes[i] == null) unitMeshes[i] = BuildUnitMesh(s, cap);
-        return unitMeshes[i];
+        pv.Clear(); pu.Clear(); pc.Clear(); pt.Clear();
+        Vector3 x = Vector3.right * 0.5f, y = Vector3.up * 0.5f, z = Vector3.forward * 0.5f;
+        AddQuad(-x, x, y, Color.white);
+        AddQuad(-z, z, y, Color.white);
+        AddQuad(-x, x, z, Color.white);
+        return MakeAsset("LaserOrb");
     }
 
-    private static Mesh BuildUnitMesh(AreaShape s, bool cap)
+    // A tube or an end face, 1 wide, 1 tall and 1 long along +Z. Scaled to (width, height, length).
+    private static Mesh GetUnitMesh(AreaShape s, bool face)
     {
-        List<Vector3> v = new List<Vector3>();
-        List<int> t = new List<int>();
+        int index = (int)s * 2 + (face ? 1 : 0);
+        if (unitMeshes[index] != null) return unitMeshes[index];
 
+        pv.Clear(); pu.Clear(); pc.Clear(); pt.Clear();
+        int n = s == AreaShape.Rectangle ? 4 : 40;
+        for (int i = 0; i < n; i++)
+        {
+            Vector2 a = Corner(s, i, n), b = Corner(s, i + 1, n);
+            int v = pv.Count;
+            if (face)
+            {
+                pv.Add(new Vector3(0f, 0f, 1f)); pv.Add(new Vector3(a.x, a.y, 1f)); pv.Add(new Vector3(b.x, b.y, 1f));
+                pu.Add(Vector2.zero); pu.Add(Vector2.zero); pu.Add(Vector2.zero);
+                for (int k = 0; k < 3; k++) pc.Add(Color.white);
+                pt.Add(v); pt.Add(v + 1); pt.Add(v + 2);
+            }
+            else
+            {
+                pv.Add(new Vector3(a.x, a.y, 0f)); pv.Add(new Vector3(b.x, b.y, 0f));
+                pv.Add(new Vector3(b.x, b.y, 1f)); pv.Add(new Vector3(a.x, a.y, 1f));
+                float u0 = (float)i / n, u1 = (float)(i + 1) / n;
+                pu.Add(new Vector2(u0, 0f)); pu.Add(new Vector2(u1, 0f)); pu.Add(new Vector2(u1, 1f)); pu.Add(new Vector2(u0, 1f));
+                for (int k = 0; k < 4; k++) pc.Add(Color.white);
+                Quad(pt, v, v + 1, v + 2, v + 3);
+            }
+        }
+        unitMeshes[index] = MakeAsset("LaserUnit" + index);
+        return unitMeshes[index];
+    }
+
+    private static Vector2 Corner(AreaShape s, int i, int n)
+    {
+        i %= n;
         if (s == AreaShape.Rectangle)
-        {
-            Vector2[] c = { new Vector2(-0.5f, -0.5f), new Vector2(0.5f, -0.5f), new Vector2(0.5f, 0.5f), new Vector2(-0.5f, 0.5f) };
-            for (int i = 0; i < 4; i++) v.Add(new Vector3(c[i].x, c[i].y, 0f));
-            for (int i = 0; i < 4; i++) v.Add(new Vector3(c[i].x, c[i].y, 1f));
-            for (int i = 0; i < 4; i++) { int n = (i + 1) % 4; Quad(t, i, n, 4 + n, 4 + i); }
-            if (cap)
-            {
-                for (int i = 0; i < 4; i++) v.Add(new Vector3(c[i].x, c[i].y, 1f));
-                Quad(t, 8, 9, 10, 11);
-            }
-        }
-        else
-        {
-            const int N = 40;
-            for (int i = 0; i < N; i++)
-            {
-                float a = Mathf.PI * 2f * i / N;
-                v.Add(new Vector3(Mathf.Cos(a) * 0.5f, Mathf.Sin(a) * 0.5f, 0f));
-            }
-            for (int i = 0; i < N; i++)
-            {
-                float a = Mathf.PI * 2f * i / N;
-                v.Add(new Vector3(Mathf.Cos(a) * 0.5f, Mathf.Sin(a) * 0.5f, 1f));
-            }
-            for (int i = 0; i < N; i++) { int n = (i + 1) % N; Quad(t, i, n, N + n, N + i); }
-            if (cap)
-            {
-                int centre = v.Count;
-                v.Add(new Vector3(0f, 0f, 1f));
-                for (int i = 0; i < N; i++)
-                {
-                    float a = Mathf.PI * 2f * i / N;
-                    v.Add(new Vector3(Mathf.Cos(a) * 0.5f, Mathf.Sin(a) * 0.5f, 1f));
-                }
-                for (int i = 0; i < N; i++)
-                {
-                    int n = (i + 1) % N;
-                    t.Add(centre); t.Add(centre + 1 + i); t.Add(centre + 1 + n);
-                }
-            }
-        }
+            return new Vector2(i == 0 || i == 3 ? -0.5f : 0.5f, i < 2 ? -0.5f : 0.5f);
+        float a = Mathf.PI * 2f * i / n;
+        return new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 0.5f;
+    }
 
-        // Visible from both sides
-        int count = t.Count;
-        for (int i = 0; i < count; i += 3) { t.Add(t[i]); t.Add(t[i + 2]); t.Add(t[i + 1]); }
-
-        Mesh m = new Mesh { name = "LaserUnit" + s + (cap ? "Cap" : ""), hideFlags = HideFlags.DontSave };
-        m.SetVertices(v);
-        m.SetTriangles(t, 0);
+    private static Mesh MakeAsset(string label)
+    {
+        Mesh m = new Mesh { name = label, hideFlags = HideFlags.HideAndDontSave };
+        m.SetVertices(pv);
+        m.SetUVs(0, pu);
+        m.SetColors(pc);
+        m.SetTriangles(pt, 0);
         m.RecalculateBounds();
         return m;
     }
@@ -612,73 +717,126 @@ public class EnemyLaser : MonoBehaviour
 
     // ---------------------------------------------------------------- editor preview
 
-    private void OnDrawGizmos() { if (showAreaAlways) DrawPreview(); }
-    private void OnDrawGizmosSelected() { if (!showAreaAlways) DrawPreview(); }
+#if UNITY_EDITOR
+    [System.NonSerialized] public bool previewActive;
+    private double previewStart;
 
-    private void DrawPreview()
+    public void StartPreview()
     {
-        bool live = Application.isPlaying && state != State.Idle;
+        StopPreview();
+        BuildVisuals(true);
+        previewStart = UnityEditor.EditorApplication.timeSinceStartup;
+        previewActive = true;
+        PreviewTick();
+    }
 
-        Vector3 origin = live ? beamOrigin
-            : (muzzle != null ? muzzle.position + originOffset : transform.position + originOffset);
-        Quaternion rot = live ? beamRot : Quaternion.Euler(0f, 180f, 0f);
-        float len = Mathf.Max(0.01f, live ? beamLength : length);
-        float s = live && state == State.Firing ? areaScale : 1f;
-        Vector3 scale = new Vector3(Mathf.Max(0.001f, size.x * s), Mathf.Max(0.001f, size.y * s), len);
+    public void StopPreview()
+    {
+        if (!previewActive) return;
+        previewActive = false;
+        DestroyVisuals();
+    }
 
-        // Filled area
-        Gizmos.color = new Color(0.2f, 0.9f, 1f, 0.12f);
-        Gizmos.DrawMesh(GetUnitMesh(shape, showEndCap), origin, rot, scale);
+    // Loops: charge, fire, one second pause
+    public void PreviewTick()
+    {
+        if (!previewActive || fx == null) return;
 
-        // Outline
-        Gizmos.color = new Color(0.2f, 0.9f, 1f, 1f);
-        Matrix4x4 old = Gizmos.matrix;
-        Gizmos.matrix = Matrix4x4.TRS(origin, rot, scale);
+        Vector3 origin = muzzle != null ? muzzle.position + originOffset : transform.position + originOffset;
+        Quaternion rot = Quaternion.Euler(0f, 180f, 0f);
+        float len = Mathf.Max(0.5f, length);
+        float charge = Mathf.Max(0.01f, chargeTime);
+        float t = (float)((UnityEditor.EditorApplication.timeSinceStartup - previewStart) % (charge + fireTime + 1f));
 
-        if (shape == AreaShape.Rectangle)
-        {
-            Gizmos.DrawWireCube(new Vector3(0f, 0f, 0.5f), Vector3.one);
-        }
-        else
-        {
-            const int N = 32;
-            for (int z = 0; z <= 1; z++)
-            {
-                Vector3 prev = new Vector3(0.5f, 0f, z);
-                for (int i = 1; i <= N; i++)
-                {
-                    float a = Mathf.PI * 2f * i / N;
-                    Vector3 next = new Vector3(Mathf.Cos(a) * 0.5f, Mathf.Sin(a) * 0.5f, z);
-                    Gizmos.DrawLine(prev, next);
-                    prev = next;
-                }
-            }
-            Gizmos.DrawLine(new Vector3(0.5f, 0f, 0f), new Vector3(0.5f, 0f, 1f));
-            Gizmos.DrawLine(new Vector3(-0.5f, 0f, 0f), new Vector3(-0.5f, 0f, 1f));
-            Gizmos.DrawLine(new Vector3(0f, 0.5f, 0f), new Vector3(0f, 0.5f, 1f));
-            Gizmos.DrawLine(new Vector3(0f, -0.5f, 0f), new Vector3(0f, -0.5f, 1f));
-        }
-        Gizmos.matrix = old;
+        if (t < charge) Render(true, t, origin, rot, len);
+        else if (t < charge + fireTime) Render(false, t - charge, origin, rot, len);
+        else fx.SetActive(false);
+    }
+#endif
 
-        // Where the charge-up particles gather
-        Gizmos.color = new Color(1f, 0.9f, 0.2f, 0.6f);
-        Gizmos.DrawWireSphere(origin, chargeRadius);
+    private void OnDrawGizmos() { if (showAreaAlways) DrawAreaGizmo(); }
+    private void OnDrawGizmosSelected() { if (!showAreaAlways) DrawAreaGizmo(); }
+
+    private void DrawAreaGizmo()
+    {
+        Vector3 origin = muzzle != null ? muzzle.position + originOffset : transform.position + originOffset;
+        Gizmos.color = new Color(0.2f, 0.9f, 1f, 0.6f);
+        Gizmos.matrix = Matrix4x4.TRS(origin, Quaternion.Euler(0f, 180f, 0f), new Vector3(size.x, size.y, length));
+        Gizmos.DrawWireMesh(GetUnitMesh(shape, false));
+        Gizmos.matrix = Matrix4x4.identity;
     }
 
     // ---------------------------------------------------------------- cleanup
 
     private void OnDisable()
     {
+        if (!Application.isPlaying) return;
         if (state != State.Idle) EndCycle();
-        else { StopParticles(); HideAll(); }
     }
 
     private void OnDestroy()
     {
-        if (outerGO != null) Destroy(outerGO);
-        if (coreGO != null) Destroy(coreGO);
-        if (particleRoot != null) Destroy(particleRoot);
-        if (fallbackBeamMat != null) Destroy(fallbackBeamMat);
-        if (fallbackParticleMat != null) Destroy(fallbackParticleMat);
+        if (Application.isPlaying) DestroyVisuals();
     }
 }
+
+#if UNITY_EDITOR
+/// <summary>Adds the preview button to the EnemyLaser inspector.</summary>
+[UnityEditor.CustomEditor(typeof(EnemyLaser))]
+public class EnemyLaserEditor : UnityEditor.Editor
+{
+    private void OnEnable()
+    {
+        UnityEditor.EditorApplication.update += Tick;
+        UnityEditor.EditorApplication.playModeStateChanged += OnPlayMode;
+    }
+
+    private void OnDisable()
+    {
+        UnityEditor.EditorApplication.update -= Tick;
+        UnityEditor.EditorApplication.playModeStateChanged -= OnPlayMode;
+        Stop();
+    }
+
+    private void OnPlayMode(UnityEditor.PlayModeStateChange change) { Stop(); }
+
+    private void Stop()
+    {
+        EnemyLaser l = target as EnemyLaser;
+        if (l != null) l.StopPreview();
+    }
+
+    private void Tick()
+    {
+        EnemyLaser l = target as EnemyLaser;
+        if (l == null || !l.previewActive) return;
+        l.PreviewTick();
+        UnityEditor.EditorApplication.QueuePlayerLoopUpdate();   // refreshes the Game view
+        UnityEditor.SceneView.RepaintAll();
+    }
+
+    public override void OnInspectorGUI()
+    {
+        DrawDefaultInspector();
+
+        EnemyLaser l = (EnemyLaser)target;
+        GUILayout.Space(8);
+        if (Application.isPlaying)
+        {
+            UnityEditor.EditorGUILayout.HelpBox("The preview is for edit mode.", UnityEditor.MessageType.Info);
+            return;
+        }
+        if (!l.gameObject.scene.IsValid())
+        {
+            UnityEditor.EditorGUILayout.HelpBox("Open the prefab (or select the enemy in a scene) to preview.", UnityEditor.MessageType.Info);
+            return;
+        }
+
+        if (GUILayout.Button(l.previewActive ? "Stop preview" : "Preview charge + laser", GUILayout.Height(28)))
+        {
+            if (l.previewActive) l.StopPreview(); else l.StartPreview();
+            UnityEditor.SceneView.RepaintAll();
+        }
+    }
+}
+#endif

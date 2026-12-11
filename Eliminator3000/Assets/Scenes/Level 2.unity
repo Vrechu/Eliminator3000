@@ -240054,7 +240054,7 @@ GameObject:
   - component: {fileID: 281685126}
   - component: {fileID: 281685125}
   m_Layer: 13
-  m_Name: Enemy Trigger - Wave 22 (Wave_22)
+  m_Name: Enemy Trigger - Wave 36 (Wave_36)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -240087,7 +240087,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f83ea60bdfcf684190b51800885ecef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnTrigger
-  waveNumber: 22
+  waveNumber: 36
   targetLayers:
     serializedVersion: 2
     m_Bits: 64
@@ -1757136,6 +1757136,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 796ab6f38729a4b4aad451126eefa3dc, type: 3}
+--- !u!1001 &1075792284565817253
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5258492270699010326, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_Name
+      value: Particle System
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -145.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 34.52291
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 38.50327
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525802754436070655, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e51ffc2570fe5924a907250eea7fb202, type: 3}
 --- !u!1001 &1768698292759258732
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1758786,3 +1758843,4 @@ SceneRoots:
   - {fileID: 566844745}
   - {fileID: 2098027129}
   - {fileID: 686115573}
+  - {fileID: 1075792284565817253}

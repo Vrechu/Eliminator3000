@@ -18,10 +18,11 @@ GameObject:
   - component: {fileID: -1965939530698700420}
   - component: {fileID: 5737336112181378902}
   - component: {fileID: 7460655747993194662}
-  - component: {fileID: 285611534498342072}
   - component: {fileID: 5466366148492343946}
   - component: {fileID: -7738268868134584641}
   - component: {fileID: 5053885447521651075}
+  - component: {fileID: -85842208946449481}
+  - component: {fileID: -4110879723333668996}
   m_Layer: 8
   m_Name: PR_Shooting_Enemy
   m_TagString: Enemy
@@ -343,24 +344,6 @@ MonoBehaviour:
   enemyShootSoundName: Regular_enemy_shooting
   multiShot: 0
   shotOrigins: []
---- !u!114 &285611534498342072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3699308623078601662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63d01b6358ee1f140bd9ad9e33abde6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleCollision
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 16448
-  damage: 33
-  scoreLoss: 30
-  hitSound: Test
 --- !u!54 &5466366148492343946
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -473,6 +456,78 @@ MonoBehaviour:
   vibrateSpeed: 60
   vibrateTarget: {fileID: 0}
   punchScale: 0.02
+--- !u!114 &-85842208946449481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3699308623078601662}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 475e39509610f8d4c8793992189fbcda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLaser
+  startDelay: 2
+  timeBetweenLasers: 6
+  chargeTime: 1.5
+  fireTime: 2.5
+  growTime: 0.15
+  fadeOutTime: 0.25
+  stopShootingDistance: 2
+  aimAtPlayer: 0
+  muzzle: {fileID: 0}
+  originOffset: {x: 0, y: 0, z: 0}
+  shape: 0
+  size: {x: 8, y: 6}
+  lengthMode: 1
+  length: 40
+  extraLength: 2
+  fallbackPlaneZ: 0
+  damage: 1
+  scoreLoss: 30
+  damageInterval: 0.5
+  damageOnlyOnce: 0
+  playerHitRadius: 0.6
+  beamMaterial: {fileID: 0}
+  outerColor: {r: 0.2, g: 0.9, b: 1, a: 0.25}
+  coreColor: {r: 1, g: 1, b: 1, a: 0.6}
+  coreSize: 0.35
+  showEndCap: 1
+  pulseSpeed: 12
+  pulseAmount: 0.25
+  showWarningArea: 1
+  warningColor: {r: 1, g: 0.15, b: 0.1, a: 0.18}
+  chargeParticlesPrefab: {fileID: 0}
+  particleMaterial: {fileID: 0}
+  chargeRadius: 3
+  emissionStart: 5
+  emissionEnd: 120
+  particleLifetime: 0.6
+  particleSize: {x: 0.1, y: 0.3}
+  particleColor: {r: 0.4, g: 1, b: 1, a: 1}
+  chargeSoundName: 
+  enemyShootSoundName: Test
+  showAreaAlways: 1
+--- !u!114 &-4110879723333668996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3699308623078601662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 614d143dd2954f24880bb90b50351d60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
+  projectilePrefab: {fileID: 4603973788345293308, guid: 0b47b98ede419214dbe5631d4d588960, type: 3}
+  aimAtPlayer: 0
+  shootInterval: 6
+  stopShootingDistance: 2
+  enemyShootSoundName: Test
+  multiShot: 0
+  shotOrigins: []
 --- !u!1001 &2409449810566581684
 PrefabInstance:
   m_ObjectHideFlags: 0
