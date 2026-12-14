@@ -4814,8 +4814,8 @@
     "m_ObjectId": "43cdfadad9614c518b6fb844aa4ae015",
     "m_Title": "Noise Distortion",
     "m_Position": {
-        "x": -2592.999755859375,
-        "y": 1133.9998779296875
+        "x": -2593.0,
+        "y": 1134.0
     }
 }
 
@@ -8764,8 +8764,8 @@
     "m_ObjectId": "a8894f2b02a04352a7706038e14c7f3b",
     "m_Title": "Noise Animation",
     "m_Position": {
-        "x": -3300.999755859375,
-        "y": 1635.9998779296875
+        "x": -3301.0,
+        "y": 1636.0
     }
 }
 
