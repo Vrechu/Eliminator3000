@@ -48606,7 +48606,7 @@ GameObject:
   - component: {fileID: 221922858}
   - component: {fileID: 221922857}
   - component: {fileID: 221922856}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Ground Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160263,7 +160263,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!215 &809944943
 ReflectionProbe:
   m_ObjectHideFlags: 0
@@ -328903,6 +328903,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6051708127672311905, guid: 7b1a5156b6086784b94ceb7d3fc34ecf, type: 3}
   m_PrefabInstance: {fileID: 1672423669}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1672694928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1672694930}
+  - component: {fileID: 1672694929}
+  m_Layer: 0
+  m_Name: PlanarReflectionController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1672694929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672694928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38c7f69f5edc0d34cba765f8e353ceeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlanarReflectionCamera
+  sourceCamera: {fileID: 730550623}
+  reflectionLayers:
+    serializedVersion: 2
+    m_Bits: 32759
+  resolutionScale: 0.5
+  clipPlaneOffset: 0.05
+  renderShadows: 0
+  useHDR: 0
+--- !u!4 &1672694930
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672694928}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1673006567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -427721,3 +427773,4 @@ SceneRoots:
   - {fileID: 1902642470}
   - {fileID: 809944944}
   - {fileID: 170761529}
+  - {fileID: 1672694930}
