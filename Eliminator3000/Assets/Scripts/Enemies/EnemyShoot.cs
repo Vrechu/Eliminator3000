@@ -55,15 +55,15 @@ public class EnemyShoot : MonoBehaviour
     }
 
     private void ShootProjectile()
-    {
-        Instantiate(projectilePrefab, transform.position, GetShotDirection());
+    { 
+        ObjectPoolManager.Instance.GetPooledObject(projectilePrefab, transform.position, GetShotDirection());
     }
 
     private void ShootMultiProjectile()
     {
         for (int i = 0; i < shotOrigins.Length; i++)
         {
-            Instantiate(projectilePrefab, shotOrigins[i].transform.position, GetShotDirection());
+            ObjectPoolManager.Instance.GetPooledObject(projectilePrefab, shotOrigins[i].transform.position, GetShotDirection());
         }
     }
 

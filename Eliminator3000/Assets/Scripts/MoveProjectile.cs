@@ -4,13 +4,13 @@ public class MoveProjectile : MonoBehaviour
 {
     [SerializeField]
     private float speed = 30f, lifeSeconds = 3;
-    private Timer deleteTimer;
+    private Timer deleteTimer = new Timer(0);
 
 
 
-    private void Start()
-    {          
-        deleteTimer = new Timer(lifeSeconds);
+    private void OnEnable()
+    {
+        deleteTimer.Reset(lifeSeconds);
     }
 
     private void Update()
@@ -23,6 +23,7 @@ public class MoveProjectile : MonoBehaviour
 
     private void CountdownTillDelete()
     {
-        if (deleteTimer.IsFinished()) Destroy(gameObject);
+        
+        if (deleteTimer.IsFinished()) ObjectPoolManager.Instance.ReturnToPool(gameObject); // Return the projectile to the object pool instead of destroying it
     }
 }

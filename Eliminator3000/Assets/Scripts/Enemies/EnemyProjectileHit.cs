@@ -8,6 +8,12 @@ public class EnemyProjectileHit : MonoBehaviour
     [SerializeField] private string hitSoundName = "Test";
     private bool hasHit = false;
 
+    private void OnEnable()
+    {
+        hasHit = false;
+    }
+
+
     private void OnTriggerEnter(Collider _other)
     {
         if (hasHit) return;
@@ -23,7 +29,7 @@ public class EnemyProjectileHit : MonoBehaviour
                 EventBus<PlayerHitEvent>.Publish(new PlayerHitEvent(1, damage, scoreLoss));
             }
             EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(hitSoundName, gameObject));
-            Destroy(gameObject);
+            ObjectPoolManager.Instance.ReturnToPool(gameObject); // Return the projectile to the object pool instead of destroying it
         }
     }
 }
