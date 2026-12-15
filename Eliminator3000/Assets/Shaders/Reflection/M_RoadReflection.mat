@@ -53,6 +53,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: ff10989048df9b64c949995edb336fdd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _ReflectionDistortion:
+        m_Texture: {fileID: 2800000, guid: 80ee92563dc454647a60cef0c62e13e7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Texture2D:
         m_Texture: {fileID: 8400000, guid: 89f256e122c355b449c1f0b7a80683bd, type: 2}
         m_Scale: {x: 1, y: 1}
@@ -72,12 +76,16 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 1
-    - _Emission_Strength: 5
+    - _Distortion_Strength: 0.0136
+    - _Emission_Strength: 10
     - _Floor_Smoothness: 0.218
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _ReflectionBlur: 0.008
     - _ReflectionStrength: 0.116
+    - _Reflection_Strength: 0.5
     m_Colors:
     - _Emission_Color: {r: 1, g: 0.5587002, b: 0.9957931, a: 1}
+    - _Reflection_Tiling: {r: 8, g: 8, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
