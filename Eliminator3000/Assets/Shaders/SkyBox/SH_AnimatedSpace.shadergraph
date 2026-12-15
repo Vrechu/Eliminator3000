@@ -90,6 +90,21 @@
     "m_CategoryData": [
         {
             "m_Id": "d581007d104c431199dd6bd6f46c9ce3"
+        },
+        {
+            "m_Id": "82a47b9b60ae4001aecb0d55436fd6e3"
+        },
+        {
+            "m_Id": "c8dedef862184720afc8d0575af4e5d7"
+        },
+        {
+            "m_Id": "c9077b7917014c04bebc66b4efca475f"
+        },
+        {
+            "m_Id": "321c316e61334eab830a52917de10e8a"
+        },
+        {
+            "m_Id": "22ba03c3814541d58ea3319904a74f68"
         }
     ],
     "m_Nodes": [
@@ -2132,10 +2147,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Blue Intensity",
+    "m_Name": "Nebula 02  Intensity",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Blue Intensity",
-    "m_DefaultReferenceName": "_Blue_Intensity",
+    "m_RefNameGeneratedByDisplayName": "Nebula 02  Intensity",
+    "m_DefaultReferenceName": "_Nebula_02_Intensity",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -2375,7 +2390,7 @@
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.GroupData",
     "m_ObjectId": "0ce9bc52409a49198d242926b03e7546",
-    "m_Title": "Blue Nebula",
+    "m_Title": "Nebula 02",
     "m_Position": {
         "x": -2757.0,
         "y": 246.0
@@ -2735,10 +2750,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Purple Speed X",
+    "m_Name": "Nebula 01 Speed X",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Purple Speed X",
-    "m_DefaultReferenceName": "_Purple_Speed_X",
+    "m_RefNameGeneratedByDisplayName": "Nebula 01 Speed X",
+    "m_DefaultReferenceName": "_Nebula_01_Speed_X",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -3523,6 +3538,27 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "22ba03c3814541d58ea3319904a74f68",
+    "m_Name": "Noise",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "d11b9d7b46f245eab204d4a34a212046"
+        },
+        {
+            "m_Id": "e8c572983f794aafb8069687230de01b"
+        },
+        {
+            "m_Id": "98980cf670a84f1b96c5a8dcd184f7dc"
+        },
+        {
+            "m_Id": "ac7ee9e8bff64f9c977734301b24d5ba"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
     "m_ObjectId": "2479327d2c1e4cc4a0a22037bb0a744c",
     "m_Id": 1,
@@ -3984,7 +4020,7 @@
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.GroupData",
     "m_ObjectId": "2f1451db6c3e405ea0a7988946f7df05",
-    "m_Title": "Accent Nebula",
+    "m_Title": "Nebula 03",
     "m_Position": {
         "x": -2736.0,
         "y": 687.0
@@ -4178,6 +4214,30 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "321c316e61334eab830a52917de10e8a",
+    "m_Name": "Stars",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "823b93c1cbe94419aa9ccc60953472a5"
+        },
+        {
+            "m_Id": "fd26b6da72e847b1ab7339eb3a4bd764"
+        },
+        {
+            "m_Id": "326e3698897a4ccc860f33f4cf46ae28"
+        },
+        {
+            "m_Id": "706d2509b3e94d998d20f0cef3724117"
+        },
+        {
+            "m_Id": "02ed1e2426d2426cb1b74acb4ed8ab47"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
     "m_ObjectId": "3241a9409eef4ec6b9455b8935db4749",
     "m_Id": 2,
@@ -4310,10 +4370,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Nebula Blue Tiling",
+    "m_Name": "Nebula 02  Blue Tiling",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Nebula Blue Tiling",
-    "m_DefaultReferenceName": "_Nebula_Blue_Tiling",
+    "m_RefNameGeneratedByDisplayName": "Nebula 02  Blue Tiling",
+    "m_DefaultReferenceName": "_Nebula_02_Blue_Tiling",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -4877,10 +4937,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Nebula Purple Texture",
+    "m_Name": "Nebula 01 Texture",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Nebula Purple Texture",
-    "m_DefaultReferenceName": "_Nebula_Purple_Texture",
+    "m_RefNameGeneratedByDisplayName": "Nebula 01 Texture",
+    "m_DefaultReferenceName": "_Nebula_01_Texture",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -4893,7 +4953,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"09e78a4653a149b46a7029c0ab323b00\",\"type\":3}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -5923,10 +5983,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Accent Intensity",
+    "m_Name": "Nebula 03 Intensity",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Accent Intensity",
-    "m_DefaultReferenceName": "_Accent_Intensity",
+    "m_RefNameGeneratedByDisplayName": "Nebula 03 Intensity",
+    "m_DefaultReferenceName": "_Nebula_03_Intensity",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -6024,10 +6084,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Nebula Blue Texture",
+    "m_Name": "Nebula 02 Texture",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Nebula Blue Texture",
-    "m_DefaultReferenceName": "_Nebula_Blue_Texture",
+    "m_RefNameGeneratedByDisplayName": "Nebula 02 Texture",
+    "m_DefaultReferenceName": "_Nebula_02_Texture",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -6040,7 +6100,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"18043f0d3681cf44caa9757bd1645da3\",\"type\":3}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -6294,10 +6354,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Purple Tint",
+    "m_Name": "Nebula 01 Tint",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Purple Tint",
-    "m_DefaultReferenceName": "_Purple_Tint",
+    "m_RefNameGeneratedByDisplayName": "Nebula 01 Tint",
+    "m_DefaultReferenceName": "_Nebula_01_Tint",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -7292,6 +7352,33 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "82a47b9b60ae4001aecb0d55436fd6e3",
+    "m_Name": "Nebula 01",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "466ad603fa6043a1b79f159f20e96357"
+        },
+        {
+            "m_Id": "13a30dfea9fe4588a562e3cabf58480e"
+        },
+        {
+            "m_Id": "dd85d2b0c56d4b91aa7dd95bcada6ca8"
+        },
+        {
+            "m_Id": "cf886d8312d3472ab7b53d88ea19bfee"
+        },
+        {
+            "m_Id": "bfe1ebc70fb7434ebc2e16dfa752befe"
+        },
+        {
+            "m_Id": "6b45adef1f8a414889fdad8d9f572f6f"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.MultiplyNode",
     "m_ObjectId": "82e433be838a4390a4da77916fe94f0c",
     "m_Group": {
@@ -7416,10 +7503,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Blue Speed Y",
+    "m_Name": "Nebula 02  Speed Y",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Blue Speed Y",
-    "m_DefaultReferenceName": "_Blue_Speed_Y",
+    "m_RefNameGeneratedByDisplayName": "Nebula 02  Speed Y",
+    "m_DefaultReferenceName": "_Nebula_02_Speed_Y",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -8641,7 +8728,7 @@
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.GroupData",
     "m_ObjectId": "a3f630365cde4699831ba5f7f7e97ba3",
-    "m_Title": "Purple Nebula",
+    "m_Title": "Nebula 01",
     "m_Position": {
         "x": -2767.0,
         "y": -199.0
@@ -9336,10 +9423,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Blue Tint",
+    "m_Name": "Nebula 02  Tint",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Blue Tint",
-    "m_DefaultReferenceName": "_Blue_Tint",
+    "m_RefNameGeneratedByDisplayName": "Nebula 02  Tint",
+    "m_DefaultReferenceName": "_Nebula_02_Tint",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -9389,10 +9476,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Accent Speed Y",
+    "m_Name": "Nebula 03 Speed Y",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Accent Speed Y",
-    "m_DefaultReferenceName": "_Accent_Speed_Y",
+    "m_RefNameGeneratedByDisplayName": "Nebula 03 Speed Y",
+    "m_DefaultReferenceName": "_Nebula_03_Speed_Y",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -9481,10 +9568,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Accent Speed X",
+    "m_Name": "Nebula 03 Speed X",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Accent Speed X",
-    "m_DefaultReferenceName": "_Accent_Speed_X",
+    "m_RefNameGeneratedByDisplayName": "Nebula 03 Speed X",
+    "m_DefaultReferenceName": "_Nebula_03_Speed_X",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -9598,10 +9685,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Nebula Accent Tiling",
+    "m_Name": "Nebula 03 Tiling",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Nebula Accent Tiling",
-    "m_DefaultReferenceName": "_Nebula_Accent_Tiling",
+    "m_RefNameGeneratedByDisplayName": "Nebula 03 Tiling",
+    "m_DefaultReferenceName": "_Nebula_03_Tiling",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -9989,10 +10076,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Nebula Purple Tiling",
+    "m_Name": "Nebula Nebula 01Tiling",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Nebula Purple Tiling",
-    "m_DefaultReferenceName": "_Nebula_Purple_Tiling",
+    "m_RefNameGeneratedByDisplayName": "Nebula Nebula 01Tiling",
+    "m_DefaultReferenceName": "_Nebula_Nebula_01Tiling",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -10405,6 +10492,33 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "c8dedef862184720afc8d0575af4e5d7",
+    "m_Name": "Nebula 02",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "646bd26b82904500ac74694487d67ad7"
+        },
+        {
+            "m_Id": "d8c6e017ef9845e998fb68bcc526e2db"
+        },
+        {
+            "m_Id": "858e1ae83b8845c28cce62d3c1aaceab"
+        },
+        {
+            "m_Id": "08332764214441af95884a50c59d277c"
+        },
+        {
+            "m_Id": "34c6beb5d8214206b4afa96b7eb2b82a"
+        },
+        {
+            "m_Id": "b5423b2460384546b1a3ef91602c6a4c"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
     "m_ObjectId": "c8f8427e6c614cf19af57c107c317dcb",
     "m_Group": {
@@ -10437,6 +10551,33 @@
     "m_Property": {
         "m_Id": "98980cf670a84f1b96c5a8dcd184f7dc"
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "c9077b7917014c04bebc66b4efca475f",
+    "m_Name": "Nebula 03",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "e8986b924c314e7499e3774ed1259882"
+        },
+        {
+            "m_Id": "b7f05af40cbf403fb5402f8516345179"
+        },
+        {
+            "m_Id": "b6842f8141c745ed8e9cdbf435731c49"
+        },
+        {
+            "m_Id": "616972ae07c449c48f72d44dc71e3901"
+        },
+        {
+            "m_Id": "b90df01813704efd976daca29b9ea42d"
+        },
+        {
+            "m_Id": "ce8d53b5bfa94caf8107d503558a52de"
+        }
+    ]
 }
 
 {
@@ -10528,10 +10669,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Accent Tint",
+    "m_Name": "Nebula 03 Tint",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Accent Tint",
-    "m_DefaultReferenceName": "_Accent_Tint",
+    "m_RefNameGeneratedByDisplayName": "Nebula 03 Tint",
+    "m_DefaultReferenceName": "_Nebula_03_Tint",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -10611,10 +10752,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Purple Intensity",
+    "m_Name": "Nebula 01 Intensity",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Purple Intensity",
-    "m_DefaultReferenceName": "_Purple_Intensity",
+    "m_RefNameGeneratedByDisplayName": "Nebula 01 Intensity",
+    "m_DefaultReferenceName": "_Nebula_01_Intensity",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -10873,89 +11014,7 @@
     "m_Type": "UnityEditor.ShaderGraph.CategoryData",
     "m_ObjectId": "d581007d104c431199dd6bd6f46c9ce3",
     "m_Name": "",
-    "m_ChildObjectList": [
-        {
-            "m_Id": "823b93c1cbe94419aa9ccc60953472a5"
-        },
-        {
-            "m_Id": "466ad603fa6043a1b79f159f20e96357"
-        },
-        {
-            "m_Id": "646bd26b82904500ac74694487d67ad7"
-        },
-        {
-            "m_Id": "e8986b924c314e7499e3774ed1259882"
-        },
-        {
-            "m_Id": "d11b9d7b46f245eab204d4a34a212046"
-        },
-        {
-            "m_Id": "6b45adef1f8a414889fdad8d9f572f6f"
-        },
-        {
-            "m_Id": "b5423b2460384546b1a3ef91602c6a4c"
-        },
-        {
-            "m_Id": "ce8d53b5bfa94caf8107d503558a52de"
-        },
-        {
-            "m_Id": "fd26b6da72e847b1ab7339eb3a4bd764"
-        },
-        {
-            "m_Id": "cf886d8312d3472ab7b53d88ea19bfee"
-        },
-        {
-            "m_Id": "08332764214441af95884a50c59d277c"
-        },
-        {
-            "m_Id": "616972ae07c449c48f72d44dc71e3901"
-        },
-        {
-            "m_Id": "13a30dfea9fe4588a562e3cabf58480e"
-        },
-        {
-            "m_Id": "dd85d2b0c56d4b91aa7dd95bcada6ca8"
-        },
-        {
-            "m_Id": "d8c6e017ef9845e998fb68bcc526e2db"
-        },
-        {
-            "m_Id": "858e1ae83b8845c28cce62d3c1aaceab"
-        },
-        {
-            "m_Id": "b7f05af40cbf403fb5402f8516345179"
-        },
-        {
-            "m_Id": "b6842f8141c745ed8e9cdbf435731c49"
-        },
-        {
-            "m_Id": "e8c572983f794aafb8069687230de01b"
-        },
-        {
-            "m_Id": "02ed1e2426d2426cb1b74acb4ed8ab47"
-        },
-        {
-            "m_Id": "98980cf670a84f1b96c5a8dcd184f7dc"
-        },
-        {
-            "m_Id": "ac7ee9e8bff64f9c977734301b24d5ba"
-        },
-        {
-            "m_Id": "326e3698897a4ccc860f33f4cf46ae28"
-        },
-        {
-            "m_Id": "706d2509b3e94d998d20f0cef3724117"
-        },
-        {
-            "m_Id": "bfe1ebc70fb7434ebc2e16dfa752befe"
-        },
-        {
-            "m_Id": "34c6beb5d8214206b4afa96b7eb2b82a"
-        },
-        {
-            "m_Id": "b90df01813704efd976daca29b9ea42d"
-        }
-    ]
+    "m_ChildObjectList": []
 }
 
 {
@@ -11163,10 +11222,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Blue Speed X",
+    "m_Name": "Nebula 02  Speed X",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Blue Speed X",
-    "m_DefaultReferenceName": "_Blue_Speed_X",
+    "m_RefNameGeneratedByDisplayName": "Nebula 02  Speed X",
+    "m_DefaultReferenceName": "_Nebula_02_Speed_X",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -11290,10 +11349,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Purple Speed Y",
+    "m_Name": "Nebula 01 Speed Y",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Purple Speed Y",
-    "m_DefaultReferenceName": "_Purple_Speed_Y",
+    "m_RefNameGeneratedByDisplayName": "Nebula 01 Speed Y",
+    "m_DefaultReferenceName": "_Nebula_01_Speed_Y",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -11736,10 +11795,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Nebula Accent Texture",
+    "m_Name": "Nebula 03 Texture",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Nebula Accent Texture",
-    "m_DefaultReferenceName": "_Nebula_Accent_Texture",
+    "m_RefNameGeneratedByDisplayName": "Nebula 03 Texture",
+    "m_DefaultReferenceName": "_Nebula_03_Texture",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -11752,7 +11811,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"dae30ae801e27e24dab66428edcb071c\",\"type\":3}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
