@@ -100,13 +100,15 @@ Material:
     - _Nebula_03_Speed_Y: -0.02
     - _Noise_Speed_X: 0
     - _Noise_Speed_Y: 0
-    - _Noise_Strenght: 0.3
+    - _Noise_Strenght: 0.2
     - _Purple_Intensity: 1
     - _Purple_Speed_X: -0.02
     - _Purple_Speed_Y: 0.02
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Star_Intensity: 0.1
+    - _Star_Speed_X: 0
+    - _Star_Speed_Y: -0.03
     - _Twinkle_Amount: 0.1
     - _Twinkle_Speed: 3
     m_Colors:

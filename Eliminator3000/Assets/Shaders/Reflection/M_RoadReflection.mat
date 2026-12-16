@@ -76,15 +76,15 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 1
-    - _Distortion_Strength: 0.0136
+    - _Distortion_Strength: 0.0076
     - _Emission_Strength: 10
-    - _Floor_Smoothness: 0.218
+    - _Floor_Smoothness: 1
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReflectionBlur: 0.008
     - _ReflectionStrength: 0.116
-    - _Reflection_Brightness: 3
-    - _Reflection_Strength: 0.5
+    - _Reflection_Brightness: 2.38
+    - _Reflection_Strength: 0.336
     m_Colors:
     - _Emission_Color: {r: 1, g: 0.5587002, b: 0.9957931, a: 1}
     - _Reflection_Tiling: {r: 8, g: 8, b: 0, a: 0}
