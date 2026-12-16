@@ -54,7 +54,7 @@ public class Shoot : MonoBehaviour
 
     private void ShootSingle()
     {
-        GameObject projectile = Instantiate(setGunType.GetCurrentGunProfile().ProjectilePrefab, transform.position, Quaternion.identity);
+        GameObject projectile = ObjectPoolManager.Instance.GetPooledObject(setGunType.GetCurrentGunProfile().ProjectilePrefab, transform.position, Quaternion.identity);
         MarkProjectile(projectile);
         if (!setGunType.GetCurrentGunProfile().InfiniteAmmo) setGunType.ReduceAmmo(setGunType.GetCurrentGunProfile().AmmoCostPerShot);
     }
@@ -68,11 +68,12 @@ public class Shoot : MonoBehaviour
         {
             for (int column = 0; column < setGunType.GetCurrentGunProfile().Columns; column++)
             {
-                GameObject projectile = Instantiate(setGunType.GetCurrentGunProfile().ProjectilePrefab, transform.position,
-                            Quaternion.Euler(
-                                0f - height / 2 + setGunType.GetCurrentGunProfile().Angle * row,
-                                0f - width / 2 + setGunType.GetCurrentGunProfile().Angle * column,
-                              0));
+                GameObject projectile = ObjectPoolManager.Instance.GetPooledObject(
+                    setGunType.GetCurrentGunProfile().ProjectilePrefab, transform.position,
+                    Quaternion.Euler(
+                        0f - height / 2 + setGunType.GetCurrentGunProfile().Angle * row,
+                        0f - width / 2 + setGunType.GetCurrentGunProfile().Angle * column,
+                        0));
                 MarkProjectile(projectile);
             }
         }

@@ -7,6 +7,12 @@ public class PlayerProjectileHit : MonoBehaviour
     [SerializeField] private int damage = 1;
     private bool hasHit = false;
 
+    private void OnEnable()
+    {
+        hasHit = false;
+    }
+
+
     /// <summary>
     /// When the projectile collides with another object, check if the object is in the target layer mask. 
     /// If it is, destroy the object and publish a PlayerScoredEvent with the player's ID 
@@ -29,6 +35,7 @@ public class PlayerProjectileHit : MonoBehaviour
                 Debug.LogWarning($"PlayerProjectileHit: Object {_other.gameObject.name} does not have an EnemyInfo component. Score gained is set to 0.");
             }
         }
-        Destroy(gameObject);
+        //Destroy(gameObject);
+        ObjectPoolManager.Instance.ReturnToPool(gameObject); // Return the projectile to the object pool instead of destroying it
     }
 }

@@ -11,6 +11,7 @@ public class MainMenuManager : MonoBehaviour
 
     private bool p2JoinPopupActive = false, p2CanRequestJoin = true;
     [Header("Player joining"), SerializeField] private GameObject p2JoinConsentPopup;
+    [SerializeField] private string p2JoinPopupSoundName = "Test", p2JoinConfirmSoundName = "Test";
     private Timer p2JoinConsentTimeOutTimer;
     private Timer p2JoinResetTimer;
     [SerializeField] private float p2JoinConsentTimeOutTime = 10f, p2JoinResetime = 20f;
@@ -24,6 +25,10 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private float continueTime = 4f;
     [SerializeField] TextMeshProUGUI continueTimerVisual;
     private Timer controlsContinueTimer;
+
+
+    [Header("Sounds"), SerializeField] private string backButtonSoundName = "Test";
+    [SerializeField] private string selectButtonSoundName = "Test";
 
 
     public enum MainMenuPage
@@ -202,6 +207,7 @@ public class MainMenuManager : MonoBehaviour
         p2JoinPopupActive = true;
         p2JoinConsentTimeOutTimer.Reset(p2JoinConsentTimeOutTime);
         p2CanRequestJoin = false;
+        EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(p2JoinPopupSoundName, p2JoinConsentPopup));
     }
 
     private void AwnserP2JoinConsentPopup()
@@ -211,6 +217,7 @@ public class MainMenuManager : MonoBehaviour
         {
             SendJoinSignal(1);
             CloseP2JoinConsentPopup();
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(p2JoinConfirmSoundName, p2JoinConsentPopup));
         }
         else if (Keyboard.current.digit2Key.isPressed)
         {
@@ -221,6 +228,7 @@ public class MainMenuManager : MonoBehaviour
 
     private void CloseP2JoinConsentPopup()
     {
+        EventBus<StopLoopingSoundAtObjectEvent>.Publish(new StopLoopingSoundAtObjectEvent(p2JoinConsentPopup));
         p2JoinConsentPopup.SetActive(false);
         p2JoinPopupActive = false;
     }
@@ -263,6 +271,7 @@ public class MainMenuManager : MonoBehaviour
         if (Keyboard.current.fKey.isPressed && Keyboard.current.gKey.wasPressedThisFrame)
         {
             OpenPage((int)MainMenuPage.LevelSelectPage);
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(selectButtonSoundName, gameObject));
         }
     }
 
@@ -273,6 +282,7 @@ public class MainMenuManager : MonoBehaviour
             || Keyboard.current.bKey.wasPressedThisFrame)
         {
             OpenPage((int)MainMenuPage.MainPage);
+            EventBus<PlaySoundAtObjectEvent>.Publish(new PlaySoundAtObjectEvent(backButtonSoundName, gameObject));
         }
     }
 }

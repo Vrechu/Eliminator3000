@@ -167,3 +167,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2304
   damage: 1
+  projectilePrefab: {fileID: 2946831950281905418}

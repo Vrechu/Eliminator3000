@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioClipProfile
   AudioClip: {fileID: 8300000, guid: d4bfdceec5bb26d4aa978cecc2cf128c, type: 3}
   ClipName: Test
-  Volume: 1
+  Volume: 0.496
   Mute: 0
   Loop: 1
   ClipStartTime: 0

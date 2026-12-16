@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 285611534498342072}
   - component: {fileID: 5466366148492343946}
   - component: {fileID: -9021793301616203673}
+  - component: {fileID: 2235340081145493553}
   m_Layer: 8
   m_Name: PR_Kamikaze
   m_TagString: Enemy
@@ -429,6 +430,19 @@ MonoBehaviour:
   vibrateSpeed: 60
   vibrateTarget: {fileID: 0}
   punchScale: 0.02
+--- !u!114 &2235340081145493553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3699308623078601662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212b233edfcfaff45a3f64e5a076ac81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySoundOnInstantiate
+  audioClipName: Kami_enemy_movement
 --- !u!1001 &3223828300572823359
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -775,6 +775,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5910297510176586972}
     - target: {fileID: 1837941658555771603, guid: efd3b87f043e6a14b968b3a510c84a17, type: 3}
+      propertyPath: p2JoinPopupSoundName
+      value: Player2JoinPopup
+      objectReference: {fileID: 0}
+    - target: {fileID: 1837941658555771603, guid: efd3b87f043e6a14b968b3a510c84a17, type: 3}
+      propertyPath: p2JoinConfirmSoundName
+      value: Player2JoinConfirm
+      objectReference: {fileID: 0}
+    - target: {fileID: 1837941658555771603, guid: efd3b87f043e6a14b968b3a510c84a17, type: 3}
       propertyPath: p2JoinConsentTimerVisual
       value: 
       objectReference: {fileID: 6428059588445217769}
