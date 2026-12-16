@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class UpdateRiveGUI : MonoBehaviour
 {
-    [Header("PLAYER GUI OBJECTS")]    
+    [Header("PLAYER GUI OBJECTS")]
     [SerializeField] private GameObject player0GUIObject;
     [SerializeField] private GameObject player1GUIObject;
 
@@ -20,10 +20,10 @@ public class UpdateRiveGUI : MonoBehaviour
         p1HealthAmountProperty, p1LivesAmountProperty;
 
 
-    [Header("GUNS AND AMMO"),SerializeField] 
+    [Header("GUNS AND AMMO"), SerializeField]
     private bool showGunsAndAmmo = false;
     [Header("Gun widgets: "), SerializeField] private RiveWidget p0GunWidget;
-    [SerializeField] private RiveWidget p1GunWidget;    
+    [SerializeField] private RiveWidget p1GunWidget;
 
     [Header("Gun Property names: "), SerializeField] private string gunInstancePropertyName;
     [SerializeField] private string gunStatePropertyName;
@@ -44,20 +44,46 @@ public class UpdateRiveGUI : MonoBehaviour
     private bool IsGunImplemented(int index) =>
         index >= 0 && index < gunImplemented.Length && gunImplemented[index];
 
-    private ViewModelInstanceNumberProperty 
+    private ViewModelInstanceNumberProperty
         p0BaseGunAmmoProperty, p0RapidGunAmmoProperty, p0ClusterGunAmmoProperty, p0BoomerangGunAmmoProperty, p0HomingGunAmmoProperty,
         p1BaseGunAmmoProperty, p1RapidGunAmmoProperty, p1ClusterGunAmmoProperty, p1BoomerangGunAmmoProperty, p1HomingGunAmmoProperty;
     private ViewModelInstanceNumberProperty[] p0GunAmmoProperties, p1GunAmmoProperties;
 
-    [Header("SCORE AND MULTIPLIER"), SerializeField]
-    private bool showScoreAndMultiplier = false;
-    [SerializeField] private RiveWidget p0ScoreWidget;
-    [SerializeField] private RiveWidget p1ScoreWidget;
 
-    [SerializeField] private string levelScoreAmountPropertyName, totalScoreAmountPropertyName, multiplierAmountPropertyname;
-    private ViewModelInstanceNumberProperty
-        p0LevelScoreAmountProperty, p0TotalScoreAmountProperty, p0MultiplierAmountProperty,
-        p1LevelScoreAmountProperty, p1TotalScoreAmountProperty, p1MultiplierAmountProperty;
+    [Header("SCORE AND COMBO"), SerializeField]
+    private bool showScoreAndMultiplier = false;
+    [SerializeField] private RiveWidget scoreWidget;
+
+    [Header("Score property names")]
+    [SerializeField] private string multiplayerPropertyName = "multiplayer";
+    [SerializeField] private string overallScorePropertyName = "overallScore";
+    [SerializeField] private string p1ScorePropertyName = "p1Score";
+    [SerializeField] private string p2ScorePropertyName = "p2Score";
+
+    [Header("Combo slot property names")]
+    [SerializeField] private string p1SlotPropertyName = "player1Slot";
+    [SerializeField] private string p2SlotPropertyName = "player2Slot";
+    [SerializeField] private string comboActivePropertyName = "combo";
+    [SerializeField] private string multiplierActivePropertyName = "multiplier";
+    [SerializeField] private string comboNumPropertyName = "comboNum";
+    [SerializeField] private string timePercentPropertyName = "timePercent";
+
+    private ViewModelInstanceBooleanProperty multiplayerProperty;
+    private ViewModelInstanceNumberProperty overallScoreProperty, p1ScoreProperty, p2ScoreProperty;
+
+    private class ComboBindings
+    {
+        public ViewModelInstanceBooleanProperty Combo, Multiplier;
+        public ViewModelInstanceNumberProperty ComboNum, TimePercent;
+    }
+    private readonly ComboBindings[] comboBindings = new ComboBindings[2];
+
+    // Cached state so values can be pushed once the widget finishes loading
+    private readonly int[] playerScores = new int[2];
+    private readonly bool[] playerJoined = new bool[2];
+
+    // Time left on the pickup multiplier (purple state), driven by PlayerScoreMultiplierPickupEvent.Duration
+    private readonly float[] multiplierTimeLeft = new float[2];
 
 
     [Header("LEVEL END STATS"), SerializeField]
@@ -94,22 +120,23 @@ public class UpdateRiveGUI : MonoBehaviour
         {
             if (p0GunWidget != null) p0GunWidget.OnWidgetStatusChanged += HandleGunWidgetStatusChanges;
             if (p1GunWidget != null) p1GunWidget.OnWidgetStatusChanged += HandleGunWidgetStatusChanges;
-            
+
             EventBus<PlayerGunSwapEvent>.Subscribe(OnGunSwap);
             EventBus<PlayerGunAmmoChangedEvent>.Subscribe(OnAmmoChanged);
         }
 
-        if(showScoreAndMultiplier)
+        if (showScoreAndMultiplier)
         {
-            if (p0ScoreWidget != null) p0ScoreWidget.OnWidgetStatusChanged += HandleScoreWidgetStatusChanges;
-            if (p1ScoreWidget != null) p1ScoreWidget.OnWidgetStatusChanged += HandleScoreWidgetStatusChanges;
+            if (scoreWidget != null) scoreWidget.OnWidgetStatusChanged += HandleScoreWidgetStatusChanges;
             EventBus<PlayerScoreChangedEvent>.Subscribe(SetLevelScoreGUI);
             EventBus<PlayerScoreMultiplierChangedEvent>.Subscribe(SetMultiplierGUI);
+            EventBus<PlayerScoreMultiplierPickupEvent>.Subscribe(OnMultiplierPickup);
+            EventBus<PlayerMultiplierCountDownEvent>.Subscribe(OnMultiplierCountDown);
         }
 
         if (showLevelEndStats)
         {
-            if (levelEndStatsWidget != null) levelEndStatsWidget.OnWidgetStatusChanged += HandleScoreWidgetStatusChanges;
+            if (levelEndStatsWidget != null) levelEndStatsWidget.OnWidgetStatusChanged += HandleLevelEndStatsStatusChanged;
             EventBus<LevelFinishedEvent>.Subscribe(OnLevelFinished);
         }
     }
@@ -135,15 +162,16 @@ public class UpdateRiveGUI : MonoBehaviour
 
         if (showScoreAndMultiplier)
         {
-            if (p0ScoreWidget != null) p0ScoreWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
-            if (p1ScoreWidget != null) p1ScoreWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
+            if (scoreWidget != null) scoreWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
             EventBus<PlayerScoreChangedEvent>.UnSubscribe(SetLevelScoreGUI);
             EventBus<PlayerScoreMultiplierChangedEvent>.UnSubscribe(SetMultiplierGUI);
+            EventBus<PlayerScoreMultiplierPickupEvent>.UnSubscribe(OnMultiplierPickup);
+            EventBus<PlayerMultiplierCountDownEvent>.UnSubscribe(OnMultiplierCountDown);
         }
 
         if (showLevelEndStats)
         {
-            if (levelEndStatsWidget != null) levelEndStatsWidget.OnWidgetStatusChanged -= HandleScoreWidgetStatusChanges;
+            if (levelEndStatsWidget != null) levelEndStatsWidget.OnWidgetStatusChanged -= HandleLevelEndStatsStatusChanged;
             EventBus<LevelFinishedEvent>.UnSubscribe(OnLevelFinished);
         }
 
@@ -171,7 +199,14 @@ public class UpdateRiveGUI : MonoBehaviour
 
     private void OnPlayerAvatarInitiated(PlayerAvatarInstantiatedEvent _playerAvatarInstantiatedEvent)
     {
-        EnablePlayerGUI(_playerAvatarInstantiatedEvent.PlayerIndex, true);
+        int i = _playerAvatarInstantiatedEvent.PlayerIndex;
+        EnablePlayerGUI(i, true);
+
+        if (i >= 0 && i < playerJoined.Length)
+        {
+            playerJoined[i] = true;
+            RefreshScoreGUI(); // updates the "multiplayer" boolean
+        }
     }
 
     private void EnablePlayerGUI(int _playerIndex, bool _enable)
@@ -226,32 +261,6 @@ public class UpdateRiveGUI : MonoBehaviour
         else if (p1HealthAmountProperty != null && _playerHealthChangedEvent.PlayerIndex == 1)
         {
             p1HealthAmountProperty.Value = _playerHealthChangedEvent.NewHealth;
-        }
-    }
-
-    private void SetLevelScoreGUI(PlayerScoreChangedEvent _scoreChangedEvent)
-    {
-        if (!showScoreAndMultiplier) return;
-        if (p0LevelScoreAmountProperty != null && _scoreChangedEvent.PlayerIndex == 0)
-        {
-            p0LevelScoreAmountProperty.Value = _scoreChangedEvent.NewScore;
-        }
-        else if (p1LevelScoreAmountProperty != null && _scoreChangedEvent.PlayerIndex == 1)
-        {
-            p1LevelScoreAmountProperty.Value = _scoreChangedEvent.NewScore;
-        }
-    }
-
-    private void SetMultiplierGUI(PlayerScoreMultiplierChangedEvent _playerScoreMultiplierChangedEvent)
-    {
-        if (!showScoreAndMultiplier) return;
-        if (p0MultiplierAmountProperty != null && _playerScoreMultiplierChangedEvent.Player == 0)
-        {
-            p0MultiplierAmountProperty.Value = _playerScoreMultiplierChangedEvent.NewMultiplier;
-        }
-        else if (p1MultiplierAmountProperty != null && _playerScoreMultiplierChangedEvent.Player == 1)
-        {
-            p1MultiplierAmountProperty.Value = _playerScoreMultiplierChangedEvent.NewMultiplier;
         }
     }
 
@@ -349,9 +358,9 @@ public class UpdateRiveGUI : MonoBehaviour
                 p0GunStateProperties[i].Value = "Inactive";
             }
         }
-        if (p1GunStateProperties == null) return;
         if (_playerIndex == 1)
         {
+            if (p1GunStateProperties == null) return;
             if (_gunIndex >= p1GunStateProperties.Length || _gunIndex < 0)
             {
                 Debug.LogError("GunIndex Out of bounds!");
@@ -360,6 +369,11 @@ public class UpdateRiveGUI : MonoBehaviour
 
             for (int i = 0; p1GunStateProperties.Length > i; i++)
             {
+                if (!IsGunImplemented(i))
+                {
+                    p1GunStateProperties[i].Value = "Unequipped";
+                    continue;
+                }
                 if (i >= _ammos.Length) break;
                 if (i == _gunIndex)
                 {
@@ -384,6 +398,8 @@ public class UpdateRiveGUI : MonoBehaviour
     private void OnAmmoChanged(PlayerGunAmmoChangedEvent _playerGunAmmoChangedEvent)
     {
         if (!showGunsAndAmmo) return;
+        if (!IsGunImplemented(_playerGunAmmoChangedEvent.GunIndex)) return;
+
         if (_playerGunAmmoChangedEvent.PlayerIndex == 0)
         {
             if (p0GunAmmoProperties == null) return;
@@ -420,21 +436,118 @@ public class UpdateRiveGUI : MonoBehaviour
 
     #endregion
 
-    #region score and multiplier
+    #region score and combo
     private void HandleScoreWidgetStatusChanges()
     {
         if (!showScoreAndMultiplier) return;
-        if (p0ScoreWidget.Status == WidgetStatus.Loaded)
+        if (scoreWidget == null || scoreWidget.Status != WidgetStatus.Loaded) return;
+
+        ViewModelInstance vm = scoreWidget.StateMachine.ViewModelInstance;
+        if (vm == null) { Debug.LogError("Score widget has no ViewModelInstance"); return; }
+
+        multiplayerProperty = vm.GetBooleanProperty(multiplayerPropertyName);
+        overallScoreProperty = vm.GetNumberProperty(overallScorePropertyName);
+        p1ScoreProperty = vm.GetNumberProperty(p1ScorePropertyName);
+        p2ScoreProperty = vm.GetNumberProperty(p2ScorePropertyName);
+
+        comboBindings[0] = BindCombo(vm, p1SlotPropertyName);
+        comboBindings[1] = BindCombo(vm, p2SlotPropertyName);
+
+        RefreshScoreGUI(); // push anything that arrived before the widget loaded
+    }
+
+    private ComboBindings BindCombo(ViewModelInstance vm, string slotName)
+    {
+        var slot = vm.GetViewModelInstanceProperty(slotName);
+        if (slot == null) { Debug.LogError($"Combo slot '{slotName}' not found"); return null; }
+
+        return new ComboBindings
         {
-            p0LevelScoreAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(levelScoreAmountPropertyName);
-            p0TotalScoreAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(totalScoreAmountPropertyName);
-            p0MultiplierAmountProperty = p0ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(multiplierAmountPropertyname);
-        }
-        if (p1ScoreWidget.Status == WidgetStatus.Loaded)
+            Combo = slot.GetBooleanProperty(comboActivePropertyName),
+            Multiplier = slot.GetBooleanProperty(multiplierActivePropertyName),
+            ComboNum = slot.GetNumberProperty(comboNumPropertyName),
+            TimePercent = slot.GetNumberProperty(timePercentPropertyName),
+        };
+    }
+
+    private void RefreshScoreGUI()
+    {
+        if (!showScoreAndMultiplier) return;
+
+        if (multiplayerProperty != null)
+            multiplayerProperty.Value = playerJoined[0] && playerJoined[1];
+
+        if (p1ScoreProperty != null) p1ScoreProperty.Value = playerScores[0];
+        if (p2ScoreProperty != null) p2ScoreProperty.Value = playerScores[1];
+        if (overallScoreProperty != null) overallScoreProperty.Value = playerScores[0] + playerScores[1];
+    }
+
+    private void SetLevelScoreGUI(PlayerScoreChangedEvent _scoreChangedEvent)
+    {
+        if (!showScoreAndMultiplier) return;
+        int i = _scoreChangedEvent.PlayerIndex;
+        if (i < 0 || i > 1) return;
+
+        playerScores[i] = _scoreChangedEvent.NewScore;
+        RefreshScoreGUI();
+    }
+
+    // comboNum (the number after the "x") and the combo flag
+    private void SetMultiplierGUI(PlayerScoreMultiplierChangedEvent _playerScoreMultiplierChangedEvent)
+    {
+        if (!showScoreAndMultiplier) return;
+        int i = _playerScoreMultiplierChangedEvent.Player;
+        if (i < 0 || i > 1) return;
+
+        var b = comboBindings[i];
+        if (b == null) return;
+
+        if (b.ComboNum != null) b.ComboNum.Value = _playerScoreMultiplierChangedEvent.NewMultiplier;
+        if (b.Combo != null) b.Combo.Value = _playerScoreMultiplierChangedEvent.NewMultiplier > 1;
+    }
+
+    // turns the purple multiplier state on for the pickup's duration
+    private void OnMultiplierPickup(PlayerScoreMultiplierPickupEvent _e)
+    {
+        if (!showScoreAndMultiplier) return;
+        int i = _e.PlayerIndex;
+        if (i < 0 || i > 1 || _e.Duration <= 0f) return;
+
+        multiplierTimeLeft[i] = _e.Duration;
+
+        var b = comboBindings[i];
+        if (b?.Multiplier != null) b.Multiplier.Value = true;
+    }
+
+    // circular timer: time until the combo starts decreasing
+    private void OnMultiplierCountDown(PlayerMultiplierCountDownEvent _e)
+    {
+        if (!showScoreAndMultiplier) return;
+        int i = _e.PlayerIndex;
+        if (i < 0 || i > 1) return;
+
+        var b = comboBindings[i];
+        if (b?.TimePercent == null) return;
+
+        // event value is 0-1, Rive expects 0-100
+        b.TimePercent.Value = Mathf.Clamp01(_e.NewMultiplierDuration) * 100f;
+    }
+
+    // switches the purple multiplier state off when the pickup runs out
+    private void Update()
+    {
+        if (!showScoreAndMultiplier) return;
+
+        for (int i = 0; i < 2; i++)
         {
-            p1LevelScoreAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(levelScoreAmountPropertyName);
-            p1TotalScoreAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(totalScoreAmountPropertyName);
-            p1MultiplierAmountProperty = p1ScoreWidget.StateMachine.ViewModelInstance.GetNumberProperty(multiplierAmountPropertyname);
+            if (multiplierTimeLeft[i] <= 0f) continue;
+
+            multiplierTimeLeft[i] -= Time.deltaTime;
+            if (multiplierTimeLeft[i] > 0f) continue;
+
+            multiplierTimeLeft[i] = 0f;
+            var b = comboBindings[i];
+            if (b?.Multiplier != null) b.Multiplier.Value = false;
         }
     }
     #endregion
@@ -466,6 +579,7 @@ public class UpdateRiveGUI : MonoBehaviour
     private void OnLevelFinished(LevelFinishedEvent _levelFinishedEvent)
     {
         if (!showLevelEndStats) return;
+        if (levelEndTwoPlayerBoolProperty == null) return;
         levelEndTwoPlayerBoolProperty.Value = PlayerProfileManager.Instance.PlayersJoined[1];
     }
     #endregion
