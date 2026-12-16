@@ -339,6 +339,7 @@ MonoBehaviour:
     m_Bits: 16448
   damage: 40
   scoreLoss: 30
+  hitSound: Test
 --- !u!54 &5466366148492343946
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -770,6 +771,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7686808771196906120}
     m_Modifications:
+    - target: {fileID: 831836925866943606, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
     - target: {fileID: 983379886671887589, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.56060004
@@ -822,10 +827,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1353959819321444510, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 1604917684131134771, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 2336079293022328570, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 2338853709337809215, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 3646075892815203024, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 3883733175289484436, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 5547918145132031736, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
     - target: {fileID: 5734044290910311396, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
       propertyPath: m_Name
       value: PR_MiniBoss_01_FourShooter
       objectReference: {fileID: 0}
+    - target: {fileID: 5765592608664744360, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 5851272840648370839, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 6645533950747659647, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
+    - target: {fileID: 6914702232079636632, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6dbe6bbc7235cb0419db9326a330f941, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

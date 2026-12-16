@@ -1331,21 +1331,31 @@ MonoBehaviour:
   damageInterval: 0.5
   damageOnlyOnce: 0
   playerHitRadius: 0.6
-  beamColor: {r: 1, g: 0.35, b: 0.02, a: 0.35}
+  beamColor: {r: 0.021359911, g: 0.7864361, b: 0.9056604, a: 0.6039216}
   beamCoreColor: {r: 1, g: 0.85, b: 0.6, a: 0.8}
   beamFlowSpeed: 23.8
   beamPulseSpeed: 16.1
   beamPulseAmount: 0.01
-  outlineColor: {r: 1, g: 0.1, b: 0.05, a: 1}
-  outlineWidth: -0.63
+  blastPunch: 0.5
+  sparkColor: {r: 1, g: 1, b: 1, a: 1}
+  sparkCount: 120
+  sparkSpeed: 6
+  sparkLength: 1.5
+  sparkWidth: 0.12
+  outlineColor: {r: 0.7924528, g: 0.1946687, b: 0.16073336, a: 1}
+  outlineWidth: 0.1
   outlineOpenTime: 0.26
   outlinePulseStyle: 2
-  outlinePulseSpeed: 3
-  outlinePulseAmount: 0.6
+  outlinePulseSpeed: 6.6
+  outlinePulseAmount: 0.83
   outlineAtPlayer: 1
   outlineAtEnemy: 0
   outlineEdges: 1
-  warningFill: 0.12
+  warningFill: 0.2
+  showWarningSign: 1
+  warningText: WARNING
+  warningSignSize: 3
+  warningSignColor: {r: 1, g: 0.2, b: 0.1, a: 1}
   chargeColor: {r: 1, g: 0.55, b: 0.1, a: 1}
   chargeParticleCount: 90
   chargeRadius: 7.31

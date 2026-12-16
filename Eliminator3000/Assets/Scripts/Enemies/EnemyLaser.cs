@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Laser enemy. Waits, then holds position while it charges (outline opens and pulses,
-/// particles fly inward) and fires one large beam. Moves on when the beam is finished.
+/// particles fly inward, a warning sign blinks) and fires one large beam. Moves on when the beam is finished.
 /// All visuals are drawn by this script with LaserAdditive.shader, so no materials are needed.
 /// The editor preview uses the same drawing code as the game.
 /// </summary>
@@ -64,6 +64,15 @@ public class EnemyLaser : MonoBehaviour
     [SerializeField] private float beamFlowSpeed = 30f;
     [SerializeField] private float beamPulseSpeed = 18f;
     [Range(0f, 1f)][SerializeField] private float beamPulseAmount = 0.15f;
+    [Tooltip("Extra width at the very start of the shot that snaps back, like a blast. 0 = off")]
+    [SerializeField] private float blastPunch = 0.5f;
+    [Header("Beam sparks (particles coming off the beam)")]
+    [ColorUsage(true, true)][SerializeField] private Color sparkColor = new Color(1f, 0.9f, 0.6f, 1f);
+    [SerializeField] private int sparkCount = 120;
+    [SerializeField] private float sparkSpeed = 6f;
+    [SerializeField] private float sparkLength = 1.5f;
+    [SerializeField] private float sparkWidth = 0.12f;
+    [SerializeField] private int flowCount = 400;
 
     [Header("Warning outline")]
     [ColorUsage(true, true)][SerializeField] private Color outlineColor = new Color(1f, 0.1f, 0.05f, 1f);
@@ -81,6 +90,14 @@ public class EnemyLaser : MonoBehaviour
     [Tooltip("Lines from the enemy to the player outline")]
     [SerializeField] private bool outlineEdges = true;
     [Range(0f, 1f)][SerializeField] private float warningFill = 0.12f;
+
+    [Header("Warning sign")]
+    [Tooltip("Triangle with an exclamation mark and a text, drawn at the player outline while charging")]
+    [SerializeField] private bool showWarningSign = true;
+    [SerializeField] private string warningText = "WARNING";
+    [Tooltip("Height of the sign in world units. Raise it if the text is too small.")]
+    [SerializeField] private float warningSignSize = 3f;
+    [ColorUsage(true, true)][SerializeField] private Color warningSignColor = new Color(1f, 0.2f, 0.1f, 1f);
 
     [Header("Charge particles (fly inward)")]
     [ColorUsage(true, true)][SerializeField] private Color chargeColor = new Color(1f, 0.55f, 0.1f, 1f);
@@ -350,7 +367,7 @@ public class EnemyLaser : MonoBehaviour
 
     // ---------------------------------------------------------------- visuals (game and preview)
 
-    private static readonly float[] LayerSizes = { 1f, 0.78f, 0.52f, 0.28f };
+   private static readonly float[] LayerSizes = { 1f, 0.62f, 0.32f };
 
     private GameObject fx;
     private Material mat;
@@ -360,8 +377,16 @@ public class EnemyLaser : MonoBehaviour
     private LineRenderer nearLine, farLine;
     private LineRenderer[] edges;
     private Mesh gatherMesh;
+    private MeshRenderer sparks;
+    private Mesh sparkMesh;
+    private Transform signRoot;
+    private LineRenderer signTriangle;
+    private TextMesh signBang, signWord;
+    private static Font signFont;
     private static Mesh orbMesh;
     private static Texture2D softDot;
+    private static Texture2D glowTex;
+    private static Mesh glowMesh;
     private static readonly Mesh[] unitMeshes = new Mesh[4];
     private static readonly List<Vector3> pv = new List<Vector3>();
     private static readonly List<Vector2> pu = new List<Vector2>();
@@ -378,7 +403,11 @@ public class EnemyLaser : MonoBehaviour
         }
         mat = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
         mpb = new MaterialPropertyBlock();
-        if (softDot == null) softDot = MakeSoftDot();
+        if (softDot == null)
+        {
+            if (glowTex == null) glowTex = MakeGlowTex();
+        }
+softDot = MakeSoftDot();
 
         fx = new GameObject("LaserFX (" + name + ")");
         // Needed so the preview also shows when editing a prefab
@@ -395,11 +424,16 @@ public class EnemyLaser : MonoBehaviour
         orb.GetComponent<MeshFilter>().sharedMesh = orbMesh;
         gatherMesh = new Mesh { name = "LaserGather", hideFlags = HideFlags.HideAndDontSave };
         gather.GetComponent<MeshFilter>().sharedMesh = gatherMesh;
+        sparks = MakeMesh("Sparks");
+        sparkMesh = new Mesh { name = "LaserSparks", hideFlags = HideFlags.HideAndDontSave };
+        sparks.GetComponent<MeshFilter>().sharedMesh = sparkMesh;
 
         nearLine = MakeLine("OutlineNear", true);
         farLine = MakeLine("OutlineFar", true);
         edges = new LineRenderer[4];
         for (int i = 0; i < edges.Length; i++) edges[i] = MakeLine("OutlineEdge" + i, false);
+
+        BuildSign();
 
         if (preview)
             foreach (Transform t in fx.GetComponentsInChildren<Transform>(true))
@@ -454,6 +488,68 @@ public class EnemyLaser : MonoBehaviour
         r.SetPropertyBlock(mpb);
     }
 
+    // ---------------------------------------------------------------- warning sign
+
+    private void BuildSign()
+    {
+        if (signFont == null)
+            signFont = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Helvetica", "Liberation Sans" }, 64);
+
+        signRoot = MakeChild("WarningSign").transform;
+
+        signTriangle = MakeLine("SignTriangle", true);
+        signTriangle.transform.SetParent(signRoot, false);
+        signTriangle.positionCount = 3;
+
+        signBang = MakeText("!");
+        signWord = MakeText(warningText);
+    }
+
+    private TextMesh MakeText(string content)
+    {
+        GameObject go = new GameObject("SignText");
+        go.transform.SetParent(signRoot, false);
+        TextMesh tm = go.AddComponent<TextMesh>();
+        tm.font = signFont;
+        tm.fontSize = 64;
+        tm.fontStyle = FontStyle.Bold;
+        tm.anchor = TextAnchor.MiddleCenter;
+        tm.alignment = TextAlignment.Center;
+        tm.text = content;
+        go.GetComponent<MeshRenderer>().sharedMaterial = signFont.material;
+        return tm;
+    }
+
+    private void DrawSign(float t, float pulse, float z, float len)
+    {
+        float s = Mathf.Max(0.1f, warningSignSize);
+
+        signRoot.localPosition = new Vector3(0f, 0f, z);
+        Camera cam = Camera.main;
+        signRoot.rotation = cam != null ? cam.transform.rotation : fx.transform.rotation;
+
+        // pops in quickly, then blinks together with the outline
+        Color c = warningSignColor;
+        c.a *= Mathf.Clamp01(t / 0.2f) * (1f - 0.7f * pulse);
+
+        signTriangle.SetPosition(0, new Vector3(0f, s * 0.55f, 0f));
+        signTriangle.SetPosition(1, new Vector3(-s * 0.62f, -s * 0.45f, 0f));
+        signTriangle.SetPosition(2, new Vector3(s * 0.62f, -s * 0.45f, 0f));
+        signTriangle.widthMultiplier = s * 0.07f;
+        Tint(signTriangle, c, Texture2D.whiteTexture, 0f, 0f, 1f);
+
+        Color tc = new Color(Mathf.Clamp01(c.r), Mathf.Clamp01(c.g), Mathf.Clamp01(c.b), Mathf.Clamp01(c.a));
+
+        signBang.transform.localPosition = new Vector3(0f, -s * 0.05f, 0f);
+        signBang.characterSize = 0.1f * s * 0.55f;
+        signBang.color = tc;
+
+        if (signWord.text != warningText) signWord.text = warningText;
+        signWord.transform.localPosition = new Vector3(0f, -s * 0.8f, 0f);
+        signWord.characterSize = 0.1f * s * 0.3f;
+        signWord.color = tc;
+    }
+
     // Draws one moment of the attack. t = seconds since the charge or the fire started.
     private void Render(bool charging, float t, Vector3 origin, Quaternion rot, float len)
     {
@@ -465,11 +561,12 @@ public class EnemyLaser : MonoBehaviour
         float targetZ = lengthMode == LengthMode.ToPlayerPlane ? Mathf.Max(0.5f, len - extraLength) : len;
 
         foreach (MeshRenderer r in layers) r.enabled = !charging;
-        gather.enabled = charging;
+        sparks.enabled = !charging;
         fill.enabled = charging && warningFill > 0f;
         nearLine.enabled = charging && outlineAtEnemy;
         farLine.enabled = charging && outlineAtPlayer;
         foreach (LineRenderer l in edges) l.enabled = charging && outlineEdges;
+        if (signRoot != null) signRoot.gameObject.SetActive(charging && showWarningSign);
 
         if (charging)
         {
@@ -506,6 +603,8 @@ public class EnemyLaser : MonoBehaviour
             Color fc = outlineColor; fc.a = warningFill * p * (1f - 0.5f * pulse);
             Tint(fill, fc, white, 0f, t, len);
 
+            if (signRoot != null && showWarningSign) DrawSign(t, pulse, targetZ, len);
+
             BuildGather(t, p);
             Tint(gather, chargeColor, softDot, 0f, t, len);
 
@@ -518,17 +617,24 @@ public class EnemyLaser : MonoBehaviour
         {
             float s = BeamScale(t);
             float reach = growTime > 0f ? Mathf.Clamp01(t / growTime) : 1f;
-            float pulse = 1f + beamPulseAmount * Mathf.Sin(t * beamPulseSpeed);
+            BuildSparks(t, s, len);
+            Tint(sparks, sparkColor, softDot, 0f, t, len);
+
+            // Hard jumps instead of a smooth wave, plus a blast punch at the start
+            float zapStep = Mathf.Floor(t * beamPulseSpeed);
+            float zapRand = Mathf.Repeat(Mathf.Sin(zapStep * 12.9898f) * 43758.5453f, 1f);
+            float pulse = 1f + (zapRand - 0.5f) * 2f * beamPulseAmount;
+            pulse *= 1f + blastPunch * Mathf.Exp(-t * 10f);
 
             for (int i = 0; i < layers.Length; i++)
             {
                 float k = LayerSizes[i] * s * pulse;
-                layers[i].GetComponent<MeshFilter>().sharedMesh = GetUnitMesh(shape, false);
-                layers[i].transform.localScale = new Vector3(
-                    Mathf.Max(0.001f, size.x * k), Mathf.Max(0.001f, size.y * k), Mathf.Max(0.01f, len * reach));
+                layers[i].GetComponent<MeshFilter>().sharedMesh = GetGlowMesh();
+                float w = Mathf.Max(0.001f, (size.x + size.y) * 0.5f * k * 2f);
+                layers[i].transform.localScale = new Vector3(w, w, Mathf.Max(0.01f, len * reach));
                 Color c = Color.Lerp(beamColor, beamCoreColor, i / (layers.Length - 1f));
                 c.a *= s;
-                Tint(layers[i], c, white, 1f, t, len);
+                Tint(layers[i], c, glowTex, 0f, t, len);
             }
 
             orb.enabled = flareSize > 0f;
@@ -601,7 +707,62 @@ public class EnemyLaser : MonoBehaviour
         gatherMesh.SetTriangles(pt, 0);
         gatherMesh.RecalculateBounds();
     }
+    // Streaks that shoot off the beam surface outward and forward
+    private void BuildSparks(float t, float s, float len)
+    {
+        pv.Clear(); pu.Clear(); pc.Clear(); pt.Clear();
+        int count = Mathf.Clamp(sparkCount, 0, 1000);
+        float rx = size.x * 0.5f, ry = size.y * 0.5f;
 
+        for (int i = 0; i < count; i++)
+        {
+            float life = 0.35f + 0.5f * Mathf.Repeat(i * 0.754877f, 1f);
+            float ph = t / life + i * 0.618034f;
+            float f = Mathf.Repeat(ph, 1f);
+            float seed = i * 12.9898f + Mathf.Floor(ph) * 78.233f;
+            float rz = Mathf.Repeat(Mathf.Sin(seed) * 43758.5453f, 1f);
+            float ra = Mathf.Repeat(Mathf.Sin(seed * 1.7f + 3.1f) * 43758.5453f, 1f) * Mathf.PI * 2f;
+            float rr = Mathf.Repeat(Mathf.Sin(seed * 2.3f + 5.7f) * 43758.5453f, 1f);
+
+            Vector3 dir = new Vector3(Mathf.Cos(ra), Mathf.Sin(ra), 0f);
+            float startK = (0.6f + 0.4f * rr) * s;
+            Vector3 start = new Vector3(dir.x * rx * startK, dir.y * ry * startK, rz * len);
+            Vector3 vel = (dir + Vector3.forward * 0.5f).normalized;
+
+            Vector3 head = start + vel * (sparkSpeed * f * life * 2f);
+            Vector3 tail = head - vel * (sparkLength * (1f - 0.5f * f));
+            Vector3 side = Vector3.Cross(vel, Vector3.up).normalized;
+            if (side.sqrMagnitude < 0.01f) side = Vector3.right;
+            Color c = new Color(1f, 1f, 1f, (1f - f) * s);
+
+            AddQuad(head, tail, side * sparkWidth * 0.5f, c);
+            AddQuad(head, tail, Vector3.Cross(vel, side) * sparkWidth * 0.5f, c);
+        }
+        // Small streaks racing down the inside of the beam
+        int flow = Mathf.Clamp(flowCount, 0, 1500);
+        float fw = Mathf.Max(0.02f, sparkWidth * 0.5f);
+        for (int i = 0; i < flow; i++)
+        {
+            float spd = 0.6f + 0.8f * Mathf.Repeat(i * 0.754877f, 1f);
+            float z = Mathf.Repeat(i * 0.618034f + t * sparkSpeed * 6f * spd / Mathf.Max(1f, len), 1f) * len;
+            float ang = i * 2.399963f + Mathf.Sin(t * 3f + i) * 0.5f;
+            float rad = Mathf.Sqrt(Mathf.Repeat(i * 0.56984f, 1f)) * 0.85f * s;
+            Vector3 head = new Vector3(
+                Mathf.Cos(ang) * rx * rad + Mathf.Sin(t * 14f + i * 1.7f) * 0.08f,
+                Mathf.Sin(ang) * ry * rad + Mathf.Cos(t * 12f + i * 2.3f) * 0.08f, z);
+            Vector3 tail = head - Vector3.forward * (sparkLength * 0.8f);
+            float al = 0.8f * s * Mathf.Clamp01(z / 2f) * Mathf.Clamp01((len - z) / 2f);
+            Color c = new Color(1f, 1f, 1f, al);
+            AddQuad(head, tail, Vector3.right * fw, c);
+            AddQuad(head, tail, Vector3.up * fw, c);
+        }
+        sparkMesh.Clear();
+        sparkMesh.SetVertices(pv);
+        sparkMesh.SetUVs(0, pu);
+        sparkMesh.SetColors(pc);
+        sparkMesh.SetTriangles(pt, 0);
+        sparkMesh.RecalculateBounds();
+    }
     private static void AddQuad(Vector3 a, Vector3 b, Vector3 half, Color c)
     {
         int n = pv.Count;
@@ -613,8 +774,9 @@ public class EnemyLaser : MonoBehaviour
 
     private void DestroyVisuals()
     {
-        Kill(fx); Kill(mat); Kill(gatherMesh);
+        Kill(fx); Kill(mat); Kill(gatherMesh); Kill(sparkMesh);
         fx = null; mat = null; gatherMesh = null;
+        signRoot = null; signTriangle = null; signBang = null; signWord = null;
     }
 
     private static void Kill(Object o)
@@ -622,7 +784,46 @@ public class EnemyLaser : MonoBehaviour
         if (o == null) return;
         if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
     }
+    // Full, solid body that only softens at the very edge, soft fade at both ends
+    private static Texture2D MakeGlowTex()
+    {
+        const int w = 128, h = 32;
+        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+        {
+            hideFlags = HideFlags.DontSave,
+            wrapMode = TextureWrapMode.Clamp
+        };
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float d = Mathf.Abs((x + 0.5f) / w * 2f - 1f);
+                float a = Mathf.Pow(Mathf.Clamp01(1f - d), 1.4f);   // wide plateau, soft edge
+                float v = (y + 0.5f) / h;
+                a *= Mathf.SmoothStep(0f, 1f, v / 0.06f) * Mathf.SmoothStep(0f, 1f, (1f - v) / 0.1f);
+                tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+            }
+        tex.Apply();
+        return tex;
+    }
 
+    // Six flat strips crossed around the beam axis, so it looks round and soft from any side
+    private static Mesh GetGlowMesh()
+    {
+        if (glowMesh != null) return glowMesh;
+        pv.Clear(); pu.Clear(); pc.Clear(); pt.Clear();
+        for (int k = 0; k < 6; k++)
+        {
+            float a = Mathf.PI * k / 6f;
+            Vector3 d = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f) * 0.5f;
+            int n = pv.Count;
+            pv.Add(-d); pv.Add(d); pv.Add(d + Vector3.forward); pv.Add(-d + Vector3.forward);
+            pu.Add(new Vector2(0f, 0f)); pu.Add(new Vector2(1f, 0f)); pu.Add(new Vector2(1f, 1f)); pu.Add(new Vector2(0f, 1f));
+            for (int i = 0; i < 4; i++) pc.Add(Color.white);
+            Quad(pt, n, n + 1, n + 2, n + 3);
+        }
+        glowMesh = MakeAsset("LaserGlow");
+        return glowMesh;
+    }
     private static Texture2D MakeSoftDot()
     {
         const int n = 32;
