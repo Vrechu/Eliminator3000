@@ -15,15 +15,15 @@ MonoBehaviour:
   Info: 
   SpawnPointIndex: 36
   EnemyPrefabs:
-  - {fileID: 3699308623078601662, guid: 52037559951df30429650aad9c45a991, type: 3}
-  - {fileID: 3699308623078601662, guid: 52037559951df30429650aad9c45a991, type: 3}
+  - {fileID: 4696924733007305049, guid: 09f0f96b255a91c4e8ac3c3ea42ebf41, type: 3}
+  - {fileID: 4696924733007305049, guid: 09f0f96b255a91c4e8ac3c3ea42ebf41, type: 3}
   TimesBetweenSpawns:
   - 1
-  - 3
+  - 7
   EnemySpeed: 10
   WaypointOrder: 69000000
   WaypointSpeeds:
   - 0
   WaitTimes:
-  - 0
+  - 5
   EndPointIndex: 33

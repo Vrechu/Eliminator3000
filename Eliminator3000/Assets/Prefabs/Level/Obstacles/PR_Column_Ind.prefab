@@ -204,18 +204,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 1016135611604295379}
     m_Modifications:
     - target: {fileID: 648110324479405998, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 648110324479405998, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 648110324479405998, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.90000004
-      objectReference: {fileID: 0}
-    - target: {fileID: 648110324479405998, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -255,29 +243,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 648110324479405998, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4423087791122498142, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
       propertyPath: m_Name
       value: PR_Obstacle_IsoCore_Indestructible
       objectReference: {fileID: 0}
-    - target: {fileID: 8653941091002640481, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.01
+    - target: {fileID: 5172808613652638734, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 30
       objectReference: {fileID: 0}
-    - target: {fileID: 8653941091002640481, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 8653941091002640481, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 8653941091002640481, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
+    - target: {fileID: 8378589739050716761, guid: 6e945340ed633c14aaa7c55a79861a43, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -18,7 +18,6 @@ GameObject:
   - component: {fileID: -1965939530698700420}
   - component: {fileID: 5737336112181378902}
   - component: {fileID: 7460655747993194662}
-  - component: {fileID: 285611534498342072}
   - component: {fileID: 5466366148492343946}
   - component: {fileID: -7738268868134584641}
   - component: {fileID: 5053885447521651075}
@@ -344,24 +343,6 @@ MonoBehaviour:
   enemyShootSoundName: Regular_enemy_shooting
   multiShot: 0
   shotOrigins: []
---- !u!114 &285611534498342072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3699308623078601662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63d01b6358ee1f140bd9ad9e33abde6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleCollision
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 16448
-  damage: 33
-  scoreLoss: 30
-  hitSound: Test
 --- !u!54 &5466366148492343946
 Rigidbody:
   m_ObjectHideFlags: 0
