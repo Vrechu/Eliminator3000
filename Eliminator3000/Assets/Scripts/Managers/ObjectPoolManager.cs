@@ -29,7 +29,6 @@ public class ObjectPoolManager : MonoBehaviour
     /// <returns>A pooled or newly instantiated GameObject.</returns>
     public GameObject GetPooledObject(GameObject _prefab, Vector3 _position, Quaternion rotation)
     {
-        Debug.Log(_prefab.name);
         if (objectPools.ContainsKey(_prefab.name))
         {
             if (objectPools[_prefab.name].Count > 0)                        // check if there are any objects in the pool, if so return one
@@ -59,6 +58,5 @@ public class ObjectPoolManager : MonoBehaviour
         }                                                                         // return the object to the pool and deactivate it
         _object.SetActive(false);
         objectPools[name].Enqueue(_object);
-        Debug.Log(objectPools.Count);
     }
 }
