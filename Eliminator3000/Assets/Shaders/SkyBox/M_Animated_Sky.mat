@@ -37,6 +37,18 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Nebula_01_Texture:
+        m_Texture: {fileID: 2800000, guid: cf013a772a5ae9b43b7148648013417f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Nebula_02_Texture:
+        m_Texture: {fileID: 2800000, guid: 7d678929803827440a3749e19b511cad, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Nebula_03_Texture:
+        m_Texture: {fileID: 2800000, guid: 904e3466542e4cc449464f198f48c0fc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Nebula_Accent_Texture:
         m_Texture: {fileID: 2800000, guid: f9b306d4df7717548a5159b83f254f36, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -77,24 +89,41 @@ Material:
     - _Blue_Intensity: 0.5
     - _Blue_Speed_X: -0.025
     - _Blue_Speed_Y: -0.02
+    - _Nebula_01_Intensity: 0.3
+    - _Nebula_01_Speed_X: -0.01
+    - _Nebula_01_Speed_Y: -0.03
+    - _Nebula_02_Intensity: 1
+    - _Nebula_02_Speed_X: 0.002
+    - _Nebula_02_Speed_Y: -0.015
+    - _Nebula_03_Intensity: 0.1
+    - _Nebula_03_Speed_X: 0.015
+    - _Nebula_03_Speed_Y: -0.02
     - _Noise_Speed_X: 0
     - _Noise_Speed_Y: 0
-    - _Noise_Strenght: 0.05
+    - _Noise_Strenght: 0.2
     - _Purple_Intensity: 1
     - _Purple_Speed_X: -0.02
     - _Purple_Speed_Y: 0.02
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Star_Intensity: 0.26
-    - _Twinkle_Amount: 0.15
-    - _Twinkle_Speed: 5
+    - _Star_Intensity: 0.1
+    - _Star_Speed_X: 0
+    - _Star_Speed_Y: -0.03
+    - _Twinkle_Amount: 0.1
+    - _Twinkle_Speed: 3
     m_Colors:
     - _Accent_Tint: {r: 1, g: 1, b: 1, a: 1}
     - _Blue_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Nebula_01_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Nebula_02_Blue_Tiling: {r: 1, g: 1, b: 0, a: 0}
+    - _Nebula_02_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Nebula_03_Tiling: {r: 2, g: 2, b: 0, a: 0}
+    - _Nebula_03_Tint: {r: 1, g: 1, b: 1, a: 1}
     - _Nebula_Accent_Tiling: {r: 1.5, g: 1.5, b: 0, a: 0}
     - _Nebula_Blue_Tiling: {r: 1.5, g: 1.5, b: 0, a: 0}
+    - _Nebula_Nebula_01Tiling: {r: 2, g: 2, b: 0, a: 0}
     - _Nebula_Purple_Tiling: {r: 1.5, g: 1.5, b: 0, a: 0}
     - _Purple_Tint: {r: 1, g: 1, b: 1, a: 1}
-    - _Star_Tiling: {r: 4, g: 4, b: 0, a: 0}
+    - _Star_Tiling: {r: 5, g: 8, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
