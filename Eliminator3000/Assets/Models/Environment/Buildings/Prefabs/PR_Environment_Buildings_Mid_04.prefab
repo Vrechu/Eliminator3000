@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6662290087692661020}
+  - component: {fileID: -2751407279335537230}
   m_Layer: 0
   m_Name: PR_Environment_Buildings_Mid_04
   m_TagString: Untagged
@@ -32,6 +33,26 @@ Transform:
   - {fileID: 8902940582395642999}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &-2751407279335537230
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2716324833605026814}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 1
+  m_AnimateCrossFading: 1
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.002
+    fadeTransitionWidth: 0.001
+    renderers:
+    - renderer: {fileID: 2830019048608130770}
+    - renderer: {fileID: 7232769310550370729}
+  m_Enabled: 1
 --- !u!1001 &8937147407354258332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -109,6 +130,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e88ad55e01a8a14ebf74294996e7dc8, type: 3}
+--- !u!23 &2830019048608130770 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2647800591907617458, guid: 4e88ad55e01a8a14ebf74294996e7dc8, type: 3}
+  m_PrefabInstance: {fileID: 8937147407354258332}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7232769310550370729 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7468985327779788235, guid: 4e88ad55e01a8a14ebf74294996e7dc8, type: 3}
+  m_PrefabInstance: {fileID: 8937147407354258332}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8902940582395642999 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4e88ad55e01a8a14ebf74294996e7dc8, type: 3}
