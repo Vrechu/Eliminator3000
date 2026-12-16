@@ -115489,7 +115489,7 @@ MonoBehaviour:
     cell: 12
     along: 0.46840668
     instance: {fileID: 1565914998}
-    offset: {x: -0.017177582, y: 0.23999977}
+    offset: {x: -0.017177582, y: 2.9899998}
     open: 1
   - prefab: {fileID: 0}
     isPowerup: 1
@@ -115497,7 +115497,7 @@ MonoBehaviour:
     cell: 12
     along: 1
     instance: {fileID: 1438807708}
-    offset: {x: -0.3771776, y: 0}
+    offset: {x: -0.3771776, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 2570939ab66c5e740802476ae033633a, type: 3}
     isPowerup: 1
@@ -115505,7 +115505,7 @@ MonoBehaviour:
     cell: 12
     along: 0.23064065
     instance: {fileID: 1327415706}
-    offset: {x: 0.022822417, y: 0}
+    offset: {x: 0.022822417, y: 0.05000019}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: a79ed78b120666243b53190cdf1519e3, type: 3}
     isPowerup: 0
@@ -115513,7 +115513,7 @@ MonoBehaviour:
     cell: 22
     along: 0.6312797
     instance: {fileID: 436445602}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.1499996}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -115521,7 +115521,7 @@ MonoBehaviour:
     cell: 6
     along: 0.43717384
     instance: {fileID: 525011237}
-    offset: {x: -0.3971777, y: 0}
+    offset: {x: -5.3971777, y: 0.05000019}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -115529,7 +115529,7 @@ MonoBehaviour:
     cell: 12
     along: 0.7698642
     instance: {fileID: 641373529}
-    offset: {x: -2.2071776, y: 0.98}
+    offset: {x: -2.2071776, y: 1.0300002}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -115537,7 +115537,7 @@ MonoBehaviour:
     cell: 12
     along: 0.35883218
     instance: {fileID: 292209787}
-    offset: {x: 2.1128225, y: 0}
+    offset: {x: 2.1128225, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 934dcf21e32127243a43d4a64a0bec5f, type: 3}
     isPowerup: 0
@@ -115553,7 +115553,7 @@ MonoBehaviour:
     cell: 0
     along: 0.49555662
     instance: {fileID: 1807652182}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -115561,7 +115561,7 @@ MonoBehaviour:
     cell: 12
     along: 0.85282576
     instance: {fileID: 1427367409}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.1499996}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -115569,7 +115569,7 @@ MonoBehaviour:
     cell: 12
     along: 0.68910146
     instance: {fileID: 516273636}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.1499996}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -115577,7 +115577,7 @@ MonoBehaviour:
     cell: 24
     along: 0.56305635
     instance: {fileID: 1750618561}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.1499996}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -536048,7 +536048,7 @@ MonoBehaviour:
     cell: 12
     along: 0.68666553
     instance: {fileID: 1840037027}
-    offset: {x: 0, y: 1.25}
+    offset: {x: 0, y: 1.3000002}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -536056,7 +536056,7 @@ MonoBehaviour:
     cell: 12
     along: 0.5601752
     instance: {fileID: 1405336012}
-    offset: {x: 1.6828222, y: -1.0999994}
+    offset: {x: -0.31717777, y: 1.0500002}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -594171,7 +594171,7 @@ MonoBehaviour:
     cell: 0
     along: 0.9327607
     instance: {fileID: 66447239}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 934dcf21e32127243a43d4a64a0bec5f, type: 3}
     isPowerup: 0
@@ -594179,7 +594179,7 @@ MonoBehaviour:
     cell: 12
     along: 0.5347843
     instance: {fileID: 1924779640}
-    offset: {x: 1.3828225, y: -0.7699995}
+    offset: {x: -5.6171775, y: -1.3199997}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: a79ed78b120666243b53190cdf1519e3, type: 3}
     isPowerup: 0
@@ -594187,7 +594187,7 @@ MonoBehaviour:
     cell: 12
     along: 0.5
     instance: {fileID: 822056902}
-    offset: {x: 0, y: 0.62000084}
+    offset: {x: 0, y: 2.7700005}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -720385,7 +720385,7 @@ MonoBehaviour:
     cell: 12
     along: 0.72499585
     instance: {fileID: 698180408}
-    offset: {x: -0.8171776, y: -1.1599998}
+    offset: {x: -0.8171776, y: 0.9899998}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 2570939ab66c5e740802476ae033633a, type: 3}
     isPowerup: 0
@@ -720393,7 +720393,7 @@ MonoBehaviour:
     cell: 0
     along: 0.1709547
     instance: {fileID: 2007507207}
-    offset: {x: 1.4828224, y: -1.1599998}
+    offset: {x: -5.5171776, y: 0.9899998}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -720401,7 +720401,7 @@ MonoBehaviour:
     cell: 12
     along: 0.42542076
     instance: {fileID: 202001454}
-    offset: {x: -2.2371774, y: 0}
+    offset: {x: -4.2371774, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -720409,7 +720409,7 @@ MonoBehaviour:
     cell: 12
     along: 0.07563472
     instance: {fileID: 2057421078}
-    offset: {x: -2.2371774, y: 0}
+    offset: {x: -4.2371774, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -720417,7 +720417,7 @@ MonoBehaviour:
     cell: 12
     along: 0.7389638
     instance: {fileID: 534629387}
-    offset: {x: -2.2371774, y: 0}
+    offset: {x: -4.2371774, y: 2.75}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -752875,6 +752875,7 @@ GameObject:
   - component: {fileID: 921488529}
   - component: {fileID: 921488532}
   - component: {fileID: 921488531}
+  - component: {fileID: 921488533}
   m_Layer: 0
   m_Name: LevelInfo
   m_TagString: Untagged
@@ -752941,6 +752942,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9505cb50e8dd2114a90cb0aab23a13da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlackHoleManager
+--- !u!114 &921488533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921488528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a591fb067b08c479e73db800f644a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPoolManager
 --- !u!1001 &921515247
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -774886,7 +774899,7 @@ MonoBehaviour:
     cell: 13
     along: 0.50122166
     instance: {fileID: 1291074991}
-    offset: {x: -1.2271776, y: -1.1300001}
+    offset: {x: -3.2271776, y: 1.6199999}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -774894,7 +774907,7 @@ MonoBehaviour:
     cell: 12
     along: 0.3887217
     instance: {fileID: 1752187255}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -774902,7 +774915,7 @@ MonoBehaviour:
     cell: 12
     along: 0.3887217
     instance: {fileID: 84148357}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.1499996}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -774910,7 +774923,7 @@ MonoBehaviour:
     cell: 14
     along: 0.3887217
     instance: {fileID: 1873366470}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -774918,7 +774931,7 @@ MonoBehaviour:
     cell: 4
     along: 0.3887217
     instance: {fileID: 143250123}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -774926,7 +774939,7 @@ MonoBehaviour:
     cell: 12
     along: 0.3887217
     instance: {fileID: 543599244}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: -2.65}
     open: 0
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -774934,7 +774947,7 @@ MonoBehaviour:
     cell: 12
     along: 0.3887217
     instance: {fileID: 1715420119}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.75}
     open: 0
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -774942,7 +774955,7 @@ MonoBehaviour:
     cell: 12
     along: 0.3887217
     instance: {fileID: 212776336}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.1499996}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -820878,7 +820891,7 @@ MonoBehaviour:
     cell: 12
     along: 0.52533436
     instance: {fileID: 107555033}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.75}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -844586,7 +844599,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6374979
     instance: {fileID: 1707986082}
-    offset: {x: -0.32717752, y: 1.25}
+    offset: {x: 4.6728225, y: -2}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 934dcf21e32127243a43d4a64a0bec5f, type: 3}
     isPowerup: 0
@@ -844594,7 +844607,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6374979
     instance: {fileID: 1506578288}
-    offset: {x: 1.9828224, y: 1.25}
+    offset: {x: -3.0171776, y: -2}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 934dcf21e32127243a43d4a64a0bec5f, type: 3}
     isPowerup: 0
@@ -844602,7 +844615,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6374979
     instance: {fileID: 1533150129}
-    offset: {x: -0.5171776, y: 1.25}
+    offset: {x: 1.4828224, y: -2}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -908636,7 +908649,7 @@ MonoBehaviour:
     cell: 12
     along: 0.39678538
     instance: {fileID: 1887762192}
-    offset: {x: 1.89, y: -0.34000015}
+    offset: {x: 1.89, y: 2.4099998}
     open: 0
   - prefab: {fileID: 5705680382198687851, guid: af8445ac0c47444428c34b669941b117, type: 3}
     isPowerup: 1
@@ -908644,7 +908657,7 @@ MonoBehaviour:
     cell: 0
     along: 0.554186
     instance: {fileID: 390161534}
-    offset: {x: 0, y: 1.0699997}
+    offset: {x: 2, y: 1.1199999}
     open: 1
   - prefab: {fileID: 5705680382198687851, guid: fe8b3a74a62726d4a89337bae66b7c03, type: 3}
     isPowerup: 1
@@ -908652,7 +908665,7 @@ MonoBehaviour:
     cell: 12
     along: 0.5489203
     instance: {fileID: 1261264492}
-    offset: {x: -0.5971775, y: 0}
+    offset: {x: -2.5971775, y: 2.75}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -945270,7 +945283,7 @@ MonoBehaviour:
     cell: 12
     along: 0
     instance: {fileID: 937744939}
-    offset: {x: 3.9131384, y: -0.17000008}
+    offset: {x: 1.9131384, y: -0.72000027}
     open: 1
   - prefab: {fileID: 0}
     isPowerup: 0
@@ -1170437,7 +1170450,7 @@ MonoBehaviour:
     cell: 9
     along: 0.0766799
     instance: {fileID: 1574211111}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 0.05000019}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1170445,7 +1170458,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6162852
     instance: {fileID: 839431347}
-    offset: {x: 1.4384758, y: 2.25}
+    offset: {x: -3.5615242, y: 4.3999996}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1228129,7 +1228142,7 @@ MonoBehaviour:
     cell: 4
     along: 0.6672311
     instance: {fileID: 697019522}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228137,7 +1228150,7 @@ MonoBehaviour:
     cell: 0
     along: 0.6672311
     instance: {fileID: 1009541571}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228145,7 +1228158,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6672311
     instance: {fileID: 600966148}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228153,7 +1228166,7 @@ MonoBehaviour:
     cell: 2
     along: 0.6672311
     instance: {fileID: 1521080117}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228161,7 +1228174,7 @@ MonoBehaviour:
     cell: 22
     along: 0.6672311
     instance: {fileID: 775065420}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.1499996}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228169,7 +1228182,7 @@ MonoBehaviour:
     cell: 24
     along: 0.6672311
     instance: {fileID: 1909444902}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.1499996}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228177,7 +1228190,7 @@ MonoBehaviour:
     cell: 14
     along: 0.6672311
     instance: {fileID: 1108228365}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228185,7 +1228198,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6672311
     instance: {fileID: 1451912760}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228193,7 +1228206,7 @@ MonoBehaviour:
     cell: 12
     along: 0.42347288
     instance: {fileID: 1828250484}
-    offset: {x: 0.11282253, y: 1.0600004}
+    offset: {x: -4.8871775, y: 3.21}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228201,7 +1228214,7 @@ MonoBehaviour:
     cell: 12
     along: 0.42347288
     instance: {fileID: 1424751001}
-    offset: {x: -9.667177, y: 1.4200001}
+    offset: {x: 4.332823, y: 3.5699997}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228209,7 +1228222,7 @@ MonoBehaviour:
     cell: 12
     along: 0.42347288
     instance: {fileID: 1121358186}
-    offset: {x: -0.70717764, y: -1.23}
+    offset: {x: 4.2928224, y: 2.12}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228217,7 +1228230,7 @@ MonoBehaviour:
     cell: 12
     along: 0.42347288
     instance: {fileID: 1582308835}
-    offset: {x: -2.6771774, y: 1.0600004}
+    offset: {x: -0.6771774, y: 3.21}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1228225,7 +1228238,7 @@ MonoBehaviour:
     cell: 12
     along: 0.42347288
     instance: {fileID: 1497865156}
-    offset: {x: 2.8728228, y: -1.23}
+    offset: {x: 0.87282276, y: 2.12}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 945e4b1db4aa41f4eb1c9f20f11ee0e7, type: 3}
     isPowerup: 0
@@ -1228233,7 +1228246,7 @@ MonoBehaviour:
     cell: 12
     along: 0.42347288
     instance: {fileID: 119941664}
-    offset: {x: 2.3428223, y: 0.85999966}
+    offset: {x: 2.3428223, y: -2.3900003}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: aec1ab99584e06b44abc02dc2bb70b24, type: 3}
     isPowerup: 0
@@ -1228241,7 +1228254,7 @@ MonoBehaviour:
     cell: 12
     along: 0.49107063
     instance: {fileID: 192401888}
-    offset: {x: -1.1071775, y: 0}
+    offset: {x: 3.8928225, y: 2.75}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1333382,7 +1333395,7 @@ MonoBehaviour:
     cell: 12
     along: 0.01563692
     instance: {fileID: 898519255}
-    offset: {x: 1.7828226, y: 0}
+    offset: {x: 3.7828226, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1333390,7 +1333403,7 @@ MonoBehaviour:
     cell: 12
     along: 1
     instance: {fileID: 1131855189}
-    offset: {x: 1.6828222, y: 0}
+    offset: {x: -5.317178, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1333398,7 +1333411,7 @@ MonoBehaviour:
     cell: 12
     along: 1
     instance: {fileID: 1708029107}
-    offset: {x: 1.7828226, y: 0}
+    offset: {x: 3.7828226, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1333406,7 +1333419,7 @@ MonoBehaviour:
     cell: 12
     along: 0.5100517
     instance: {fileID: 1139076884}
-    offset: {x: 1.7828226, y: 0}
+    offset: {x: 3.7828226, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1333414,7 +1333427,7 @@ MonoBehaviour:
     cell: 12
     along: 1
     instance: {fileID: 505010937}
-    offset: {x: 1.6828222, y: 0}
+    offset: {x: -5.317178, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1333422,7 +1333435,7 @@ MonoBehaviour:
     cell: 12
     along: 0.8677647
     instance: {fileID: 326786045}
-    offset: {x: 1.6828222, y: 0}
+    offset: {x: -5.317178, y: 2.75}
     open: 1
   - prefab: {fileID: 8851761484525238538, guid: a0a8e5356adf0984ebacf49f8f6ba8b3, type: 3}
     isPowerup: 1
@@ -1333430,7 +1333443,7 @@ MonoBehaviour:
     cell: 12
     along: 0.51297736
     instance: {fileID: 84401883}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.75}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1511735,7 +1511748,7 @@ MonoBehaviour:
     cell: 12
     along: 0.25334316
     instance: {fileID: 1979853998}
-    offset: {x: 0.18282223, y: -0.65999985}
+    offset: {x: -4.817178, y: 1.4899998}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1576532,7 +1576545,7 @@ MonoBehaviour:
     cell: 12
     along: 0.27198362
     instance: {fileID: 894488537}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1576540,7 +1576553,7 @@ MonoBehaviour:
     cell: 12
     along: 0.09421682
     instance: {fileID: 1697860067}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1576548,7 +1576561,7 @@ MonoBehaviour:
     cell: 0
     along: 0.9454949
     instance: {fileID: 1237177847}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 945e4b1db4aa41f4eb1c9f20f11ee0e7, type: 3}
     isPowerup: 0
@@ -1576556,7 +1576569,7 @@ MonoBehaviour:
     cell: 17
     along: 0.5494306
     instance: {fileID: 1796911914}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: -0.5500002}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: aec1ab99584e06b44abc02dc2bb70b24, type: 3}
     isPowerup: 0
@@ -1576564,7 +1576577,7 @@ MonoBehaviour:
     cell: 12
     along: 0.82847357
     instance: {fileID: 888497249}
-    offset: {x: 1.2028222, y: 0.3199997}
+    offset: {x: -5.797178, y: -2.9300003}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 27381a3d2e4a7f546bbf57e7f3266606, type: 3}
     isPowerup: 0
@@ -1576572,7 +1576585,7 @@ MonoBehaviour:
     cell: 10
     along: 0.3874091
     instance: {fileID: 2077257975}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 3b81b96269a1a434dba0ab9dc24aec06, type: 3}
     isPowerup: 0
@@ -1576580,7 +1576593,7 @@ MonoBehaviour:
     cell: 12
     along: 0.59783506
     instance: {fileID: 1245237418}
-    offset: {x: 1.382822, y: -0.1500001}
+    offset: {x: 3.382822, y: -0.099999905}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1590922,7 +1590935,7 @@ MonoBehaviour:
     cell: 2
     along: 1
     instance: {fileID: 1964040446}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 945e4b1db4aa41f4eb1c9f20f11ee0e7, type: 3}
     isPowerup: 0
@@ -1590930,7 +1590943,7 @@ MonoBehaviour:
     cell: 22
     along: 0.85850954
     instance: {fileID: 1942530557}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.1499996}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1593109,7 +1593122,7 @@ MonoBehaviour:
     cell: 12
     along: 0.33957148
     instance: {fileID: 2118414367}
-    offset: {x: 2.3728218, y: 1.29}
+    offset: {x: 0.3728218, y: -1.96}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 934dcf21e32127243a43d4a64a0bec5f, type: 3}
     isPowerup: 0
@@ -1593117,7 +1593130,7 @@ MonoBehaviour:
     cell: 12
     along: 0.33957148
     instance: {fileID: 302185133}
-    offset: {x: -0.31717777, y: 1.29}
+    offset: {x: 4.682822, y: -1.96}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 934dcf21e32127243a43d4a64a0bec5f, type: 3}
     isPowerup: 0
@@ -1593125,7 +1593138,7 @@ MonoBehaviour:
     cell: 12
     along: 0.33957148
     instance: {fileID: 1841025202}
-    offset: {x: 2.1828225, y: 1.29}
+    offset: {x: -2.8171775, y: -1.96}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1658066,7 +1658079,7 @@ MonoBehaviour:
     cell: 12
     along: 0.58425236
     instance: {fileID: 1715574356}
-    offset: {x: 2.4828224, y: 0}
+    offset: {x: 4.4828224, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 27381a3d2e4a7f546bbf57e7f3266606, type: 3}
     isPowerup: 0
@@ -1658074,7 +1658087,7 @@ MonoBehaviour:
     cell: 12
     along: 0.9159117
     instance: {fileID: 128691771}
-    offset: {x: 0.4028225, y: 0}
+    offset: {x: 5.4028225, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 3b81b96269a1a434dba0ab9dc24aec06, type: 3}
     isPowerup: 0
@@ -1658082,7 +1658095,7 @@ MonoBehaviour:
     cell: 12
     along: 0.19489074
     instance: {fileID: 1121343221}
-    offset: {x: 0.26282242, y: 0}
+    offset: {x: 0.26282242, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: aec1ab99584e06b44abc02dc2bb70b24, type: 3}
     isPowerup: 0
@@ -1658090,7 +1658103,7 @@ MonoBehaviour:
     cell: 12
     along: 0.44010353
     instance: {fileID: 673977086}
-    offset: {x: -2.1771774, y: 0}
+    offset: {x: 4.8228226, y: 2.75}
     open: 1
   - prefab: {fileID: 5705680382198687851, guid: af8445ac0c47444428c34b669941b117, type: 3}
     isPowerup: 1
@@ -1658098,7 +1658111,7 @@ MonoBehaviour:
     cell: 24
     along: 0.62496465
     instance: {fileID: 1733113372}
-    offset: {x: -0.45717716, y: 0.84000015}
+    offset: {x: -2.4571772, y: 0.28999996}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -1658106,7 +1658119,7 @@ MonoBehaviour:
     cell: 20
     along: 0.6202086
     instance: {fileID: 533891005}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: 2.1499996}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -1658114,7 +1658127,7 @@ MonoBehaviour:
     cell: 10
     along: 0.6202086
     instance: {fileID: 1368984938}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1658122,7 +1658135,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6202086
     instance: {fileID: 1798505941}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 0
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1658130,7 +1658143,7 @@ MonoBehaviour:
     cell: 4
     along: 0.6202086
     instance: {fileID: 547730194}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: -2.65}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 31dda9654e78a40408f45e2fc0ba88c8, type: 3}
     isPowerup: 0
@@ -1658138,7 +1658151,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6202086
     instance: {fileID: 734074850}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: -2.65}
     open: 0
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -1658146,7 +1658159,7 @@ MonoBehaviour:
     cell: 12
     along: 0.6202086
     instance: {fileID: 429775861}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -1658154,7 +1658167,7 @@ MonoBehaviour:
     cell: 22
     along: 0.6202086
     instance: {fileID: 1011916090}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.1499996}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1693992,7 +1694005,7 @@ MonoBehaviour:
     cell: 12
     along: 0.00339818
     instance: {fileID: 1584167284}
-    offset: {x: 2.4928226, y: 0}
+    offset: {x: 4.4928226, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 3b81b96269a1a434dba0ab9dc24aec06, type: 3}
     isPowerup: 0
@@ -1694000,7 +1694013,7 @@ MonoBehaviour:
     cell: 14
     along: 0.6494608
     instance: {fileID: 117902799}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: 3b81b96269a1a434dba0ab9dc24aec06, type: 3}
     isPowerup: 0
@@ -1694008,7 +1694021,7 @@ MonoBehaviour:
     cell: 12
     along: 0.1882906
     instance: {fileID: 1161966628}
-    offset: {x: -1.6171775, y: 0}
+    offset: {x: 5.3828225, y: 2.75}
     open: 1
   - prefab: {fileID: 5519828220680120833, guid: cafbdbb4e4a615649925f75761aef3f0, type: 3}
     isPowerup: 0
@@ -1694016,7 +1694029,7 @@ MonoBehaviour:
     cell: 8
     along: 0.82126933
     instance: {fileID: 1673914525}
-    offset: {x: 0, y: 0}
+    offset: {x: 5, y: 0.05000019}
     open: 1
   - prefab: {fileID: 5705680382198687851, guid: fe8b3a74a62726d4a89337bae66b7c03, type: 3}
     isPowerup: 1
@@ -1694024,7 +1694037,7 @@ MonoBehaviour:
     cell: 12
     along: 0.5000011
     instance: {fileID: 1549005412}
-    offset: {x: 2.2428226, y: 0}
+    offset: {x: -4.7571774, y: 2.75}
     open: 1
   - prefab: {fileID: 5705680382198687851, guid: 419a4ea1bf396f24188e652e8ff813b7, type: 3}
     isPowerup: 1
@@ -1694032,7 +1694045,7 @@ MonoBehaviour:
     cell: 12
     along: 0.5000011
     instance: {fileID: 1562532402}
-    offset: {x: 1.7928228, y: 0}
+    offset: {x: 3.7928228, y: 2.75}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
@@ -1728293,9 +1728306,9 @@ MonoBehaviour:
     isPowerup: 0
     zone: 0
     cell: 0
-    along: 0.49
+    along: 0.4899996
     instance: {fileID: 1112030806}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: -2.65}
     open: 1
   - prefab: {fileID: 8851761484525238538, guid: a0a8e5356adf0984ebacf49f8f6ba8b3, type: 3}
     isPowerup: 1
@@ -1728303,7 +1728316,7 @@ MonoBehaviour:
     cell: 10
     along: 0.8255153
     instance: {fileID: 91530990}
-    offset: {x: 0, y: 0}
+    offset: {x: 2, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1728311,7 +1728324,7 @@ MonoBehaviour:
     cell: 12
     along: 1
     instance: {fileID: 1247577808}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.75}
     open: 1
   - prefab: {fileID: 1404456324764638387, guid: 06d5bac05f9588641937ae8448d8d2e9, type: 3}
     isPowerup: 1
@@ -1728319,7 +1728332,7 @@ MonoBehaviour:
     cell: 14
     along: 0.8255153
     instance: {fileID: 311454536}
-    offset: {x: 0, y: 0}
+    offset: {x: -2, y: 2.75}
     open: 1
   - prefab: {fileID: 8851761484525238538, guid: b100fb9f9f89a9640a7cd08d30e801c7, type: 3}
     isPowerup: 1
@@ -1728327,7 +1728340,7 @@ MonoBehaviour:
     cell: 12
     along: 0.9930477
     instance: {fileID: 1915356318}
-    offset: {x: 0, y: 0}
+    offset: {x: 0, y: 2.75}
     open: 1
   - prefab: {fileID: 0}
     isPowerup: 0
@@ -1728335,7 +1728348,7 @@ MonoBehaviour:
     cell: 12
     along: 0
     instance: {fileID: 21735068}
-    offset: {x: -1.4171772, y: -0.25}
+    offset: {x: 0.5828228, y: -0.8000002}
     open: 1
   gridEdgeMargin: 30
   gridYOffset: 0
