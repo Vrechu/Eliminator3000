@@ -175,7 +175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleFloat
   visual: {fileID: 2947604021011560776}
-  bobHeight: 0.12
+  bobHeight: 0.05
   bobSpeed: 0.8
   swayWidth: 0.05
   tiltAmount: 0

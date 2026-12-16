@@ -379,6 +379,8 @@ public class EnemyLaser : MonoBehaviour
     private Mesh gatherMesh;
     private MeshRenderer sparks;
     private Mesh sparkMesh;
+        private MeshRenderer frontGlow;
+    private static Mesh frontMesh;
     private Transform signRoot;
     private LineRenderer signTriangle;
     private TextMesh signBang, signWord;
@@ -403,11 +405,8 @@ public class EnemyLaser : MonoBehaviour
         }
         mat = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
         mpb = new MaterialPropertyBlock();
-        if (softDot == null)
-        {
-            if (glowTex == null) glowTex = MakeGlowTex();
-        }
-softDot = MakeSoftDot();
+        if (softDot == null) softDot = MakeSoftDot();
+        if (glowTex == null) glowTex = MakeGlowTex();
 
         fx = new GameObject("LaserFX (" + name + ")");
         // Needed so the preview also shows when editing a prefab
@@ -427,6 +426,7 @@ softDot = MakeSoftDot();
         sparks = MakeMesh("Sparks");
         sparkMesh = new Mesh { name = "LaserSparks", hideFlags = HideFlags.HideAndDontSave };
         sparks.GetComponent<MeshFilter>().sharedMesh = sparkMesh;
+        frontGlow = MakeMesh("FrontGlow");
 
         nearLine = MakeLine("OutlineNear", true);
         farLine = MakeLine("OutlineFar", true);
@@ -562,6 +562,8 @@ softDot = MakeSoftDot();
 
         foreach (MeshRenderer r in layers) r.enabled = !charging;
         sparks.enabled = !charging;
+        frontGlow.enabled = !charging;
+        gather.enabled = charging;
         fill.enabled = charging && warningFill > 0f;
         nearLine.enabled = charging && outlineAtEnemy;
         farLine.enabled = charging && outlineAtPlayer;
@@ -617,6 +619,12 @@ softDot = MakeSoftDot();
         {
             float s = BeamScale(t);
             float reach = growTime > 0f ? Mathf.Clamp01(t / growTime) : 1f;
+            frontGlow.GetComponent<MeshFilter>().sharedMesh = GetFrontMesh();
+            float fgW = (size.x + size.y) * 0.5f * s * 2f;
+            frontGlow.transform.localScale = new Vector3(fgW, fgW, Mathf.Max(0.01f, len * reach));
+            Color fgc = Color.Lerp(beamColor, beamCoreColor, 0.6f);
+            fgc.a *= s;
+            Tint(frontGlow, fgc, softDot, -1f, t, len);
             BuildSparks(t, s, len);
             Tint(sparks, sparkColor, softDot, 0f, t, len);
 
@@ -631,10 +639,11 @@ softDot = MakeSoftDot();
                 float k = LayerSizes[i] * s * pulse;
                 layers[i].GetComponent<MeshFilter>().sharedMesh = GetGlowMesh();
                 float w = Mathf.Max(0.001f, (size.x + size.y) * 0.5f * k * 2f);
+
                 layers[i].transform.localScale = new Vector3(w, w, Mathf.Max(0.01f, len * reach));
                 Color c = Color.Lerp(beamColor, beamCoreColor, i / (layers.Length - 1f));
                 c.a *= s;
-                Tint(layers[i], c, glowTex, 0f, t, len);
+                Tint(layers[i], c, glowTex, -1f, t, len);
             }
 
             orb.enabled = flareSize > 0f;
@@ -763,6 +772,27 @@ softDot = MakeSoftDot();
         sparkMesh.SetTriangles(pt, 0);
         sparkMesh.RecalculateBounds();
     }
+    // 24 soft round discs stacked along the beam. Solid from the front, edge-on (invisible) from the side.
+    private static Mesh GetFrontMesh()
+    {
+        if (frontMesh != null) return frontMesh;
+        pv.Clear(); pu.Clear(); pc.Clear(); pt.Clear();
+        List<Vector3> nrm = new List<Vector3>();
+        const int n = 24;
+        for (int i = 0; i < n; i++)
+        {
+            float z = i / (n - 1f);
+            int v = pv.Count;
+            pv.Add(new Vector3(-0.5f, -0.5f, z)); pv.Add(new Vector3(0.5f, -0.5f, z));
+            pv.Add(new Vector3(0.5f, 0.5f, z)); pv.Add(new Vector3(-0.5f, 0.5f, z));
+            pu.Add(new Vector2(0f, 0f)); pu.Add(new Vector2(1f, 0f)); pu.Add(new Vector2(1f, 1f)); pu.Add(new Vector2(0f, 1f));
+            for (int k = 0; k < 4; k++) { pc.Add(new Color(1f, 1f, 1f, 0.6f)); nrm.Add(Vector3.forward); }
+            Quad(pt, v, v + 1, v + 2, v + 3);
+        }
+        frontMesh = MakeAsset("LaserFront");
+        frontMesh.SetNormals(nrm);
+        return frontMesh;
+    }
     private static void AddQuad(Vector3 a, Vector3 b, Vector3 half, Color c)
     {
         int n = pv.Count;
@@ -806,22 +836,27 @@ softDot = MakeSoftDot();
         return tex;
     }
 
-    // Six flat strips crossed around the beam axis, so it looks round and soft from any side
+    // A round tube, 1 wide and 1 long along +Z. The texture is sampled along its length only.
+    // Eight flat strips crossed around the beam axis. Each strip carries its own normal
+    // so the shader can fade it out when it is seen edge-on.
     private static Mesh GetGlowMesh()
     {
         if (glowMesh != null) return glowMesh;
         pv.Clear(); pu.Clear(); pc.Clear(); pt.Clear();
-        for (int k = 0; k < 6; k++)
+        List<Vector3> nrm = new List<Vector3>();
+        for (int k = 0; k < 8; k++)
         {
-            float a = Mathf.PI * k / 6f;
+            float a = Mathf.PI * k / 8f;
             Vector3 d = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f) * 0.5f;
+            Vector3 nn = new Vector3(-Mathf.Sin(a), Mathf.Cos(a), 0f);
             int n = pv.Count;
             pv.Add(-d); pv.Add(d); pv.Add(d + Vector3.forward); pv.Add(-d + Vector3.forward);
             pu.Add(new Vector2(0f, 0f)); pu.Add(new Vector2(1f, 0f)); pu.Add(new Vector2(1f, 1f)); pu.Add(new Vector2(0f, 1f));
-            for (int i = 0; i < 4; i++) pc.Add(Color.white);
+            for (int i = 0; i < 4; i++) { pc.Add(Color.white); nrm.Add(nn); }
             Quad(pt, n, n + 1, n + 2, n + 3);
         }
         glowMesh = MakeAsset("LaserGlow");
+        glowMesh.SetNormals(nrm);
         return glowMesh;
     }
     private static Texture2D MakeSoftDot()
