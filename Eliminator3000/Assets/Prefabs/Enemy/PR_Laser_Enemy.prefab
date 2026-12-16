@@ -1121,7 +1121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInfo
   Info: 
   ScoreValue: 15
-  health: 2
+  health: 5
   scoreMultiplierGain: 1
   healthText: {fileID: 459181750426092830}
   hitSound: Regular_enemy_hit
@@ -1331,17 +1331,18 @@ MonoBehaviour:
   damageInterval: 0.5
   damageOnlyOnce: 0
   playerHitRadius: 0.6
-  beamColor: {r: 0.021359911, g: 0.7864361, b: 0.9056604, a: 0.6039216}
-  beamCoreColor: {r: 1, g: 0.85, b: 0.6, a: 0.8}
+  beamColor: {r: 0.90588236, g: 0.04765372, b: 0.019607833, a: 0.6039216}
+  beamCoreColor: {r: 0.6, g: 1, b: 0.76922685, a: 0.8}
   beamFlowSpeed: 23.8
   beamPulseSpeed: 16.1
   beamPulseAmount: 0.01
   blastPunch: 0.5
-  sparkColor: {r: 1, g: 1, b: 1, a: 1}
+  sparkColor: {r: 0.8867924, g: 0.8658775, b: 0.87801164, a: 1}
   sparkCount: 120
   sparkSpeed: 6
   sparkLength: 1.5
   sparkWidth: 0.12
+  flowCount: 400
   outlineColor: {r: 0.7924528, g: 0.1946687, b: 0.16073336, a: 1}
   outlineWidth: 0.1
   outlineOpenTime: 0.26

@@ -620,9 +620,9 @@ public class EnemyLaser : MonoBehaviour
             float s = BeamScale(t);
             float reach = growTime > 0f ? Mathf.Clamp01(t / growTime) : 1f;
             frontGlow.GetComponent<MeshFilter>().sharedMesh = GetFrontMesh();
-            float fgW = (size.x + size.y) * 0.5f * s * 1.6f;
+            float fgW = (size.x + size.y) * 0.5f * s * 2f;
             frontGlow.transform.localScale = new Vector3(fgW, fgW, Mathf.Max(0.01f, len * reach));
-            Color fgc = Color.Lerp(beamColor, beamCoreColor, 0.35f);
+            Color fgc = Color.Lerp(beamColor, beamCoreColor, 0.6f);
             fgc.a *= s;
             Tint(frontGlow, fgc, softDot, -1f, t, len);
             BuildSparks(t, s, len);
@@ -786,7 +786,7 @@ public class EnemyLaser : MonoBehaviour
             pv.Add(new Vector3(-0.5f, -0.5f, z)); pv.Add(new Vector3(0.5f, -0.5f, z));
             pv.Add(new Vector3(0.5f, 0.5f, z)); pv.Add(new Vector3(-0.5f, 0.5f, z));
             pu.Add(new Vector2(0f, 0f)); pu.Add(new Vector2(1f, 0f)); pu.Add(new Vector2(1f, 1f)); pu.Add(new Vector2(0f, 1f));
-            for (int k = 0; k < 4; k++) { pc.Add(new Color(1f, 1f, 1f, 0.3f)); nrm.Add(Vector3.forward); }
+            for (int k = 0; k < 4; k++) { pc.Add(new Color(1f, 1f, 1f, 0.6f)); nrm.Add(Vector3.forward); }
             Quad(pt, v, v + 1, v + 2, v + 3);
         }
         frontMesh = MakeAsset("LaserFront");

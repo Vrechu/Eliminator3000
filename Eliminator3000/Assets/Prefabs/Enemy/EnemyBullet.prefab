@@ -105,8 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c90c12a58635a54286be2670399f5b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveProjectile
-  speed: 30
-  lifeSeconds: 3
+  speed: 15
+  lifeSeconds: 35
 --- !u!114 &3419268670113762616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,6 +124,7 @@ MonoBehaviour:
     m_Bits: 19520
   damage: 1
   scoreLoss: 20
+  hitSoundName: Test
 --- !u!65 &7983273170925074746
 BoxCollider:
   m_ObjectHideFlags: 0
