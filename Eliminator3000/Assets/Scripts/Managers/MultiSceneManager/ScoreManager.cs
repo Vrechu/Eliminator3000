@@ -102,6 +102,9 @@ public class ScoreManager : MonoBehaviour
     private void OnLevelEntered(LevelEnteredEvent _levelEnteredEvent)
     {
         ResetLevelStats();
+
+        EventBus<PlayerMultiplierCountDownEvent>.Publish(new PlayerMultiplierCountDownEvent(0, 1));
+        EventBus<PlayerMultiplierCountDownEvent>.Publish(new PlayerMultiplierCountDownEvent(1, 1));
     }
 
     private void OnPlayerSpawned(PlayerAvatarInstantiatedEvent _playerAvatarInstantiatedEvent)
@@ -232,12 +235,23 @@ public class ScoreManager : MonoBehaviour
                 EventBus<PlayerScoreMultiplierChangedEvent>.Publish(new PlayerScoreMultiplierChangedEvent(_playerIndex, scoreMultipliers[_playerIndex] * (int)multiplierScaleFactors[_playerIndex], (int)multiplierScaleFactors[_playerIndex]));
             }
 
-            if (!startDecreaseTimers[_playerIndex].IsFinished() ) continue;
-
-            if (decreaseIntervalTimers[_playerIndex].IsFinished()) // If the decrease interval timer has finished, decrease the multiplier and reset the decrease interval timer.
+            if (scoreMultipliers[_playerIndex] <= 1)
             {
-                DecreaseMultiplier(_playerIndex, multiplierDecreaseAmount);
+                EventBus<PlayerMultiplierCountDownEvent>.Publish(new PlayerMultiplierCountDownEvent(_playerIndex, 1));
+                continue;
             }
+            if (!startDecreaseTimers[_playerIndex].IsFinished())
+            {
+                EventBus<PlayerMultiplierCountDownEvent>.Publish(new PlayerMultiplierCountDownEvent(_playerIndex, startDecreaseTimers[_playerIndex].TimeLeft / startMultiplierDecreaseTime));
+                continue;
+            }
+
+            if (!decreaseIntervalTimers[_playerIndex].IsFinished()) // If the decrease interval timer has finished, decrease the multiplier and reset the decrease interval timer.
+            {
+                EventBus<PlayerMultiplierCountDownEvent>.Publish(new PlayerMultiplierCountDownEvent(_playerIndex, decreaseIntervalTimers[_playerIndex].TimeLeft / decreaseIntervalTime));
+                continue;
+            }
+            DecreaseMultiplier(_playerIndex, multiplierDecreaseAmount);
         }
     }
 

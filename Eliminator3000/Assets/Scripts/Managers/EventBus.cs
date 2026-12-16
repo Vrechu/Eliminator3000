@@ -271,6 +271,18 @@ public class ObstacleDestroyedEvent : Event
     }
 }
 
+public class PlayerMultiplierCountDownEvent : Event
+{
+    public int PlayerIndex;
+    public float NewMultiplierDuration;
+    public PlayerMultiplierCountDownEvent( int cPlayerIndex, float cNewMultiplierDuration)
+    {
+        PlayerIndex = cPlayerIndex;
+        NewMultiplierDuration = cNewMultiplierDuration;
+    }
+
+}
+
 
 
 #endregion
