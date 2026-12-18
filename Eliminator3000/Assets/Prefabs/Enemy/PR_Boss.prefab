@@ -891,6 +891,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5734044290910311396, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2496279829220652452}
+    - targetCorrespondingSourceObject: {fileID: 1056118184451778179, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8391390616825329382}
   m_SourcePrefab: {fileID: 100100000, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
 --- !u!1 &3820072741986583103 stripped
 GameObject:
@@ -1069,6 +1072,37 @@ MonoBehaviour:
   vibrateStrength: 0.15
   vibrateSpeed: 40
   vibrateTarget: {fileID: 0}
+--- !u!1 &8374690798516025176 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1056118184451778179, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
+  m_PrefabInstance: {fileID: 8831828308348080603}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8391390616825329382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8374690798516025176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eea6005b33a14fb47978b54291f7e526, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TentacleSway
+  nameFilter: StraightTail
+  previewInEditor: 1
+  phaseStep: 0.7
+  bend: 1
+  lengthAxis: 0
+  flipRoot: 0
+  bodyReference: {fileID: 0}
+  bendAmount: 0.15
+  waves: 1.2
+  bendSpeed: 1.5
+  sideRatio: 0.6
+  rotateSway: 0
+  swayDegrees: {x: 4, y: 8, z: 2}
+  swaySpeed: 1.2
 --- !u!4 &8589877169696861502 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 983379886671887589, guid: ab2db9d7c86f0194aa60ca0a96d13115, type: 3}
